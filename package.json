@@ -26,7 +26,6 @@
     "leaflet-rotate": "^0.2.8",
     "nuxt": "^4.0.3",
     "quill": "^2.0.3",
-    "three": "^0.188.0",
     "typescript": "^5.9.2",
     "vue": "^3.5.20",
     "vue-router": "^4.5.1",
@@ -35,7 +34,6 @@
   },
   "devDependencies": {
     "@iconify-json/heroicons": "^1.2.2",
-    "@types/node": "^24.5.1",
-    "@types/three": "^0.188.0"
+    "@types/node": "^24.5.1"
   }
 }

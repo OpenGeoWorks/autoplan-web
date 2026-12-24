@@ -48,10 +48,16 @@ let frame = 0;
 let started = 0;
 let turn = 0;
 let aim = 0;
+let last = 0;
+let slow = 0;
 
 function draw(now: number) {
   frame = 0;
   if (!model) return;
+  // Several late frames in a row while it rises means this machine is struggling.
+  slow = last && now - last > 30 ? slow + 1 : 0;
+  last = now;
+  if (slow === 6 && now - started < 1650) model.lighten();
   // The land rises off the sheet once, on arrival.
   const intro = live.value ? ramp(now - started, 150, 1650) : 1;
   const p = progress.value;
@@ -120,7 +126,6 @@ onBeforeUnmount(() => {
   observer?.disconnect();
   window.removeEventListener("scroll", onScroll);
   window.removeEventListener("pointermove", onPointer);
-  model?.dispose();
 });
 </script>
 
