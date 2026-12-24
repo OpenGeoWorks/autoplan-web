@@ -25,7 +25,7 @@
         :cy="b[1]"
         r="3.5"
       />
-      <g v-for="(s, i) in d.topo.spots" :key="`s${i}`" class="spot">
+      <g v-for="(s, i) in d.topo.spots" :key="`s${i}`" class="spot" :class="{ 'is-lit': i === lit }">
         <circle :cx="s[0]" :cy="s[1]" r="1.4" />
         <text :x="s[0]! + 4" :y="s[1]! + 3">{{ s[2]!.toFixed(1) }}</text>
       </g>
@@ -63,6 +63,8 @@ import { sampleDrawings as d } from "~/utils/sampleDrawings";
 defineProps<{
   type: "cadastral" | "topographic" | "layout" | "route";
   label: string;
+  /** Spot height to pick out on the topographic plan. */
+  lit?: number | null;
 }>();
 
 /** Datum line of the longitudinal section. */
@@ -136,6 +138,25 @@ text {
   paint-order: stroke;
   stroke: var(--sheet);
   stroke-width: 3px;
+}
+.spot circle,
+.spot text {
+  transition: fill 0.15s ease;
+}
+.spot circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s var(--ease-out), fill 0.15s ease;
+}
+.spot.is-lit circle {
+  fill: var(--color-blue-600);
+  transform: scale(3.6);
+}
+.spot.is-lit text {
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--color-blue-600);
+  transform: translate(3px, 1px);
 }
 .plot {
   stroke: var(--ink);

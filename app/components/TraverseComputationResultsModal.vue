@@ -3,17 +3,17 @@
     v-if="show"
     class="fixed inset-0 z-50 flex items-center justify-center p-4"
   >
-    <div class="absolute inset-0 bg-black/50" @click="$emit('close')"></div>
+    <div class="modal-shade absolute inset-0" @click="$emit('close')"></div>
 
     <div
-      class="relative bg-white dark:bg-slate-800 rounded-lg shadow-xl max-w-[95vw] w-full max-h-[90vh] overflow-hidden"
+      class="modal relative flex max-h-[90dvh] w-full max-w-[95vw] flex-col overflow-hidden"
     >
       <!-- Header -->
       <div
         class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-slate-600"
       >
         <div>
-          <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100">
+          <h2 class="step-title">
             Traverse Computation Results
           </h2>
           <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -23,7 +23,7 @@
         </div>
         <button
           @click="$emit('close')"
-          class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+          class="icon-btn"
         >
           <svg
             class="w-6 h-6"
@@ -42,13 +42,13 @@
       </div>
 
       <!-- Content -->
-      <div class="p-6 overflow-auto max-h-[calc(90vh-200px)]">
+      <div class="min-h-0 flex-1 overflow-auto p-6">
         <!-- Summary Info -->
         <div
           v-if="traverseInfo"
           class="mb-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"
         >
-          <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+          <div class="notice p-4">
             <div class="text-sm font-medium text-blue-600 dark:text-blue-400">
               Total Distance
             </div>
@@ -56,7 +56,7 @@
               {{ traverseInfo.totalDistance }} m
             </div>
           </div>
-          <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
+          <div class="notice notice-good p-4">
             <div class="text-sm font-medium text-green-600 dark:text-green-400">
               Number of Stations
             </div>
@@ -66,22 +66,22 @@
               {{ traverseInfo.stations }}
             </div>
           </div>
-          <div class="bg-amber-50 dark:bg-amber-900/20 p-4 rounded-lg">
+          <div class="notice notice-warn p-4">
             <div class="text-sm font-medium text-amber-600 dark:text-amber-400 mb-2">
               Misclosure
             </div>
-            <div class="space-y-1 text-xs">
+            <div class="space-y-1 text-sm">
               <div class="flex justify-between">
                 <span class="text-amber-700 dark:text-amber-300">Northing:</span>
-                <span class="font-mono text-amber-900 dark:text-amber-100">{{ traverseInfo.northingMisclosure }} m</span>
+                <span class="font-plan tabular-nums text-amber-900 dark:text-amber-100">{{ traverseInfo.northingMisclosure }} m</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-amber-700 dark:text-amber-300">Easting:</span>
-                <span class="font-mono text-amber-900 dark:text-amber-100">{{ traverseInfo.eastingMisclosure }} m</span>
+                <span class="font-plan tabular-nums text-amber-900 dark:text-amber-100">{{ traverseInfo.eastingMisclosure }} m</span>
               </div>
             </div>
           </div>
-          <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+          <div class="notice p-4">
             <div class="text-sm font-medium text-blue-600 dark:text-blue-400">
               Area
             </div>
@@ -98,20 +98,20 @@
           <CoordinatePrecisionSelector v-model="coordinatePrecision" />
         </div>
         <div
-          class="overflow-x-auto border border-gray-200 dark:border-slate-600 rounded-lg"
+          class="panel overflow-x-auto"
         >
-          <table class="w-full text-xs">
-            <thead class="bg-gray-50 dark:bg-slate-700">
-              <tr class="border-b border-gray-200 dark:border-slate-600">
+          <table class="data-table">
+            <thead>
+              <tr>
                 <th
                   rowspan="3"
-                  class="px-2 py-3 text-left font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="font-medium"
                 >
                   From Stn
                 </th>
                 <th
                   rowspan="3"
-                  class="px-2 py-3 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   Back Bearing <br />
                   Observed Angle <br />
@@ -119,32 +119,32 @@
                 </th>
                 <th
                   rowspan="3"
-                  class="px-2 py-3 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   Corr. to<br />Bearing
                 </th>
                 <th
                   rowspan="3"
-                  class="px-2 py-3 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   Corrected<br />Bearing
                 </th>
                 <th
                   rowspan="3"
-                  class="px-2 py-3 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   Distance(m)
                 </th>
                 <th
                   colspan="6"
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   Co-ordinates of points
                 </th>
                 <th
                   colspan="2"
                   rowspan="2"
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   Uncorrected Co-ordinates<br />
                   Corrections to Co-ordinates <br />
@@ -152,66 +152,66 @@
                 </th>
                 <th
                   rowspan="3"
-                  class="px-2 py-3 text-center font-medium text-gray-700 dark:text-gray-300"
+                  class="text-center font-medium"
                 >
                   To Stn
                 </th>
               </tr>
-              <tr class="border-b border-gray-200 dark:border-slate-600">
+              <tr>
                 <th
                   colspan="2"
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   L cos θ
                 </th>
 
                 <th
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                   rowspan="2"
                 >
                   Arith<br />Sum
                 </th>
                 <th
                   colspan="2"
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   L sin θ
                 </th>
                 <th
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                   rowspan="2"
                 >
                   Arith<br />Sum
                 </th>
               </tr>
-              <tr class="border-b border-gray-200 dark:border-slate-600">
+              <tr>
                 <th
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   N
                 </th>
                 <th
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   S
                 </th>
                 <th
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   E
                 </th>
                 <th
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   W
                 </th>
                 <th
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   Northing(m)
                 </th>
                 <th
-                  class="px-2 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600"
+                  class="text-center font-medium"
                 >
                   Easting(m)
                 </th>
@@ -222,15 +222,11 @@
                    Only its northing/easting are shown, on the right-hand
                    coordinate columns. Red when it is a control coordinate. -->
               <tr
-                v-if="firstFromCoordinate"
-                class="border-b border-gray-100 dark:border-slate-600"
-              >
+                v-if="firstFromCoordinate">
                 <td
-                  colspan="11"
-                  class="px-2 py-2 border-r border-gray-200 dark:border-slate-600"
-                ></td>
+                  colspan="11"></td>
                 <td
-                  class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                  class="text-center"
                   :class="
                     isControlCoordinate(firstFromCoordinate)
                       ? 'text-red-600 dark:text-red-400'
@@ -240,7 +236,7 @@
                   {{ formatCoordinateValue(firstFromCoordinate.northing, "") }}
                 </td>
                 <td
-                  class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                  class="text-center"
                   :class="
                     isControlCoordinate(firstFromCoordinate)
                       ? 'text-red-600 dark:text-red-400'
@@ -250,7 +246,7 @@
                   {{ formatCoordinateValue(firstFromCoordinate.easting, "") }}
                 </td>
                 <td
-                  class="px-2 py-2 text-center font-medium"
+                  class="text-center font-medium"
                   :class="
                     isControlCoordinate(firstFromCoordinate)
                       ? 'text-red-600 dark:text-red-400'
@@ -263,20 +259,18 @@
               <template v-for="(leg, index) in computationData" :key="index">
                 <!-- First sub-row -->
                 <tr
-                  class="border-b border-gray-100 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700"
-                  :class="{ 'text-red-600 dark:text-red-400': leg.fixed }"
-                >
+                  :class="{ 'text-red-600 dark:text-red-400': leg.fixed }">
                   <!-- From Station -->
                   <td
                     rowspan="3"
-                    class="px-2 py-2 text-center font-medium border-r border-gray-200 dark:border-slate-600"
+                    class="text-center font-medium"
                   >
                     {{ leg.from.id }}
                   </td>
 
                   <!-- Back Bearing -->
                   <td
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{ formatBearing(leg.back_bearing) }}
                   </td>
@@ -284,7 +278,7 @@
                   <!-- Bearing Correction -->
                   <td
                     rowspan="3"
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{ formatBearing(leg.bearing_correction) }}
                   </td>
@@ -292,7 +286,7 @@
                   <!-- Corrected Bearing (seconds rounded to a whole number) -->
                   <td
                     rowspan="3"
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{ formatBearing(leg.forward_bearing ?? leg.bearing) }}
                   </td>
@@ -300,7 +294,7 @@
                   <!-- Distance -->
                   <td
                     rowspan="3"
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{ formatCoordinateValue(leg.distance) }}
                   </td>
@@ -308,7 +302,7 @@
                   <!-- Length x Cos Brg (N) -->
                   <td
                     rowspan="3"
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{
                       leg.delta_northing > 0
@@ -320,7 +314,7 @@
                   <!-- Length x Cos Brg (S) -->
                   <td
                     rowspan="3"
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{
                       leg.delta_northing < 0
@@ -332,7 +326,7 @@
                   <!-- Arithmetic Sum (N/S) -->
                   <td
                     rowspan="3"
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{
                       leg.arithmetic_sum_northing !== undefined
@@ -344,7 +338,7 @@
                   <!-- Length x Sin Brg (E) -->
                   <td
                     rowspan="3"
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{
                       leg.delta_easting > 0
@@ -356,7 +350,7 @@
                   <!-- Length x Sin Brg (W) -->
                   <td
                     rowspan="3"
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{
                       leg.delta_easting < 0
@@ -368,7 +362,7 @@
                   <!-- Arithmetic Sum (E/W) -->
                   <td
                     rowspan="3"
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{
                       leg.arithmetic_sum_easting !== undefined
@@ -379,39 +373,37 @@
 
                   <!-- Uncorrected Northing -->
                   <td
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{ formatCoordinateValue(leg.to.uncorrected_northing, "") }}
                   </td>
 
                   <!-- Uncorrected Easting -->
                   <td
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{ formatCoordinateValue(leg.to.uncorrected_easting, "") }}
                   </td>
 
                   <!-- To Station -->
-                  <td rowspan="3" class="px-2 py-2 text-center font-medium">
+                  <td rowspan="3" class="text-center font-medium">
                     {{ leg.to.id }}
                   </td>
                 </tr>
 
                 <!-- Second sub-row -->
                 <tr
-                  class="border-b border-gray-100 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700"
-                  :class="{ 'text-red-600 dark:text-red-400': leg.fixed }"
-                >
+                  :class="{ 'text-red-600 dark:text-red-400': leg.fixed }">
                   <!-- Observed Angle -->
                   <td
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{ formatBearing(leg.observed_angle) }}
                   </td>
 
                   <!-- Correction dN -->
                   <td
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{
                       leg.northing_misclosure !== undefined
@@ -422,7 +414,7 @@
 
                   <!-- Correction dE -->
                   <td
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{
                       leg.easting_misclosure !== undefined
@@ -434,19 +426,17 @@
 
                 <!-- Third sub-row -->
                 <tr
-                  class="border-b border-gray-100 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700"
-                  :class="{ 'text-red-600 dark:text-red-400': leg.fixed }"
-                >
+                  :class="{ 'text-red-600 dark:text-red-400': leg.fixed }">
                   <!-- Forward Bearing -->
                   <td
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                   >
                     {{ formatBearing(leg.forward_bearing ?? leg.bearing) }}
                   </td>
 
                   <!-- Final Northing -->
                   <td
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                     :class="misclosureApplied || leg.fixed ? 'text-red-600 dark:text-red-400' : 'text-gray-900 dark:text-gray-100'"
                   >
                     {{ formatCoordinateValue(leg.to.northing, "") }}
@@ -454,7 +444,7 @@
 
                   <!-- Final Easting -->
                   <td
-                    class="px-2 py-2 text-center border-r border-gray-200 dark:border-slate-600"
+                    class="text-center"
                     :class="misclosureApplied || leg.fixed ? 'text-red-600 dark:text-red-400' : 'text-gray-900 dark:text-gray-100'"
                   >
                     {{ formatCoordinateValue(leg.to.easting, "") }}
@@ -468,18 +458,18 @@
 
       <!-- Footer -->
       <div
-        class="flex items-center justify-end gap-3 p-6 border-t border-gray-200 dark:border-slate-600"
+        class="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200 dark:border-slate-600"
       >
         <button
           @click="exportToCSV"
-          class="px-4 py-2 border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
+          class="btn btn-quiet"
         >
           Export CSV
         </button>
         <button
           v-if="canSaveCoordinates"
           @click="saveCoordinates"
-          class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+          class="btn btn-soft"
         >
           Save Coordinates
         </button>

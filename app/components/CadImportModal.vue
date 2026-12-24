@@ -5,17 +5,17 @@
     @click.self="close"
   >
     <div
-      class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-lg bg-white dark:bg-slate-800 shadow-xl"
+      class="modal w-full max-w-3xl max-h-[90vh] overflow-y-auto"
     >
       <!-- Header -->
       <div
         class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-5 py-4"
       >
         <div>
-          <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">
+          <h2 class="step-title">
             Import from CAD drawing
           </h2>
-          <p class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-0.5">
             {{ inspection?.file_name }} ·
             {{ inspection?.file_format?.toUpperCase() }}
             <span v-if="inspection?.dxf_version"> · {{ inspection.dxf_version }}</span>
@@ -34,12 +34,12 @@
         <!-- Warnings -->
         <div
           v-if="inspection.warnings?.length"
-          class="rounded-md border border-amber-300 bg-amber-50 dark:border-amber-700/60 dark:bg-amber-900/20 px-3 py-2 space-y-1"
+          class="notice notice-warn px-3 py-2 space-y-1"
         >
           <p
             v-for="(warning, i) in inspection.warnings"
             :key="i"
-            class="text-xs text-amber-800 dark:text-amber-200"
+            class="text-sm text-amber-800 dark:text-amber-200"
           >
             {{ warning }}
           </p>
@@ -48,26 +48,26 @@
         <!-- Units: confirmed, not assumed. A drawing read in the wrong unit
              produces a plan that is wrong rather than obviously broken. -->
         <section class="space-y-2">
-          <h3 class="text-sm font-semibold text-gray-800 dark:text-gray-200">
+          <h3 class="group-title">
             1. Confirm the drawing units
           </h3>
           <div class="flex flex-wrap items-center gap-3">
             <select
               v-model.number="units"
-              class="text-sm rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 px-3 py-2"
+              class="field"
               @change="reinspect"
             >
               <option v-for="u in UNIT_OPTIONS" :key="u.code" :value="u.code">
                 {{ u.label }}
               </option>
             </select>
-            <span class="text-xs text-gray-600 dark:text-gray-400">
+            <span class="text-sm text-gray-600 dark:text-gray-400">
               The drawing says <strong>{{ inspection.units }}</strong
               >. Check the coordinate range below looks like your survey area.
             </span>
           </div>
           <div
-            class="rounded-md bg-gray-50 dark:bg-slate-900/40 px-3 py-2 text-xs font-mono text-gray-700 dark:text-gray-300"
+            class="rounded-md bg-gray-50 dark:bg-slate-900/40 px-3 py-2 text-sm font-plan tabular-nums text-gray-700 dark:text-gray-300"
           >
             E {{ fmt(inspection.min_easting) }} → {{ fmt(inspection.max_easting) }} &nbsp;·&nbsp;
             N {{ fmt(inspection.min_northing) }} → {{ fmt(inspection.max_northing) }}
@@ -77,7 +77,7 @@
 
         <!-- Boundary choice -->
         <section class="space-y-2">
-          <h3 class="text-sm font-semibold text-gray-800 dark:text-gray-200">
+          <h3 class="group-title">
             2. Choose the boundary
           </h3>
           <p
@@ -101,19 +101,19 @@
                 v-model="selectedRingId"
                 type="radio"
                 :value="ring.id"
-                class="mt-1 h-4 w-4 text-blue-600 focus:ring-blue-500"
+                class="check mt-1"
               />
               <span class="min-w-0 flex-1">
                 <span
                   class="block text-sm font-medium text-gray-900 dark:text-gray-100"
                 >
                   {{ formatArea(ring.area) }}
-                  <span class="font-normal text-gray-500 dark:text-gray-400">
+                  <span class="font-normal text-gray-600 dark:text-gray-400">
                     · {{ ring.vertices.length }} corners</span
                   >
                 </span>
-                <span class="block text-xs text-gray-600 dark:text-gray-400">
-                  Layer <span class="font-mono">{{ ring.layer }}</span> ·
+                <span class="block text-sm text-gray-600 dark:text-gray-400">
+                  Layer <span class="font-plan tabular-nums">{{ ring.layer }}</span> ·
                   {{
                     ring.source === "chained"
                       ? "rebuilt from separate lines"
@@ -133,34 +133,32 @@
         <section class="space-y-2">
           <button
             type="button"
-            class="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+            class="link text-[0.9375rem]"
             @click="showLayers = !showLayers"
           >
             {{ showLayers ? "Hide" : "Show" }} what else is in this drawing
             ({{ inspection.layers?.length || 0 }} layers)
           </button>
           <div v-if="showLayers" class="overflow-x-auto">
-            <table class="w-full text-xs">
-              <thead class="text-gray-500 dark:text-gray-400">
-                <tr class="text-left">
-                  <th class="py-1 pr-3 font-medium">Layer</th>
-                  <th class="py-1 pr-3 font-medium">Entities</th>
-                  <th class="py-1 pr-3 font-medium">Shapes</th>
-                  <th class="py-1 pr-3 font-medium">Points</th>
-                  <th class="py-1 font-medium">Labels</th>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="font-medium">Layer</th>
+                  <th class="font-medium">Entities</th>
+                  <th class="font-medium">Shapes</th>
+                  <th class="font-medium">Points</th>
+                  <th class="font-medium">Labels</th>
                 </tr>
               </thead>
               <tbody class="text-gray-700 dark:text-gray-300">
                 <tr
                   v-for="layer in inspection.layers"
-                  :key="layer.name"
-                  class="border-t border-gray-100 dark:border-slate-700"
-                >
-                  <td class="py-1 pr-3 font-mono">{{ layer.name }}</td>
-                  <td class="py-1 pr-3">{{ layer.entity_count }}</td>
-                  <td class="py-1 pr-3">{{ layer.ring_count || "—" }}</td>
-                  <td class="py-1 pr-3">{{ layer.point_count || "—" }}</td>
-                  <td class="py-1">{{ layer.label_count || "—" }}</td>
+                  :key="layer.name">
+                  <td>{{ layer.name }}</td>
+                  <td>{{ layer.entity_count }}</td>
+                  <td>{{ layer.ring_count || "—" }}</td>
+                  <td>{{ layer.point_count || "—" }}</td>
+                  <td>{{ layer.label_count || "—" }}</td>
                 </tr>
               </tbody>
             </table>
@@ -170,35 +168,33 @@
         <!-- What will be imported -->
         <section v-if="selectedRing" class="space-y-2">
           <div class="flex items-center justify-between gap-3">
-            <h3 class="text-sm font-semibold text-gray-800 dark:text-gray-200">
+            <h3 class="group-title">
               3. Coordinates to import
             </h3>
             <CoordinatePrecisionSelector v-model="coordinatePrecision" />
           </div>
-          <p class="text-xs text-gray-600 dark:text-gray-400">
+          <p class="text-sm text-gray-600 dark:text-gray-400">
             {{ stationsRecovered }} Bearings, distances and area are recomputed
             from the geometry — they are never read from the drawing's text.
           </p>
-          <div class="max-h-48 overflow-y-auto rounded-md border border-gray-200 dark:border-slate-700">
-            <table class="w-full text-xs">
+          <div class="panel max-h-48 overflow-y-auto">
+            <table class="data-table">
               <thead
-                class="sticky top-0 bg-gray-50 dark:bg-slate-900/60 text-gray-500 dark:text-gray-400"
+                class="sticky top-0"
               >
-                <tr class="text-left">
-                  <th class="py-1.5 px-3 font-medium">Station</th>
-                  <th class="py-1.5 px-3 font-medium">Northing</th>
-                  <th class="py-1.5 px-3 font-medium">Easting</th>
+                <tr>
+                  <th class="font-medium">Station</th>
+                  <th class="font-medium">Northing</th>
+                  <th class="font-medium">Easting</th>
                 </tr>
               </thead>
-              <tbody class="font-mono text-gray-700 dark:text-gray-300">
+              <tbody class="font-plan tabular-nums text-gray-700 dark:text-gray-300">
                 <tr
                   v-for="row in preview"
-                  :key="row.id"
-                  class="border-t border-gray-100 dark:border-slate-700"
-                >
-                  <td class="py-1 px-3">{{ row.id }}</td>
-                  <td class="py-1 px-3">{{ formatCoordinateValue(row.northing) }}</td>
-                  <td class="py-1 px-3">{{ formatCoordinateValue(row.easting) }}</td>
+                  :key="row.id">
+                  <td>{{ row.id }}</td>
+                  <td>{{ formatCoordinateValue(row.northing) }}</td>
+                  <td>{{ formatCoordinateValue(row.easting) }}</td>
                 </tr>
               </tbody>
             </table>
@@ -216,7 +212,7 @@
       >
         <button
           type="button"
-          class="px-3 py-1.5 text-sm rounded border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-700"
+          class="btn btn-sm btn-quiet"
           @click="close"
         >
           Cancel
@@ -224,7 +220,7 @@
         <button
           type="button"
           :disabled="!selectedRing || busy"
-          class="px-4 py-1.5 text-sm rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="btn btn-sm btn-primary"
           @click="confirm"
         >
           {{ busy ? "Importing…" : `Import ${preview.length} coordinates` }}

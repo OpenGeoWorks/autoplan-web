@@ -7,18 +7,18 @@
       <div class="mb-4">
         <button
           @click="navigateTo(`/project/${projectId}`)"
-          class="inline-flex items-center gap-2 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
+          class="back-link"
         >
           <RiArrowLeftLine class="w-4 h-4" />
           Back to Project
         </button>
       </div>
 
-      <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">
+      <h1 class="app-title mb-7">
         Create Plan
       </h1>
 
-      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-6">
+      <div class="panel p-6">
         <StepBasicDetails
           :model-value="basicModel"
           :plan-types="PLAN_TYPES"
@@ -28,13 +28,7 @@
           "
           @complete="completeBasic"
           @cancel="cancel"
-        >
-          <template #left>
-            <div class="text-xs text-gray-500 dark:text-gray-400">
-              Project ID: <span class="font-mono">{{ projectId }}</span>
-            </div>
-          </template>
-        </StepBasicDetails>
+        />
       </div>
     </div>
   </div>

@@ -3,7 +3,7 @@
     <div class="space-y-1">
       <label
         for="planName"
-        class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+        class="field-label"
         >Plan Name <span class="text-red-500">*</span></label
       >
       <input
@@ -11,14 +11,14 @@
         v-model.trim="local.basic.name"
         type="text"
         placeholder="e.g. Cadastral Survey"
-        class="w-full rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+        class="field"
         :class="{
           'border-red-500 focus:ring-red-500': submitted && !local.basic.name,
         }"
       />
       <p
         v-if="submitted && !local.basic.name"
-        class="text-xs text-red-500 mt-1"
+        class="text-sm text-red-500 mt-1"
       >
         Name is required.
       </p>
@@ -26,13 +26,13 @@
     <div class="space-y-1">
       <label
         for="planType"
-        class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+        class="field-label"
         >Plan Type <span class="text-red-500">*</span></label
       >
       <select
         id="planType"
         v-model="local.basic.type"
-        class="w-full rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+        class="field"
         :class="{
           'border-red-500 focus:ring-red-500': submitted && !local.basic.type,
         }"
@@ -50,7 +50,7 @@
       </select>
       <p
         v-if="submitted && !local.basic.type"
-        class="text-xs text-red-500 mt-1"
+        class="text-sm text-red-500 mt-1"
       >
         Type is required.
       </p>
@@ -61,14 +61,14 @@
         <button
           type="button"
           @click="$emit('cancel')"
-          class="px-4 py-2 text-sm rounded-md border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-700"
+          class="btn btn-sm btn-quiet"
         >
           Cancel
         </button>
         <button
           type="submit"
           :disabled="!local.basic.name || !local.basic.type || props.loading"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-blue-700 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
+          class="btn btn-primary"
         >
           Save & Continue
         </button>

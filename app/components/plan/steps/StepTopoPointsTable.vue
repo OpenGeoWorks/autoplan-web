@@ -1,19 +1,19 @@
 <template>
   <div class="space-y-6">
     <div class="flex justify-between items-center">
-      <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
+      <h2 class="step-title">
         Spot Height Table
       </h2>
     </div>
     <div
-      class="flex items-center justify-between gap-3 p-3 rounded-md border border-blue-200 dark:border-slate-700 bg-blue-50/70 dark:bg-slate-800/50"
+      class="import-bar"
     >
       <div class="flex items-center gap-3">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="currentColor"
-          class="w-5 h-5 text-blue-600 dark:text-blue-400"
+          class="w-5 h-5 text-gray-600 dark:text-gray-400"
         >
           <path
             d="M12 3a1 1 0 0 1 1 1v8.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4A1 1 0 0 1 8.707 10.293L11 12.586V4a1 1 0 0 1 1-1z"
@@ -23,10 +23,10 @@
           />
         </svg>
         <div>
-          <div class="text-xs font-medium text-gray-800 dark:text-gray-200">
+          <div class="text-sm font-medium text-gray-800 dark:text-gray-200">
             Import topo points (CSV or TXT or XLS/XLSX)
           </div>
-          <div class="text-[11px] text-gray-600 dark:text-gray-400">
+          <div class="text-sm text-gray-600 dark:text-gray-400">
             Any column order — you'll map columns after upload
           </div>
         </div>
@@ -42,20 +42,20 @@
         <button
           type="button"
           @click="triggerFile"
-          class="px-3 py-1.5 text-xs rounded bg-blue-600 text-white hover:bg-blue-700"
+          class="btn btn-sm btn-soft"
         >
           Upload CSV/TXT
         </button>
         <button
           type="button"
-          class="px-3 py-1.5 text-xs rounded border border-blue-300 text-blue-700 hover:bg-blue-50 dark:border-slate-600 dark:text-gray-200 dark:hover:bg-slate-700/60"
+          class="btn btn-sm btn-quiet"
           @click="downloadTemplate"
         >
           Download Template
         </button>
       </div>
     </div>
-    <div class="overflow-x-auto">
+    <div class="panel overflow-x-auto">
       <div v-if="loading" class="p-6 flex items-center justify-center">
         <svg
           class="animate-spin h-6 w-6 text-blue-600"
@@ -83,51 +83,40 @@
       </div>
       <table
         v-else
-        class="min-w-full text-sm border border-gray-200 dark:border-slate-600 rounded-md overflow-hidden"
+        class="data-table"
       >
-        <thead
-          class="bg-gray-100 dark:bg-slate-700 text-gray-600 dark:text-gray-300"
-        >
+        <thead>
           <tr>
             <th
               v-for="col in tableColumns"
-              :key="col.key"
-              class="px-3 py-2 text-left"
-            >
+              :key="col.key">
               {{ col.label }}
             </th>
-            <th class="px-3 py-2"></th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
           <tr
             v-for="(row, idx) in displayedCoordinates"
-            :key="row._key"
-            class="border-t border-gray-200 dark:border-slate-700"
-          >
+            :key="row._key">
             <td
               v-for="col in tableColumns"
-              :key="col.key"
-              class="px-3 py-1"
-            >
+              :key="col.key">
               <input
                 :value="(row as any)[col.key]"
                 :type="col.type === 'text' ? 'text' : 'number'"
                 :step="col.type === 'text' ? undefined : '0.01'"
-                :class="[
-                  col.type === 'text' ? 'w-16' : 'w-28',
-                  'px-2 py-1 text-xs rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:outline-none',
-                ]"
+                class="cell min-w-28"
                 :readonly="uploaded"
                 :disabled="uploaded"
                 @input="setCell(row, col, ($event.target as HTMLInputElement).value)"
               />
             </td>
-            <td class="px-3 py-1 text-right">
+            <td class="text-right">
               <button
                 v-if="!uploaded"
                 @click="removeRow(idx)"
-                class="text-red-600 hover:text-red-700 text-xs"
+                class="row-action is-danger"
               >
                 Remove
               </button>
@@ -136,7 +125,7 @@
           <tr v-if="!local.coordinates.length">
             <td
               :colspan="tableColumns.length + 1"
-              class="px-3 py-4 text-center text-xs text-gray-500 dark:text-gray-400"
+              class="text-center text-gray-600 dark:text-gray-400 !py-8"
             >
               No topo points added yet.
             </td>
@@ -144,7 +133,7 @@
         </tbody>
       </table>
     </div>
-    <div class="mt-2 text-[11px] text-gray-600 dark:text-gray-300">
+    <div class="mt-2 text-sm text-gray-600 dark:text-gray-300">
       <template v-if="uploaded">
         Showing the first
         <strong>{{ local.coordinates.length.toLocaleString() }}</strong> of
@@ -169,11 +158,11 @@
         type="button"
         :disabled="removingUpload"
         @click="onRemoveUpload"
-        class="px-3 py-1.5 text-xs rounded border border-red-300 text-red-700 hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed dark:border-red-700 dark:text-red-300 dark:hover:bg-red-900/30"
+        class="btn btn-sm btn-quiet btn-danger"
       >
         {{ removingUpload ? "Removing…" : "Remove uploaded coordinates" }}
       </button>
-      <p class="self-center text-[11px] text-gray-500 dark:text-gray-400">
+      <p class="self-center text-sm text-gray-600 dark:text-gray-400">
         Discards the survey and lets you enter coordinates by hand.
       </p>
     </div>
@@ -182,7 +171,7 @@
       <button
         @click="addRow"
         type="button"
-        class="px-3 py-1.5 text-xs rounded bg-gray-200 hover:bg-gray-300 dark:bg-slate-600 dark:hover:bg-slate-500 text-gray-700 dark:text-gray-200"
+        class="btn btn-sm btn-quiet"
       >
         Add Row
       </button>
@@ -190,12 +179,12 @@
         @click="clearAll"
         type="button"
         :disabled="!local.coordinates.length"
-        class="px-3 py-1.5 text-xs rounded border border-red-300 text-red-700 hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed dark:border-red-700 dark:text-red-300 dark:hover:bg-red-900/30"
+        class="btn btn-sm btn-quiet btn-danger"
       >
         Clear All
       </button>
     </div>
-    <p v-if="!uploaded" class="text-[11px] text-gray-500 dark:text-gray-400">
+    <p v-if="!uploaded" class="text-sm text-gray-600 dark:text-gray-400">
       Add at least one topo point to proceed.
     </p>
     <div class="mt-3">
@@ -203,7 +192,7 @@
         v-if="!uploaded && totalCount > displayCount"
         @click="loadMore"
         type="button"
-        class="px-3 py-1.5 text-xs rounded bg-blue-600 text-white hover:bg-blue-700"
+        class="btn btn-sm btn-primary"
       >
         Load next {{ MAX_DISPLAY }}
       </button>
@@ -279,6 +268,8 @@ const uploaded = computed(
   () => serverBacked.value || Boolean(props.pointSource?.uploaded_at),
 );
 const uploadedFileName = computed(() => props.pointSource?.file_name ?? "");
+// An uploaded survey is already on the server, so only typed rows can be lost.
+useUnsavedForm(() => (uploaded.value ? "file" : local.coordinates), uploaded);
 const showMapper = ref(false);
 const rawRows = ref<string[][]>([]);
 const MAX_DISPLAY = 100;

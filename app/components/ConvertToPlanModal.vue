@@ -3,18 +3,18 @@
     v-if="modelValue"
     class="fixed inset-0 z-50 flex items-center justify-center"
   >
-    <div class="absolute inset-0 bg-black/50" @click="onClose"></div>
+    <div class="modal-shade absolute inset-0" @click="onClose"></div>
 
     <div
-      class="relative bg-white dark:bg-slate-800 rounded-lg shadow-lg max-w-md w-full mx-4 z-10 p-6"
+      class="modal relative max-w-md w-full mx-4 z-10 p-6"
     >
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+        <h3 class="group-title">
           Convert to Plan
         </h3>
         <button
           @click="onClose"
-          class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+          class="icon-btn"
         >
           <svg
             class="w-5 h-5"
@@ -38,13 +38,13 @@
 
       <div class="mb-6">
         <label
-          class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3"
+          class="field-label"
         >
           Plan Type
         </label>
         <select
           v-model="localPlanType"
-          class="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-md bg-white dark:bg-slate-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          class="field"
         >
           <option value="" disabled>Select a plan type</option>
           <option value="cadastral">Cadastral</option>
@@ -58,14 +58,14 @@
         <button
           @click="onClose"
           :disabled="loading"
-          class="px-4 py-2 text-sm border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          class="btn btn-sm btn-quiet"
         >
           Cancel
         </button>
         <button
           @click="handleConvert"
           :disabled="loading"
-          class="px-4 py-2 text-sm bg-green-600 text-white rounded-md hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center transition-colors"
+          class="btn btn-primary"
         >
           <svg
             v-if="loading"

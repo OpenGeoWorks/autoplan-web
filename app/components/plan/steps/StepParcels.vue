@@ -1,13 +1,13 @@
 <template>
   <div class="space-y-6">
-    <div class="flex items-center justify-between">
-      <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+      <h2 class="step-title">
         Parcel Table
       </h2>
       <button
         @click="addAllPoints"
         :disabled="!props.coordinateIds.length"
-        class="px-4 py-2 text-sm rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+        class="btn btn-sm btn-quiet"
       >
         <svg
           class="w-4 h-4"
@@ -25,47 +25,39 @@
         Add All Points
       </button>
     </div>
-    <div class="overflow-x-auto">
+    <div class="panel overflow-x-auto">
       <table
-        class="min-w-full text-sm border border-gray-200 dark:border-slate-600 rounded-md overflow-hidden"
+        class="data-table"
       >
-        <thead
-          class="bg-gray-100 dark:bg-slate-700 text-gray-600 dark:text-gray-300"
-        >
+        <thead>
           <tr>
-            <th class="px-3 py-2 text-left">Name</th>
+            <th>Name</th>
             <th
               v-for="n in maxColumns"
-              :key="`col-${n}`"
-              class="px-3 py-2 text-left"
-            >
+              :key="`col-${n}`">
               {{ n }}
             </th>
-            <th class="px-3 py-2"></th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
           <tr
             v-for="(parcel, idx) in local.parcels"
-            :key="parcel._key"
-            class="border-t border-gray-200 dark:border-slate-700"
-          >
-            <td class="px-3 py-1">
+            :key="parcel._key">
+            <td>
               <input
                 v-model="parcel.name"
                 type="text"
-                class="w-40 px-2 py-1 text-xs rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:outline-none"
+                class="cell min-w-40"
               />
             </td>
             <td
               v-for="(id, cIdx) in parcel.ids"
-              :key="`r-${idx}-c-${cIdx}`"
-              class="px-3 py-1"
-            >
+              :key="`r-${idx}-c-${cIdx}`">
               <div class="flex items-center gap-1">
                 <select
                   v-model="parcel.ids[cIdx]"
-                  class="w-28 px-2 py-1 text-xs rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:outline-none"
+                  class="cell min-w-32"
                 >
                   <option :value="''">--</option>
                   <option
@@ -79,7 +71,7 @@
                 <button
                   v-if="parcel.ids.length > 1"
                   @click="removePoint(parcel, cIdx)"
-                  class="text-red-500 hover:text-red-700 text-xs leading-none"
+                  class="row-action is-danger"
                   title="Remove this point"
                 >
                   ✕
@@ -90,16 +82,16 @@
               v-if="parcel.ids.length < maxColumns"
               :colspan="maxColumns - parcel.ids.length"
             ></td>
-            <td class="px-3 py-1 text-right space-x-2 flex">
+            <td class="text-right">
               <button
                 @click="addIdSlot(parcel)"
-                class="text-xs text-gray-700 dark:text-gray-200 hover:underline w-16"
+                class="row-action"
               >
                 + Add Point
               </button>
               <button
                 @click="removeRow(idx)"
-                class="text-red-600 hover:text-red-700 text-xs"
+                class="row-action is-danger"
               >
                 Remove
               </button>
@@ -108,7 +100,7 @@
           <tr v-if="!local.parcels.length">
             <td
               :colspan="maxColumns + 2"
-              class="px-3 py-4 text-center text-xs text-gray-500 dark:text-gray-400"
+              class="text-center text-gray-600 dark:text-gray-400 !py-8"
             >
               No parcels added yet.
             </td>
@@ -116,11 +108,11 @@
         </tbody>
       </table>
     </div>
-    <div class="flex gap-3">
+    <div class="step-actions">
       <button
         @click="addRow"
         type="button"
-        class="px-3 py-1.5 text-xs rounded bg-gray-200 hover:bg-gray-300 dark:bg-slate-600 dark:hover:bg-slate-500 text-gray-700 dark:text-gray-200"
+        class="btn btn-sm btn-quiet"
       >
         Add Parcel
       </button>
@@ -128,19 +120,19 @@
         @click="clearAll"
         type="button"
         :disabled="!local.parcels.length"
-        class="px-3 py-1.5 text-xs rounded border border-red-300 text-red-700 hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed dark:border-red-700 dark:text-red-300 dark:hover:bg-red-900/30"
+        class="btn btn-sm btn-quiet btn-danger"
       >
         Clear All
       </button>
       <button
         @click="onComplete"
         :disabled="!canSave || loading"
-        class="px-4 py-2 ml-auto rounded bg-blue-600 text-white text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-blue-700"
+        class="btn btn-primary ml-auto"
       >
         Save & Continue
       </button>
     </div>
-    <p class="text-[11px] text-gray-500 dark:text-gray-400">
+    <p class="text-sm text-gray-600 dark:text-gray-400">
       You can reuse the same coordinate across multiple parcels.
     </p>
   </div>
@@ -191,6 +183,8 @@ watch(
   },
   { immediate: true }
 );
+
+useUnsavedForm(() => local.parcels);
 
 const maxColumns = computed(() =>
   Math.max(1, ...local.parcels.map((p) => p.ids.length || 0))

@@ -17,8 +17,8 @@
           v-for="item in links"
           :key="item.to"
           :to="item.to"
-          class="font-medium text-white/80 underline-offset-8 hover:text-white"
-          active-class="!text-white underline decoration-2"
+          class="link-quiet font-medium text-white/80 hover:text-white"
+          active-class="is-here !text-white"
         >
           {{ item.label }}
         </NuxtLink>
@@ -26,7 +26,7 @@
 
       <div class="ml-auto flex items-center gap-2">
         <ThemeToggle class="!text-white hover:!bg-white/10" />
-        <NuxtLink to="/login" class="btn hidden !min-h-10 bg-white/12 text-white hover:bg-white/20 md:inline-flex">
+        <NuxtLink to="/login" class="btn hidden !min-h-10 bg-white/12 text-white [--to:rgb(255_255_255/0.14)] md:inline-flex">
           Sign in
         </NuxtLink>
         <button

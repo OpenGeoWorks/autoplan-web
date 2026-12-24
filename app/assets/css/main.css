@@ -66,6 +66,12 @@
   --color-green-900: #183a27;
   --color-green-950: #0d2116;
 
+  --color-red-300: #f3aaa3;
+  --color-red-400: #f0938b;
+  --color-red-500: #d2473d;
+  --color-red-600: #b8342b;
+  --color-red-700: #98291f;
+
   --color-verge: #c5352c;
   --color-plan: #0f3f78;
 
@@ -180,7 +186,12 @@
     max-width: 38rem;
   }
 
+  /* Links and buttons share one movement: drawn from left to right, like a line on a plan. */
   .btn {
+    --to: var(--color-blue-100);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -189,8 +200,24 @@
     padding: 0.5rem 1.25rem;
     font-weight: 600;
     border-radius: var(--radius-md);
-    transition: background-color 0.15s ease, border-color 0.15s ease,
-      transform 0.16s var(--ease-out);
+    transition: border-color 0.15s ease, transform 0.16s var(--ease-out);
+  }
+
+  /* The hover colour. It leaves the way it was going. */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--to);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .btn:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
   .btn:active:not(:disabled) {
@@ -209,15 +236,13 @@
   }
 
   .btn-primary {
+    --to: var(--color-blue-700);
     background: var(--color-blue-600);
     color: #fff;
   }
 
-  .btn-primary:hover:not(:disabled) {
-    background: var(--color-blue-700);
-  }
-
   .btn-quiet {
+    --to: var(--color-gray-200);
     color: var(--ink);
     border: 1px solid var(--color-gray-300);
   }
@@ -227,18 +252,59 @@
   }
 
   .dark .btn-quiet {
+    --to: var(--color-slate-700);
     border-color: var(--color-slate-600);
+  }
+
+  .link,
+  .link-quiet {
+    line-height: 1.25;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1.5px content-box;
   }
 
   .link {
     color: var(--color-blue-600);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
   }
 
-  .link:hover {
-    text-decoration-thickness: 2px;
+  .link:disabled {
+    background: none;
+  }
+
+  /* No line until it is pointed at. For menus, where the place already says it is a link. */
+  .link-quiet {
+    background-position-x: 100%;
+    background-size: 0 1.5px;
+    transition: background-size 0.35s var(--ease-out);
+  }
+
+  .link-quiet:focus-visible,
+  .link-quiet.is-here {
+    background-position-x: 0;
+    background-size: 100% 1.5px;
+  }
+
+  @media (hover: hover) {
+    .btn:hover:not(:disabled)::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .link:hover:not(:disabled) {
+      animation: redraw 0.6s var(--ease-out);
+    }
+
+    .link-quiet:hover {
+      background-position-x: 0;
+      background-size: 100% 1.5px;
+    }
+  }
+
+  /* High contrast modes drop backgrounds, so use a real underline there. */
+  @media (forced-colors: active) {
+    .link,
+    .link-quiet {
+      text-decoration: underline;
+    }
   }
 
   .dark .link {
@@ -274,10 +340,383 @@
   }
 
   .field-label {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
     margin-bottom: 0.375rem;
     font-weight: 500;
     color: var(--ink);
+  }
+
+  /* ---- The app: projects, plans and computations ---- */
+
+  .app-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.008em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .step-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .group-title {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    color: var(--ink);
+  }
+
+  .hint {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .panel {
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-xl);
+    background: var(--sheet);
+  }
+
+  /* Things that must be read. The colour of the bar says how urgent it is. */
+  .notice {
+    --bar: var(--color-blue-500);
+    border: 1px solid var(--hairline);
+    border-left: 4px solid var(--bar);
+    border-radius: var(--radius-md);
+    background: var(--sheet);
+    color: var(--ink);
+  }
+
+  .notice-warn {
+    --bar: #c98a1b;
+  }
+
+  .notice-bad {
+    --bar: var(--color-verge);
+  }
+
+  .notice-good {
+    --bar: var(--color-green-500);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.375rem;
+    color: var(--ink-soft);
+  }
+
+  .back-link:hover {
+    color: var(--ink);
+  }
+
+  .back-link > svg {
+    transition: translate 0.2s var(--ease-out);
+  }
+
+  .back-link:hover > svg {
+    translate: -0.1875rem 0;
+  }
+
+  /* Working buttons change colour in place. Only the main ones are drawn across. */
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.875rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .btn-sm::before,
+  .btn-quiet::before,
+  .btn-soft::before {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .btn-sm:hover:not(:disabled)::before,
+  .btn-quiet:hover:not(:disabled)::before,
+  .btn-soft:hover:not(:disabled)::before {
+    opacity: 1;
+  }
+
+  .btn-quiet {
+    background: var(--sheet);
+  }
+
+  .btn-soft {
+    --to: var(--color-blue-200);
+    background: var(--color-blue-100);
+    color: var(--color-blue-700);
+  }
+
+  .dark .btn-soft {
+    --to: var(--color-blue-800);
+    background: var(--color-blue-900);
+    color: var(--color-blue-200);
+  }
+
+  .btn-danger {
+    color: #a92a22;
+  }
+
+  .dark .btn-danger {
+    color: #f0938b;
+  }
+
+  .btn-delete {
+    --to: #a92a22;
+    background: var(--color-verge);
+    color: #fff;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-md);
+    color: var(--ink-soft);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--color-gray-200);
+    color: var(--ink);
+  }
+
+  .dark .icon-btn:hover {
+    background: var(--color-slate-700);
+  }
+
+  .icon-btn.is-danger:hover {
+    color: #a92a22;
+  }
+
+  .dark .icon-btn.is-danger:hover {
+    color: #f0938b;
+  }
+
+  /* Small actions that belong to a row of a table. */
+  .row-action {
+    padding: 0.25rem 0.375rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    color: var(--ink-soft);
+  }
+
+  .row-action:hover {
+    background: var(--color-gray-200);
+    color: var(--ink);
+  }
+
+  .dark .row-action:hover {
+    background: var(--color-slate-700);
+  }
+
+  .row-action.is-danger:hover {
+    color: #a92a22;
+  }
+
+  .dark .row-action.is-danger:hover {
+    color: #f0938b;
+  }
+
+  .check {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+    accent-color: var(--color-blue-600);
+  }
+
+  /* Bring a file in. Always above the table it fills. */
+  .import-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: 0.875rem 1rem;
+    border: 1px dashed var(--color-gray-400);
+    border-radius: var(--radius-xl);
+    background: var(--sheet);
+  }
+
+  .import-bar svg {
+    flex: none;
+  }
+
+  .dark .import-bar {
+    border-color: var(--color-slate-600);
+  }
+
+  /* Tables of survey data. Cells are typed into directly, as in a spreadsheet. */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-plan);
+    font-size: 1.0625rem;
+    color: var(--ink);
+  }
+
+  .data-table :is(th, td) {
+    padding: 0.5rem 0.875rem;
+    text-align: left;
+  }
+
+  .data-table td:not([colspan]) {
+    white-space: nowrap;
+  }
+
+  .data-table thead {
+    background: var(--color-gray-100);
+  }
+
+  .dark .data-table thead {
+    background: var(--color-slate-700);
+  }
+
+  .data-table th {
+    font-weight: 600;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .data-table tbody tr {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .data-table td:has(> .cell, > div > .cell) {
+    padding: 0;
+    border-right: 1px solid var(--hairline);
+  }
+
+  .cell {
+    width: 100%;
+    min-width: 5.5rem;
+    min-height: 2.625rem;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+  }
+
+  select.cell {
+    padding-right: 0.25rem;
+  }
+
+  .cell::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  .cell:hover:not(:disabled, [readonly]) {
+    background: var(--color-blue-50);
+  }
+
+  .dark .cell:hover:not(:disabled, [readonly]) {
+    background: var(--color-slate-700);
+  }
+
+  .cell:focus {
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: -2px;
+  }
+
+  .cell:is(:disabled, [readonly]) {
+    color: var(--ink-soft);
+    background: var(--color-gray-50);
+  }
+
+  .dark .cell:is(:disabled, [readonly]) {
+    background: var(--color-slate-900);
+  }
+
+  .dark .cell option,
+  .dark .field option {
+    background: var(--color-slate-800);
+  }
+
+  /* A line of a summary: what it is, then its value. */
+  .fact {
+    display: grid;
+    grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+    gap: 0.125rem 1rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--hairline);
+    color: var(--ink);
+  }
+
+  .fact > :first-child {
+    color: var(--ink-soft);
+  }
+
+  .fact > div {
+    grid-column: 2;
+  }
+
+  /* The main action of a step stays in reach at the bottom of the window. */
+  .step-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--color-gray-300);
+    background: var(--color-gray-50);
+  }
+
+  .dark .step-actions {
+    border-color: var(--color-slate-600);
+    background: var(--color-slate-900);
+  }
+
+  .modal-shade {
+    background: rgb(10 27 45 / 0.55);
+  }
+
+  .modal {
+    border-radius: var(--radius-2xl);
+    background: var(--sheet);
+    color: var(--ink);
+    box-shadow: 0 30px 70px -20px rgb(10 27 45 / 0.5);
+  }
+}
+
+/* The line runs off to the right, then is drawn again from the left. */
+@keyframes redraw {
+  0% {
+    background-position-x: 100%;
+    background-size: 100% 1.5px;
+  }
+  40% {
+    background-position-x: 100%;
+    background-size: 0 1.5px;
+  }
+  40.01% {
+    background-position-x: 0;
+    background-size: 0 1.5px;
+  }
+  100% {
+    background-position-x: 0;
+    background-size: 100% 1.5px;
   }
 }
 

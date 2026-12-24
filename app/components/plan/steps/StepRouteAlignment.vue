@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="mb-6">
-      <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
+      <h2 class="step-title mb-2">
         Route Alignment (Plan View)
       </h2>
       <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -13,15 +13,15 @@
 
     <!-- Plan view settings -->
     <div
-      class="bg-gray-50 dark:bg-slate-900/40 rounded-md border border-gray-200 dark:border-slate-700 p-4 space-y-4 mb-6"
+      class="panel p-5 space-y-4 mb-6"
     >
-      <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+      <h3 class="group-title">
         Plan View Settings
       </h3>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
         <div>
           <label
-            class="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1 flex items-center gap-1"
+            class="field-label"
           >
             Right of Way Width (m)
             <InfoTip
@@ -33,7 +33,7 @@
             type="number"
             step="1"
             min="0"
-            class="w-full text-sm rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="field"
           />
         </div>
         <label
@@ -42,7 +42,7 @@
           <input
             type="checkbox"
             v-model="local.params.show_plan_view"
-            class="rounded border-gray-300 dark:border-slate-600 text-blue-600 focus:ring-2 focus:ring-blue-500"
+            class="check"
           />
           <span class="flex items-center gap-1">
             Draw plan view
@@ -57,7 +57,7 @@
           <input
             type="checkbox"
             v-model="local.params.show_chainage_labels"
-            class="rounded border-gray-300 dark:border-slate-600 text-blue-600 focus:ring-2 focus:ring-blue-500"
+            class="check"
           />
           <span class="flex items-center gap-1">
             Chainage labels
@@ -70,21 +70,21 @@
     </div>
 
     <!-- Stations Table -->
-    <div class="flex items-center justify-between mb-2">
-      <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-2">
+      <h3 class="group-title">
         Station Coordinates
       </h3>
       <div class="flex gap-2">
         <button
           v-if="missingStations.length && local.params.show_plan_view"
           @click="prefillFromElevations"
-          class="px-3 py-1.5 text-xs border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-50 dark:hover:bg-slate-700"
+          class="btn btn-sm btn-quiet"
         >
           Prefill from elevation data
         </button>
         <button
           @click="downloadTemplate"
-          class="px-3 py-1.5 text-xs border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-50 dark:hover:bg-slate-700"
+          class="btn btn-sm btn-quiet"
         >
           Download Template
         </button>
@@ -97,7 +97,7 @@
             class="hidden"
           />
           <span
-            class="inline-block px-3 py-1.5 text-xs bg-blue-600 text-white rounded hover:bg-blue-700"
+            class="btn btn-sm btn-soft"
           >
             Import CSV/TXT
           </span>
@@ -110,9 +110,9 @@
          says so and offers the file back instead. -->
     <div
       v-if="showingPreview"
-      class="mb-4 rounded-md border border-blue-300 bg-blue-50 dark:border-blue-800/60 dark:bg-blue-900/20 px-3 py-2"
+      class="notice mb-4 px-3 py-2"
     >
-      <p class="text-xs text-blue-900 dark:text-blue-200">
+      <p class="text-sm text-blue-900 dark:text-blue-200">
         These stations came from
         <strong>{{ uploadedFileName || "an uploaded file" }}</strong
         >. The alignment holds
@@ -127,26 +127,22 @@
         type="button"
         :disabled="removingUpload"
         @click="onRemoveUpload"
-        class="mt-2 text-[11px] font-medium text-blue-700 hover:underline disabled:opacity-50 dark:text-blue-300"
+        class="link text-[0.9375rem] mt-2"
       >
         {{ removingUpload ? "Removing…" : "Remove the uploaded file" }}
       </button>
     </div>
 
     <div
-      class="border border-gray-200 dark:border-slate-700 rounded-lg overflow-hidden mb-4"
+      class="panel overflow-hidden mb-4"
     >
       <div class="overflow-x-auto max-h-96">
-        <table class="w-full text-sm">
-          <thead
-            class="bg-gray-50 dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700"
-          >
+        <table class="data-table">
+          <thead>
             <tr>
               <th
                 v-for="col in tableColumns"
-                :key="col.key"
-                class="px-3 py-2 text-left"
-              >
+                :key="col.key">
                 <span class="flex items-center gap-1">
                   {{ col.label }}
                   <InfoTip
@@ -155,20 +151,16 @@
                   />
                 </span>
               </th>
-              <th class="px-3 py-2 w-10"></th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
             <tr
               v-for="(row, idx) in local.stations"
-              :key="row._key"
-              class="border-b border-gray-100 dark:border-slate-700/60"
-            >
+              :key="row._key">
               <td
                 v-for="col in tableColumns"
-                :key="col.key"
-                class="px-3 py-1.5"
-              >
+                :key="col.key">
                 <input
                   :value="(row as any)[col.key]"
                   :type="col.type === 'text' ? 'text' : 'number'"
@@ -176,20 +168,18 @@
                   :placeholder="col.placeholder"
                   :readonly="showingPreview"
                   :class="[
-                    col.type === 'text' ? 'w-28' : 'w-40',
-                    'text-sm rounded border border-gray-300 dark:border-slate-600 text-gray-900 dark:text-gray-100 px-2 py-1',
-                    showingPreview
-                      ? 'bg-gray-100 dark:bg-slate-800 cursor-not-allowed'
-                      : 'bg-white dark:bg-slate-700',
+                    col.type === 'text' ? 'min-w-28' : 'min-w-40',
+                    'cell',
+                    showingPreview && 'cursor-not-allowed',
                   ]"
                   @input="setCell(row, col, ($event.target as HTMLInputElement).value)"
                 />
               </td>
-              <td class="px-3 py-1.5">
+              <td>
                 <button
                   v-if="!showingPreview"
                   @click="local.stations.splice(idx, 1)"
-                  class="text-red-500 hover:text-red-700 text-xs"
+                  class="row-action is-danger"
                 >
                   ✕
                 </button>
@@ -198,7 +188,7 @@
             <tr v-if="!local.stations.length">
               <td
                 :colspan="tableColumns.length + 1"
-                class="px-3 py-6 text-center text-sm text-gray-500 dark:text-gray-400"
+                class="text-center text-gray-600 dark:text-gray-400"
               >
                 No stations yet — prefill from your elevation data or add rows.
               </td>
@@ -210,13 +200,13 @@
 
     <button
       @click="addRow"
-      class="px-3 py-1.5 text-xs border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-50 dark:hover:bg-slate-700"
+      class="btn btn-sm btn-quiet"
     >
       + Add Station
     </button>
 
     <!-- Actions -->
-    <div class="flex justify-between items-center gap-3 mt-8">
+    <div class="step-actions justify-between">
       <button
         @click="skip"
         :disabled="loading"
@@ -227,7 +217,7 @@
       <button
         @click="saveAndContinue"
         :disabled="loading || !isValid"
-        class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        class="btn btn-primary"
       >
         {{ loading ? "Saving..." : "Save & Continue" }}
       </button>
@@ -444,6 +434,14 @@ const uploaded = computed(
   () => uploadedThisSession.value || Boolean(props.pointSource?.uploaded_at),
 );
 const uploadedFileName = computed(() => props.pointSource?.file_name ?? "");
+// Uploaded stations are already on the server, so only typed ones can be lost.
+useUnsavedForm(
+  () => ({
+    stations: uploaded.value ? "file" : local.stations,
+    params: local.params,
+  }),
+  uploaded
+);
 const showingPreview = computed(
   () => uploaded.value || storedStationCount.value > local.stations.length,
 );

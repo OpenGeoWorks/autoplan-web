@@ -1,10 +1,10 @@
 <template>
   <div>
-    <div class="flex items-center justify-between mb-4">
-      <h2 class="text-lg font-semibold">Back Computation</h2>
-      <div v-if="props.planType !== 'route'">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-4">
+      <h2 class="step-title">Back Computation</h2>
+      <div v-if="props.planType !== 'route'" class="flex items-center gap-2">
         <label class="text-sm mr-2">Parcel:</label>
-        <select v-model="selectedIndex" class="border rounded px-2 py-1">
+        <select v-model="selectedIndex" class="field">
           <option
             v-for="(p, idx) in parcelsWithIndex"
             :key="p._key"
@@ -14,7 +14,7 @@
           </option>
         </select>
       </div>
-      <div v-else class="text-sm text-gray-600">Route Survey Computation</div>
+      <div v-else class="text-sm text-gray-600 dark:text-gray-400">Route Survey Computation</div>
     </div>
 
     <div v-if="loadingLocal" class="animate-pulse space-y-3">
@@ -30,39 +30,39 @@
         <div class="mb-2 flex justify-end">
           <CoordinatePrecisionSelector v-model="coordinatePrecision" />
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full table-auto border-collapse">
+        <div class="panel overflow-x-auto">
+          <table class="data-table table-auto">
             <thead>
-              <tr class="text-left border-b">
-                <th class="px-2 py-1">Distance (m)</th>
-                <th class="px-2 py-1">Bearing</th>
-                <th class="px-2 py-1">Departure</th>
-                <th class="px-2 py-1">Latitude</th>
-                <th class="px-2 py-1">Easting (mE)</th>
-                <th class="px-2 py-1">Northing (mN)</th>
-                <th class="px-2 py-1">ID</th>
+              <tr>
+                <th>Distance (m)</th>
+                <th>Bearing</th>
+                <th>Departure</th>
+                <th>Latitude</th>
+                <th>Easting (mE)</th>
+                <th>Northing (mN)</th>
+                <th>ID</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="px-2 py-1"></td>
-                <td class="px-2 py-1"></td>
-                <td class="px-2 py-1"></td>
-                <td class="px-2 py-1"></td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(legs[0].from.easting) }}</td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(legs[0].from.northing) }}</td>
-                <td class="px-2 py-1">{{ legs[0].from.id }}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>{{ formatCoordinateValue(legs[0].from.easting) }}</td>
+                <td>{{ formatCoordinateValue(legs[0].from.northing) }}</td>
+                <td>{{ legs[0].from.id }}</td>
               </tr>
-              <tr v-for="(leg, i) in legs" :key="i" class="border-t">
-                <td class="px-2 py-1">{{ formatCoordinateValue(leg.distance) }}</td>
-                <td class="px-2 py-1">
+              <tr v-for="(leg, i) in legs" :key="i">
+                <td>{{ formatCoordinateValue(leg.distance) }}</td>
+                <td>
                   {{ formatBearing(leg.bearing?.decimal) }}
                 </td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(leg.delta_easting) }}</td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(leg.delta_northing) }}</td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(leg.to.easting) }}</td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(leg.to.northing) }}</td>
-                <td class="px-2 py-1">{{ leg.to.id }}</td>
+                <td>{{ formatCoordinateValue(leg.delta_easting) }}</td>
+                <td>{{ formatCoordinateValue(leg.delta_northing) }}</td>
+                <td>{{ formatCoordinateValue(leg.to.easting) }}</td>
+                <td>{{ formatCoordinateValue(leg.to.northing) }}</td>
+                <td>{{ leg.to.id }}</td>
               </tr>
             </tbody>
           </table>
@@ -99,9 +99,9 @@
         </div>
       </div>
 
-      <div class="flex justify-end mt-4">
+      <div class="step-actions justify-end">
         <button
-          class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+          class="btn btn-primary"
           @click="emitComplete"
         >
           Continue to Drawing

@@ -5,10 +5,11 @@
     <section class="bg-white py-20 md:py-32 dark:bg-slate-900">
       <div class="wrap">
         <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 class="heading max-w-3xl">Move a beacon and the plan keeps up</h2>
+          <h2 class="heading max-w-3xl">Every figure comes from the coordinates</h2>
           <p class="max-w-sm text-xl leading-snug text-gray-600 dark:text-gray-400">
-            Drag any point on this plan. Bearings, distances and areas come
-            straight from the coordinates.
+            Drag a beacon on this sample to see the bearings, distances and areas
+            change. In AutoPlan, you edit the coordinate table and generate the
+            plan again.
           </p>
         </div>
       </div>
@@ -42,49 +43,36 @@
       </div>
     </section>
 
-    <section class="bg-verge text-white">
-      <div class="wrap grid gap-y-14 py-20 md:grid-cols-2 md:gap-x-14 md:py-28">
-        <div>
-          <h2 class="text-xl font-semibold">Bring any of these</h2>
-          <p class="mega mt-4">CSV, TXT, XLSX, DXF, DWG</p>
-          <p class="mt-6 max-w-sm text-lg">
-            Match up the columns after you choose a file. Old drawings work for
-            cadastral plans.
-          </p>
-        </div>
-        <div>
-          <h2 class="text-xl font-semibold">Leave with these</h2>
-          <p class="mega mt-4">PDF, DXF, DWG</p>
-          <p class="mt-6 max-w-sm text-lg">
-            Parcels, topography and layouts print at true scale. The CAD files
-            hold your real coordinates.
-          </p>
+    <section class="bg-gray-100 py-20 md:py-28 dark:bg-slate-950">
+      <div class="wrap"><SiteFileToPlan /></div>
+    </section>
+
+    <section id="testimonials" class="bg-white dark:bg-slate-900">
+      <div class="wrap grid gap-x-16 gap-y-8 py-20 md:py-28 lg:grid-cols-[1fr_2fr]">
+        <h2 class="max-w-[18ch] text-2xl leading-tight font-semibold text-gray-900 md:text-3xl dark:text-white">
+          What surveyors say about AutoPlan
+        </h2>
+        <div class="divide-y divide-gray-200 dark:divide-slate-700">
+          <figure
+            v-for="q in quotes"
+            :key="q.name"
+            class="grid gap-x-10 gap-y-3 py-8 first:pt-0 last:pb-0 md:grid-cols-[1.5fr_1fr]"
+          >
+            <blockquote class="text-2xl leading-snug font-medium text-gray-900 dark:text-white">“{{ q.text }}”</blockquote>
+            <figcaption class="leading-snug text-gray-600 md:pt-1.5 dark:text-gray-400">
+              <span class="block font-semibold text-gray-900 dark:text-white">{{ q.name }}</span>
+              {{ q.role }}
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="wrap grid gap-x-16 gap-y-14 py-20 md:py-32 lg:grid-cols-[1.7fr_1fr] lg:items-end">
-      <h2 class="sr-only">What surveyors have said</h2>
-      <figure>
-        <blockquote class="display">“{{ quotes[1]!.text }}”</blockquote>
-        <figcaption class="mt-7 text-lg text-gray-600 dark:text-gray-400">
-          <span class="font-semibold text-gray-900 dark:text-white">{{ quotes[1]!.name }}</span>, {{ quotes[1]!.role }}
-        </figcaption>
-      </figure>
-      <div class="space-y-10">
-        <figure v-for="q in [quotes[2]!, quotes[0]!]" :key="q.name">
-          <blockquote class="text-2xl leading-snug font-medium text-gray-900 dark:text-white">“{{ q.text }}”</blockquote>
-          <figcaption class="mt-3 text-gray-600 dark:text-gray-400">
-            <span class="font-semibold text-gray-900 dark:text-white">{{ q.name }}</span><template v-if="q.role">, {{ q.role }}</template>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="bg-plan text-white">
-      <div class="wrap py-20 md:py-28">
-        <h2 class="mega max-w-5xl">Try it on a survey you have already drawn</h2>
-        <NuxtLink to="/dashboard" class="btn btn-lg mt-10 bg-white text-plan hover:bg-blue-100">Start a project</NuxtLink>
+    <section class="relative isolate overflow-hidden bg-plan text-white">
+      <SitePlanFigure type="layout" label="" aria-hidden="true" class="estate" />
+      <div class="wrap py-24 md:py-40">
+        <h2 class="mega max-w-[15ch]">Try it on a survey you have already drawn</h2>
+        <NuxtLink to="/dashboard" class="btn btn-lg mt-10 bg-white text-plan">Start a project</NuxtLink>
       </div>
     </section>
   </div>
@@ -102,11 +90,6 @@ const computations = [
 
 const quotes = [
   {
-    text: "Great Innovation!",
-    name: "Surv. Suru Whenayon Peter",
-    role: "Lecturer, The Federal Polytechnic Ede, Osun State",
-  },
-  {
     text: "Wow. This is a laudable achievement. Well done.",
     name: "Surv. Zimuzochukwu Nwachukwu",
     role: "Geomatics Professional",
@@ -115,9 +98,14 @@ const quotes = [
     text: "Very lovely tool. Kudos to Surv Alabi and colleagues.",
     name: "Dr. Chukwuma Okolie",
   },
+  {
+    text: "Great Innovation!",
+    name: "Surv. Suru Whenayon Peter",
+    role: "Lecturer, The Federal Polytechnic Ede, Osun State",
+  },
 ];
 
-const title = "AutoPlan: survey computations and plan drawing in the browser";
+const title = "AutoPlan: survey computations and plan drawing online";
 const description =
   "Import coordinates, run survey computations and draw cadastral, topographic, layout and route plans to scale. Export to PDF, DXF and DWG.";
 
@@ -130,3 +118,36 @@ useHead({
   ],
 });
 </script>
+
+<style scoped>
+/* The 127 plot estate from the sample survey, running off the page. */
+.estate {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -28%;
+  width: max(80%, 56rem);
+  transform: translateY(-50%) rotate(-7deg);
+  --verge: rgb(255 255 255 / 0.75);
+}
+.estate :deep(.plot) {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.34);
+}
+.estate :deep(.commercial) {
+  fill: rgb(255 255 255 / 0.07);
+}
+.estate :deep(.school) {
+  fill: rgb(255 255 255 / 0.16);
+}
+@media (max-width: 63.99rem) {
+  .estate {
+    top: auto;
+    right: -14rem;
+    bottom: -9rem;
+    width: 44rem;
+    transform: rotate(-7deg);
+    opacity: 0.55;
+  }
+}
+</style>

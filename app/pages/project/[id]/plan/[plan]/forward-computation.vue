@@ -1,37 +1,38 @@
 <template>
   <UserHeader />
+  <UnsavedChangesDialog :guard="unsaved" />
 
   <div class="min-h-screen bg-gray-50 dark:bg-slate-900 pt-24 pb-12">
-    <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Back -->
       <div class="mb-4">
         <button
-          @click="navigateTo(isComputationOnly ? `/project/${projectId}/plan/${planId}` : `/project/${projectId}/plan/${planId}/edit`)"
-          class="inline-flex items-center gap-2 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
+          @click="navigateTo(isComputationOnly ? `/project/${projectId}/plan/${planId}` : `/project/${projectId}/plan/${planId}/edit?step=1`)"
+          class="back-link"
         >
           <RiArrowLeftLine class="w-4 h-4" />
           {{ isComputationOnly ? 'Back to Details' : 'Back to Plan Edit' }}
         </button>
       </div>
 
-      <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">
+      <h1 class="app-title mb-7">
         Forward Computation
       </h1>
 
       <!-- Forward Computation Table -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mb-6"
+        class="mb-8"
       >
         <!-- File Upload Section -->
         <div
-          class="flex items-center justify-between gap-3 p-3 rounded-md border border-green-200 dark:border-slate-700 bg-green-50/70 dark:bg-slate-800/50 mb-4"
+          class="import-bar mb-4"
         >
           <div class="flex items-center gap-3">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
-              class="w-5 h-5 text-green-600 dark:text-green-400"
+              class="w-5 h-5 text-gray-600 dark:text-gray-400"
             >
               <path
                 d="M12 3a1 1 0 0 1 1 1v8.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4A1 1 0 0 1 8.707 10.293L11 12.586V4a1 1 0 0 1 1-1z"
@@ -41,14 +42,14 @@
               />
             </svg>
             <div>
-              <div class="text-xs font-medium text-gray-800 dark:text-gray-200">
+              <div class="text-sm font-medium text-gray-800 dark:text-gray-200">
                 Import data (CSV or TXT or XLS/XLSX)
               </div>
-              <div class="text-[11px] text-gray-600 dark:text-gray-400">
+              <div class="text-sm text-gray-600 dark:text-gray-400">
                 Columns: Distance, Degrees, Minutes, Seconds, Easting, Northing,
                 Point ID
               </div>
-              <div class="text-[10px] text-gray-500 dark:text-gray-500 mt-0.5">
+              <div class="text-sm text-gray-600 dark:text-gray-400 mt-0.5">
                 Supports comma, tab, or space separated files with optional
                 headers
               </div>
@@ -66,13 +67,13 @@
               type="button"
               @click="triggerForwardFile"
               :disabled="isLoading"
-              class="px-3 py-1.5 text-xs rounded bg-green-600 text-white hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+              class="btn btn-sm btn-soft"
             >
               Upload File
             </button>
             <button
               type="button"
-              class="px-3 py-1.5 text-xs rounded border border-green-300 text-green-700 hover:bg-green-50 dark:border-slate-600 dark:text-gray-200 dark:hover:bg-slate-700/60"
+              class="btn btn-sm btn-quiet"
               @click="downloadForwardTemplate"
             >
               Download Template
@@ -84,7 +85,7 @@
           <CoordinatePrecisionSelector v-model="coordinatePrecision" />
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="panel overflow-x-auto">
           <!-- Loading Skeleton -->
           <div v-if="isLoading" class="space-y-4">
             <div class="animate-pulse">
@@ -98,26 +99,26 @@
           </div>
 
           <!-- Actual Table -->
-          <table v-else class="w-full border-collapse">
+          <table v-else class="data-table">
             <thead>
-              <tr class="border-b border-gray-200 dark:border-slate-700">
+              <tr>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[120px]"
+                  class="font-medium min-w-[120px]"
                 >
                   Distance(m)
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[120px]"
+                  class="font-medium min-w-[120px]"
                 >
                   Degrees
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[120px]"
+                  class="font-medium min-w-[120px]"
                 >
                   Minutes
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[120px]"
+                  class="font-medium min-w-[120px]"
                 >
                   Seconds
                 </th>
@@ -134,27 +135,27 @@
                 <th
                   v-for="col in coordColumns"
                   :key="col.key"
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   {{ col.label }}
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[150px]"
+                  class="font-medium min-w-[150px]"
                 >
                   Easting Misclosure
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[150px]"
+                  class="font-medium min-w-[150px]"
                 >
                   Northing Misclosure
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[120px]"
+                  class="font-medium min-w-[120px]"
                 >
                   Point ID
                 </th>
                 <th
-                  class="text-center py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="text-center font-medium"
                 >
                   Actions
                 </th>
@@ -163,45 +164,43 @@
             <tbody>
               <tr
                 v-for="(row, index) in forwardRows"
-                :key="index"
-                class="border-b border-gray-100 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700"
-              >
-                <td class="py-3 px-4">
+                :key="index">
+                <td>
                   <input
                     v-model.number="row.distance"
                     type="number"
                     step="0.01"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="0.00"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="row.degrees"
                     type="number"
                     min="0"
                     max="359"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="0"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="row.minutes"
                     type="number"
                     min="0"
                     max="59"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="0"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="row.seconds"
                     type="number"
                     min="0"
                     max="59"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="0"
                   />
                 </td>
@@ -229,21 +228,21 @@
                     "
                   />
                 </td> -->
-                <td v-for="col in coordColumns" :key="col.key" class="py-3 px-4">
+                <td v-for="col in coordColumns" :key="col.key">
                   <input
                     :value="(row as any)[col.key]"
                     type="number"
                     step="0.001"
                     :placeholder="col.placeholder"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     @input="setCoordCell(row, col, ($event.target as HTMLInputElement).value)"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     type="text"
                     readonly
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-gray-50 dark:bg-slate-600 text-gray-900 dark:text-gray-100"
+                    class="cell"
                     :value="
                       row.eastingMisclosure !== null &&
                       row.eastingMisclosure !== undefined
@@ -253,11 +252,11 @@
                     placeholder="--"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     type="text"
                     readonly
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-gray-50 dark:bg-slate-600 text-gray-900 dark:text-gray-100"
+                    class="cell"
                     :value="
                       row.northingMisclosure !== null &&
                       row.northingMisclosure !== undefined
@@ -267,18 +266,18 @@
                     placeholder="--"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model="row.pointId"
                     type="text"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="A"
                   />
                 </td>
-                <td class="py-3 px-4 text-center">
+                <td class="text-center">
                   <button
                     @click="removeTableRow(index)"
-                    class="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                    class="icon-btn is-danger"
                     :disabled="forwardRows.length <= 1"
                   >
                     <RiDeleteBinLine class="w-4 h-4" />
@@ -288,7 +287,7 @@
               <tr v-if="forwardRows.length === 0">
                 <td
                   colspan="12"
-                  class="py-8 text-center text-gray-500 dark:text-gray-400"
+                  class="text-center text-gray-600 dark:text-gray-400 !py-8"
                 >
                   No coordinates added yet. Upload a file or add data manually.
                 </td>
@@ -298,10 +297,10 @@
         </div>
 
         <!-- Add Row Button -->
-        <div class="mt-4 flex justify-center">
+        <div class="mt-4 flex">
           <button
             @click="addTableRow"
-            class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+            class="btn btn-sm btn-quiet"
           >
             Add Row
           </button>
@@ -310,15 +309,15 @@
 
       <!-- Options and Actions -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6"
+        class="mb-8"
       >
-        <div class="flex items-center justify-between mb-6">
+        <div class="step-actions justify-between mb-6">
           <div class="flex items-center space-x-4">
             <label class="flex items-center space-x-2">
               <input
                 v-model="misclosureCorrection"
                 type="checkbox"
-                class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                class="check"
               />
               <span class="text-gray-700 dark:text-gray-300"
                 >Apply Misclosure Correction</span
@@ -326,11 +325,11 @@
             </label>
           </div>
 
-          <div class="flex space-x-3">
+          <div class="flex flex-wrap gap-3">
             <button
               @click="performComputation"
               :disabled="!canCompute || isComputing"
-              class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+              class="btn btn-primary"
             >
               <span v-if="isComputing" class="flex items-center space-x-2">
                 <svg
@@ -361,7 +360,7 @@
             <button
               v-if="computationResults"
               @click="showResultsModal = true"
-              class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              class="btn btn-quiet"
             >
               View Results
             </button>
@@ -371,7 +370,7 @@
         <!-- Error Section -->
         <div
           v-if="computationError"
-          class="mt-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg"
+          class="notice notice-bad mt-6 p-4"
         >
           <h3 class="font-semibold text-red-800 dark:text-red-300 mb-2">
             Error
@@ -384,7 +383,7 @@
         <!-- Success Section -->
         <div
           v-if="computationResults && !computationError"
-          class="mt-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg"
+          class="notice notice-good mt-6 p-4"
         >
           <h3 class="font-semibold text-green-800 dark:text-green-300 mb-2">
             Computation Completed
@@ -399,16 +398,16 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="bg-white dark:bg-slate-700 p-3 rounded border">
               <h4
-                class="font-medium text-green-800 dark:text-green-300 text-sm mb-2"
+                class="font-semibold text-gray-900 dark:text-white mb-2"
               >
                 Misclosure Analysis
               </h4>
-              <div class="space-y-1 text-xs">
+              <div class="space-y-1 text-sm">
                 <div class="flex justify-between">
                   <span class="text-gray-600 dark:text-gray-400"
                     >Northing Misclosure:</span
                   >
-                  <span class="font-mono text-gray-900 dark:text-gray-100">
+                  <span class="font-plan tabular-nums text-gray-900 dark:text-gray-100">
                     {{
                       computationResults.data?.northing_misclosure?.toFixed(
                         3
@@ -420,7 +419,7 @@
                   <span class="text-gray-600 dark:text-gray-400"
                     >Easting Misclosure:</span
                   >
-                  <span class="font-mono text-gray-900 dark:text-gray-100">
+                  <span class="font-plan tabular-nums text-gray-900 dark:text-gray-100">
                     {{
                       computationResults.data?.easting_misclosure?.toFixed(3) ||
                       "0.000"
@@ -432,16 +431,16 @@
 
             <div class="bg-white dark:bg-slate-700 p-3 rounded border">
               <h4
-                class="font-medium text-green-800 dark:text-green-300 text-sm mb-2"
+                class="font-semibold text-gray-900 dark:text-white mb-2"
               >
                 Traverse Summary
               </h4>
-              <div class="space-y-1 text-xs">
+              <div class="space-y-1 text-sm">
                 <div class="flex justify-between">
                   <span class="text-gray-600 dark:text-gray-400"
                     >Total Distance:</span
                   >
-                  <span class="font-mono text-gray-900 dark:text-gray-100">
+                  <span class="font-plan tabular-nums text-gray-900 dark:text-gray-100">
                     {{ formatCoordinateValue(computationResults.data?.traverse?.total_distance, "0.00") }}
                     m
                   </span>
@@ -450,7 +449,7 @@
                   <span class="text-gray-600 dark:text-gray-400"
                     >Correction Applied:</span
                   >
-                  <span class="font-mono text-gray-900 dark:text-gray-100">
+                  <span class="font-plan tabular-nums text-gray-900 dark:text-gray-100">
                     {{ misclosureCorrection ? "Yes" : "No" }}
                   </span>
                 </div>
@@ -460,7 +459,7 @@
 
           <!-- Misclosure Status -->
           <div
-            class="mt-3 p-2 rounded text-xs"
+            class="mt-3 p-2 rounded text-sm"
             :class="
               misclosureCorrection
                 ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300'
@@ -570,6 +569,7 @@ const forwardRows = ref<ForwardRow[]>([
 const misclosureCorrection = ref(false);
 const computationResults = ref<any>(null);
 const computationError = ref("");
+const unsaved = useUnsavedGuard(() => ({ rows: forwardRows.value, correct: misclosureCorrection.value }));
 const showResultsModal = ref(false);
 const showChoiceModal = ref(false);
 const choiceSubmitting = ref(false);
@@ -691,6 +691,7 @@ const fetchPlanData = async () => {
     console.error("Failed to fetch plan data:", error);
   } finally {
     isLoading.value = false;
+    unsaved.saved();
   }
 };
 
@@ -903,6 +904,7 @@ const performComputation = async () => {
       };
 
       await $axios.put(`/plan/forward-data/edit/${planId}`, savePayload);
+      unsaved.saved();
     } catch (saveError: any) {
       console.error("Failed to save forward computation data:", saveError);
     }

@@ -3,15 +3,15 @@
     v-if="isOpen"
     class="fixed inset-0 z-50 flex items-center justify-center"
   >
-    <div class="absolute inset-0 bg-black/50" @click="isOpen = false"></div>
+    <div class="modal-shade absolute inset-0" @click="isOpen = false"></div>
 
     <div
-      class="relative bg-white dark:bg-slate-800 rounded-lg shadow-lg max-w-2xl w-full mx-4 z-10 overflow-auto max-h-[90vh]"
+      class="modal relative max-w-2xl w-full mx-4 z-10 overflow-auto max-h-[90vh]"
     >
       <div
         class="p-4 border-b border-gray-200 dark:border-slate-700 flex items-center justify-between"
       >
-        <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+        <h2 class="step-title">
           Edit Embellishment Details
         </h2>
         <button
@@ -25,7 +25,7 @@
       <form @submit.prevent="handleSave" class="p-4 space-y-4">
         <!-- Project's Information -->
         <div>
-          <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">
+          <h3 class="group-title mb-3">
             Project's Information
           </h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -37,7 +37,7 @@
               <input
                 v-model="localData.name"
                 type="text"
-                class="mt-1 w-full border border-gray-300 dark:border-slate-600 rounded px-3 py-2 bg-white dark:bg-slate-700 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                class="field mt-1"
                 placeholder="Auto Plan"
               />
             </div>
@@ -49,7 +49,7 @@
               <input
                 v-model="localData.personel_name"
                 type="text"
-                class="mt-1 w-full border border-gray-300 dark:border-slate-600 rounded px-3 py-2 bg-white dark:bg-slate-700 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                class="field mt-1"
                 placeholder="Jane Doe"
               />
             </div>
@@ -61,7 +61,7 @@
               <input
                 v-model="localData.surveyor_name"
                 type="text"
-                class="mt-1 w-full border border-gray-300 dark:border-slate-600 rounded px-3 py-2 bg-white dark:bg-slate-700 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                class="field mt-1"
                 placeholder="Surveyor Alabi"
               />
             </div>
@@ -71,7 +71,7 @@
         <div class="flex items-center justify-end gap-2">
           <button
             type="button"
-            class="px-4 py-2 border border-gray-300 dark:border-slate-600 rounded text-gray-800 dark:text-gray-200 bg-white dark:bg-slate-700 hover:bg-gray-50 dark:hover:bg-slate-600"
+            class="btn btn-quiet"
             :disabled="saving"
             :class="{ 'opacity-50 cursor-not-allowed': saving }"
             @click="isOpen = false"
@@ -80,7 +80,7 @@
           </button>
           <button
             type="submit"
-            class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            class="btn btn-primary"
             :disabled="saving"
             :class="{ 'opacity-50 cursor-not-allowed': saving }"
           >

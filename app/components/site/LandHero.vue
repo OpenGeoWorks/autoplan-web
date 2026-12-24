@@ -8,12 +8,12 @@
         <div class="copy" :style="live ? { opacity: first, transform: `translateY(${(1 - first) * -24}px)`, visibility: first < 0.02 ? 'hidden' : 'visible' } : undefined">
           <h1 class="mega">The land, drawn to scale</h1>
           <p class="mt-6 max-w-[21rem] text-xl leading-snug text-white/85">
-            AutoPlan turns field coordinates into finished survey plans, computed
-            and drawn in your browser.
+            AutoPlan turns field coordinates into finished survey plans. It runs
+            online, so there is nothing to install.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <NuxtLink to="/dashboard" class="btn btn-lg bg-white text-plan hover:bg-blue-100">Start a project</NuxtLink>
-            <NuxtLink to="/demo" class="py-2 font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white">Watch the demos</NuxtLink>
+            <NuxtLink to="/dashboard" class="btn btn-lg bg-white text-plan">Start a project</NuxtLink>
+            <NuxtLink to="/demo" class="link py-2 font-semibold !text-white">Watch the demos</NuxtLink>
           </div>
         </div>
 

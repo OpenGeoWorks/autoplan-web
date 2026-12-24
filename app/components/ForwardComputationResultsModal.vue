@@ -3,17 +3,17 @@
     v-if="show"
     class="fixed inset-0 z-50 flex items-center justify-center p-4"
   >
-    <div class="absolute inset-0 bg-black/50" @click="$emit('close')"></div>
+    <div class="modal-shade absolute inset-0" @click="$emit('close')"></div>
 
     <div
-      class="relative bg-white dark:bg-slate-800 rounded-lg shadow-xl max-w-[95vw] w-full max-h-[90vh] overflow-hidden"
+      class="modal relative flex max-h-[90dvh] w-full max-w-[95vw] flex-col overflow-hidden"
     >
       <!-- Header -->
       <div
         class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-slate-600"
       >
         <div>
-          <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100">
+          <h2 class="step-title">
             Forward Computation Results
           </h2>
           <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -22,7 +22,7 @@
         </div>
         <button
           @click="$emit('close')"
-          class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+          class="icon-btn"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -36,36 +36,36 @@
       </div>
 
       <!-- Content -->
-      <div class="p-6 overflow-auto max-h-[calc(90vh-200px)]">
+      <div class="min-h-0 flex-1 overflow-auto p-6">
         <!-- Summary -->
         <div
           v-if="summary"
           class="mb-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"
         >
-          <div class="bg-gray-50 dark:bg-slate-700 p-4 rounded border border-gray-200 dark:border-slate-600">
-            <h4 class="font-medium text-gray-800 dark:text-gray-300 text-sm mb-2">Total Distance</h4>
-            <p class="font-mono text-gray-900 dark:text-gray-100">{{ summary.totalDistance }} m</p>
+          <div class="panel p-5">
+            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Total Distance</h4>
+            <p class="font-plan tabular-nums text-gray-900 dark:text-gray-100">{{ summary.totalDistance }} m</p>
           </div>
-          <div class="bg-gray-50 dark:bg-slate-700 p-4 rounded border border-gray-200 dark:border-slate-600">
-            <h4 class="font-medium text-gray-800 dark:text-gray-300 text-sm mb-2">Number of Stations</h4>
-            <p class="font-mono text-gray-900 dark:text-gray-100">{{ summary.stations }}</p>
+          <div class="panel p-5">
+            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Number of Stations</h4>
+            <p class="font-plan tabular-nums text-gray-900 dark:text-gray-100">{{ summary.stations }}</p>
           </div>
-          <div class="bg-gray-50 dark:bg-slate-700 p-4 rounded border border-gray-200 dark:border-slate-600">
-            <h4 class="font-medium text-gray-800 dark:text-gray-300 text-sm mb-2">Misclosure</h4>
-            <div class="space-y-1 text-xs">
+          <div class="panel p-5">
+            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Misclosure</h4>
+            <div class="space-y-1 text-sm">
               <div class="flex justify-between">
                 <span class="text-gray-600 dark:text-gray-400">Northing:</span>
-                <span class="font-mono text-gray-900 dark:text-gray-100">{{ summary.northingMisclosure }} m</span>
+                <span class="font-plan tabular-nums text-gray-900 dark:text-gray-100">{{ summary.northingMisclosure }} m</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-gray-600 dark:text-gray-400">Easting:</span>
-                <span class="font-mono text-gray-900 dark:text-gray-100">{{ summary.eastingMisclosure }} m</span>
+                <span class="font-plan tabular-nums text-gray-900 dark:text-gray-100">{{ summary.eastingMisclosure }} m</span>
               </div>
             </div>
           </div>
-          <div class="bg-gray-50 dark:bg-slate-700 p-4 rounded border border-gray-200 dark:border-slate-600">
-            <h4 class="font-medium text-gray-800 dark:text-gray-300 text-sm mb-2">Area</h4>
-            <p class="font-mono text-gray-900 dark:text-gray-100">{{ summary.area }}</p>
+          <div class="panel p-5">
+            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Area</h4>
+            <p class="font-plan tabular-nums text-gray-900 dark:text-gray-100">{{ summary.area }}</p>
           </div>
         </div>
 
@@ -73,56 +73,54 @@
         <div class="mb-2 flex justify-end">
           <CoordinatePrecisionSelector v-model="coordinatePrecision" />
         </div>
-        <div class="overflow-x-auto border border-gray-200 dark:border-slate-600 rounded-lg">
-          <table class="w-full text-xs">
-            <thead class="bg-gray-50 dark:bg-slate-700">
-              <tr class="border-b border-gray-200 dark:border-slate-600">
-                <th class="px-3 py-2 text-left font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600">From Stn</th>
-                <th class="px-3 py-2 text-center font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600">Bearing</th>
-                <th class="px-3 py-2 text-right font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600">Distance (m)</th>
-                <th class="px-3 py-2 text-right font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600">ΔN (m)</th>
-                <th class="px-3 py-2 text-right font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600">ΔE (m)</th>
-                <th class="px-3 py-2 text-right font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600">Northing (mN)</th>
-                <th class="px-3 py-2 text-right font-medium text-gray-700 dark:text-gray-300 border-r border-gray-200 dark:border-slate-600">Easting (mE)</th>
-                <th class="px-3 py-2 text-left font-medium text-gray-700 dark:text-gray-300">To Stn</th>
+        <div class="panel overflow-x-auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="font-medium">From Stn</th>
+                <th class="text-center font-medium">Bearing</th>
+                <th class="text-right font-medium">Distance (m)</th>
+                <th class="text-right font-medium">ΔN (m)</th>
+                <th class="text-right font-medium">ΔE (m)</th>
+                <th class="text-right font-medium">Northing (mN)</th>
+                <th class="text-right font-medium">Easting (mE)</th>
+                <th class="font-medium">To Stn</th>
               </tr>
             </thead>
             <tbody>
               <!-- Start station -->
               <tr
                 v-if="startInfo"
-                class="border-b border-gray-100 dark:border-slate-600 bg-yellow-50 dark:bg-yellow-900/20"
+                class="bg-blue-50 dark:bg-slate-900"
               >
-                <td class="px-3 py-2 border-r border-gray-200 dark:border-slate-600"></td>
-                <td class="px-3 py-2 border-r border-gray-200 dark:border-slate-600"></td>
-                <td class="px-3 py-2 border-r border-gray-200 dark:border-slate-600"></td>
-                <td class="px-3 py-2 border-r border-gray-200 dark:border-slate-600"></td>
-                <td class="px-3 py-2 border-r border-gray-200 dark:border-slate-600"></td>
-                <td class="px-3 py-2 text-right font-mono text-red-600 dark:text-red-400 border-r border-gray-200 dark:border-slate-600">{{ formatCoordinateValue(startInfo.northing, "") }}</td>
-                <td class="px-3 py-2 text-right font-mono text-red-600 dark:text-red-400 border-r border-gray-200 dark:border-slate-600">{{ formatCoordinateValue(startInfo.easting, "") }}</td>
-                <td class="px-3 py-2 font-medium text-gray-900 dark:text-gray-100">{{ startInfo.id }}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="text-right text-red-700 dark:text-red-400">{{ formatCoordinateValue(startInfo.northing, "") }}</td>
+                <td class="text-right text-red-700 dark:text-red-400">{{ formatCoordinateValue(startInfo.easting, "") }}</td>
+                <td class="font-medium">{{ startInfo.id }}</td>
               </tr>
 
               <!-- Computed legs -->
               <tr
                 v-for="(row, index) in rows"
-                :key="index"
-                class="border-b border-gray-100 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700"
-              >
-                <td class="px-3 py-2 font-medium text-gray-900 dark:text-gray-100 border-r border-gray-200 dark:border-slate-600">{{ row.fromStation }}</td>
-                <td class="px-3 py-2 text-center font-mono text-gray-900 dark:text-gray-100 border-r border-gray-200 dark:border-slate-600">{{ row.bearing }}</td>
-                <td class="px-3 py-2 text-right font-mono text-gray-900 dark:text-gray-100 border-r border-gray-200 dark:border-slate-600">{{ row.distance }}</td>
-                <td class="px-3 py-2 text-right font-mono text-gray-900 dark:text-gray-100 border-r border-gray-200 dark:border-slate-600">{{ row.deltaN }}</td>
-                <td class="px-3 py-2 text-right font-mono text-gray-900 dark:text-gray-100 border-r border-gray-200 dark:border-slate-600">{{ row.deltaE }}</td>
+                :key="index">
+                <td class="font-medium">{{ row.fromStation }}</td>
+                <td class="text-center">{{ row.bearing }}</td>
+                <td class="text-right">{{ row.distance }}</td>
+                <td class="text-right">{{ row.deltaN }}</td>
+                <td class="text-right">{{ row.deltaE }}</td>
                 <td
-                  class="px-3 py-2 text-right font-mono border-r border-gray-200 dark:border-slate-600"
+                  class="text-right"
                   :class="misclosureApplied ? 'text-red-600 dark:text-red-400' : 'text-gray-900 dark:text-gray-100'"
                 >{{ formatCoordinateValue(row.northing, "") }}</td>
                 <td
-                  class="px-3 py-2 text-right font-mono border-r border-gray-200 dark:border-slate-600"
+                  class="text-right"
                   :class="misclosureApplied ? 'text-red-600 dark:text-red-400' : 'text-gray-900 dark:text-gray-100'"
                 >{{ formatCoordinateValue(row.easting, "") }}</td>
-                <td class="px-3 py-2 font-medium text-gray-900 dark:text-gray-100">{{ row.toStation }}</td>
+                <td class="font-medium">{{ row.toStation }}</td>
               </tr>
             </tbody>
           </table>
@@ -131,24 +129,24 @@
 
       <!-- Footer -->
       <div
-        class="flex items-center justify-end gap-3 p-6 border-t border-gray-200 dark:border-slate-600"
+        class="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200 dark:border-slate-600"
       >
         <button
           @click="exportToCSV"
-          class="px-4 py-2 border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
+          class="btn btn-quiet"
         >
           Export CSV
         </button>
         <button
           v-if="canSaveCoordinates"
           @click="$emit('save-coordinates')"
-          class="px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors"
+          class="btn btn-soft"
         >
           Save Coordinates
         </button>
         <button
           @click="$emit('close')"
-          class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+          class="btn btn-quiet"
         >
           Close
         </button>

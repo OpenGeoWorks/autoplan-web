@@ -1,5 +1,6 @@
 <template>
   <UserHeader />
+  <UnsavedChangesDialog :guard="unsaved" what="the changes on this step" />
 
   <div class="min-h-screen bg-gray-50 dark:bg-slate-900 pt-24 pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -7,14 +8,14 @@
       <div class="mb-4">
         <button
           @click="navigateTo(`/project/${projectId}/plan/${planId}`)"
-          class="inline-flex items-center gap-2 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
+          class="back-link"
         >
           <RiArrowLeftLine class="w-4 h-4" />
           Back to plan
         </button>
       </div>
 
-      <h1 class="heading mb-6">
+      <h1 class="app-title mb-7">
         {{ planData.basic.name || "Edit plan" }}
       </h1>
 
@@ -55,7 +56,7 @@
       <!-- Step Content -->
       <div
         v-if="initialLoading"
-        class="bg-white dark:bg-slate-800 rounded-lg shadow p-6"
+        class="panel p-6"
       >
         <div class="animate-pulse space-y-4">
           <div class="h-5 bg-gray-200 dark:bg-slate-700 rounded w-1/3"></div>
@@ -68,7 +69,7 @@
           </div>
         </div>
       </div>
-      <div v-else class="bg-white dark:bg-slate-800 rounded-lg shadow p-6">
+      <div v-else>
         <!-- Topographic Plan Steps -->
         <template v-if="planData.basic.type === 'topographic'">
           <!-- Step 1: Topo Boundary Table -->
@@ -121,13 +122,15 @@
             :loading="submittingEmbellishment"
             @update:model-value="onEmbellishmentUpdate"
             @complete="completeEmbellishment"
-            @refresh="() => fetchPlan(true)"
+            @refresh="refreshEmbellishment"
           />
           <!-- Step 6: Report -->
           <StepReport
             :plan="rawPlan"
             v-else-if="currentStep === 6"
             :generated="planData.generated"
+            :changed="changedSinceGenerated"
+            @generated="onPlanGenerated"
             :model-value="reportModel"
             :basic="planData.basic"
             :coordinates-count="(planData.topoPoints || []).length"
@@ -190,13 +193,15 @@
             :loading="submittingEmbellishment"
             @update:model-value="onEmbellishmentUpdate"
             @complete="completeEmbellishment"
-            @refresh="() => fetchPlan(true)"
+            @refresh="refreshEmbellishment"
           />
           <!-- Route Step 6: Report -->
           <StepReport
             :plan="rawPlan"
             v-else-if="currentStep === 6"
             :generated="planData.generated"
+            :changed="changedSinceGenerated"
+            @generated="onPlanGenerated"
             :model-value="reportModel"
             :basic="planData.basic"
             :coordinates-count="planData.elevations.length"
@@ -245,13 +250,15 @@
             :loading="submittingEmbellishment"
             @update:model-value="onEmbellishmentUpdate"
             @complete="completeEmbellishment"
-            @refresh="() => fetchPlan(true)"
+            @refresh="refreshEmbellishment"
           />
           <!-- Layout Step 5: Report -->
           <StepReport
             :plan="rawPlan"
             v-else-if="currentStep === 5"
             :generated="planData.generated"
+            :changed="changedSinceGenerated"
+            @generated="onPlanGenerated"
             :model-value="reportModel"
             :basic="planData.basic"
             :coordinates-count="planData.boundary.length"
@@ -315,13 +322,15 @@
             :loading="submittingEmbellishment"
             @update:model-value="onEmbellishmentUpdate"
             @complete="completeEmbellishment"
-            @refresh="() => fetchPlan(true)"
+            @refresh="refreshEmbellishment"
           />
           <!-- Step 6: Report -->
           <StepReport
             :plan="rawPlan"
             v-else-if="currentStep === 6"
             :generated="planData.generated"
+            :changed="changedSinceGenerated"
+            @generated="onPlanGenerated"
             :model-value="reportModel"
             :basic="planData.basic"
             :coordinates-count="planData.coordinates.length"
@@ -418,6 +427,9 @@ const steps = computed(() => {
 
 const currentStep = ref(1);
 const completed = ref<Set<number>>(new Set());
+const unsaved = useUnsavedGuard();
+/** Something was saved after the last plan was drawn, so that file is behind. */
+const changedSinceGenerated = ref(false);
 
 // Aggregated plan data across steps
 const planData = reactive({
@@ -847,6 +859,8 @@ const fetchPlan = async (skipNavigation = false) => {
           }
         }
       }
+
+      if (!skipNavigation) resumeProgress(data);
     }
   } catch (error) {
     toast.add({ title: "Failed to load plan", color: "error" });
@@ -878,12 +892,114 @@ function highestCompleted() {
 function isStepUnlocked(step: number) {
   return step === 1 || highestCompleted() + 1 >= step;
 }
-function goToStep(step: number) {
-  if (isStepUnlocked(step)) currentStep.value = step;
+// On narrow screens the tabs scroll, so keep the open one in view.
+watch(currentStep, async () => {
+  await nextTick();
+  document
+    .querySelector('[aria-current="step"]')
+    ?.scrollIntoView({ block: "nearest", inline: "center" });
+});
+
+async function goToStep(step: number) {
+  if (step === currentStep.value || !isStepUnlocked(step)) return;
+  const discarding = unsaved.isDirty();
+  if (!(await unsaved.confirmLeave())) return;
+  // Some steps pass edits up as they are typed. Put the saved version back.
+  if (discarding) await fetchPlan(true);
+  currentStep.value = step;
 }
 
 function markCompleted(step: number) {
+  if (unsaved.isDirty()) changedSinceGenerated.value = true;
   completed.value.add(step);
+  try {
+    localStorage.setItem(progressKey, JSON.stringify([...completed.value]));
+  } catch {
+    // Private browsing. Progress is then worked out from the plan alone.
+  }
+}
+
+/** The step where the plan's title, scale and paper are set. */
+const embellishmentStep = computed(
+  () => steps.value.findIndex((s) => s.key === "embellishment") + 1
+);
+
+/**
+ * Pick up where the surveyor left off.
+ *
+ * The saved data says which tables are filled, but not that Computations or
+ * Drawing, which only show things, have been gone through. Two things fill
+ * that in: a plan that has a title of its own or has been drawn must have
+ * passed every step before that, on any device; and this browser remembers
+ * the steps finished in it. Neither counts past a table that is now empty.
+ */
+const progressKey = `autoplan:steps:${planId}`;
+function resumeProgress(data: any) {
+  const filled =
+    planData.basic.type === "topographic"
+      ? // The perimeter may be left empty on purpose.
+        [1, planData.topoPoints.length]
+      : planData.basic.type === "route"
+      ? [planData.elevations.length]
+      : planData.basic.type === "layout"
+      ? [planData.boundary.length]
+      : [planData.coordinates.length, planData.parcels.length];
+  const firstEmpty = filled.findIndex((count) => !count) + 1 || Infinity;
+
+  const before = completed.value.size;
+  const add = (step: number) => {
+    if (step < firstEmpty && step <= steps.value.length) completed.value.add(step);
+  };
+
+  try {
+    const kept = JSON.parse(localStorage.getItem(progressKey) || "[]");
+    if (Array.isArray(kept)) kept.forEach((step) => add(Number(step)));
+  } catch {
+    // Nothing remembered.
+  }
+
+  const title = String(data.title ?? "").replace(/<[^>]*>/g, "").trim();
+  const titled = !!title && title !== "Untitled Plan";
+  const drawn = !!data.generated?.key;
+  const passed = drawn ? steps.value.length : titled ? embellishmentStep.value : 0;
+  for (let step = 1; step <= passed; step++) add(step);
+
+  if (completed.value.size > before) {
+    const next = steps.value.findIndex((_, i) => !completed.value.has(i + 1));
+    currentStep.value = next === -1 ? steps.value.length : next + 1;
+  }
+
+  // Drawing a plan touches its record too, so allow a minute between the two.
+  const drawnAt = Date.parse(data.generated?.generated_at ?? "");
+  const savedAt = Date.parse(data.updated_at ?? "");
+  changedSinceGenerated.value = drawn && savedAt - drawnAt > 60_000;
+}
+
+// Uploading a survey saves it straight away, without the step's save button.
+watch(
+  () => planData.pointSource?.uploaded_at,
+  () => {
+    if (!initialLoading.value) changedSinceGenerated.value = true;
+  },
+  { flush: "sync" }
+);
+
+function onPlanGenerated() {
+  changedSinceGenerated.value = false;
+  planData.generated = {
+    ...(planData.generated ?? {}),
+    key: planData.generated?.key ?? "new",
+    generated_at: new Date().toISOString(),
+  };
+  markCompleted(steps.value.length);
+}
+
+// The embellishment step asks for the latest copy as it opens. What comes back
+// is the saved version, so it is what later edits are compared with.
+async function refreshEmbellishment() {
+  await fetchPlan(true);
+  await nextTick();
+  unsaved.saved();
 }
 
 // Coordinate handling
@@ -1096,17 +1212,8 @@ async function completeEmbellishment() {
       show_coordinate_table: !!e.show_coordinate_table,
     };
     await axios.put(`/plan/edit/${planId}`, payload);
-    // embellishment step index: topographic=5, route=5, layout=4, cadastral=5
-    const embellishmentStep =
-      planData.basic.type === "topographic"
-        ? 5
-        : planData.basic.type === "route"
-        ? 5
-        : planData.basic.type === "layout"
-        ? 4
-        : 5;
-    const nextStep = embellishmentStep + 1;
-    markCompleted(embellishmentStep);
+    const nextStep = embellishmentStep.value + 1;
+    markCompleted(embellishmentStep.value);
     currentStep.value = nextStep;
     toast.add({ title: "Embellishment saved", color: "success" });
   } catch (error) {

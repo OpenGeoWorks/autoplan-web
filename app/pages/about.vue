@@ -13,8 +13,8 @@
           Records are often on paper, the software is expensive and tied to one
           desktop, and there is little to catch a mistyped coordinate before it
           reaches the drawing. AutoPlan keeps the data, the computations and the
-          drawing in one place, so a correction in one carries through to the
-          others.
+          drawing in one place. You can turn a computation into a plan, and when
+          a coordinate changes, you correct it and generate the plan again.
         </p>
       </div>
     </section>

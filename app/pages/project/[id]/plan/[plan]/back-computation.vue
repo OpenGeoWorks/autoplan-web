@@ -1,30 +1,31 @@
 <template>
   <UserHeader />
+  <UnsavedChangesDialog :guard="unsaved" />
 
   <div class="min-h-screen bg-gray-50 dark:bg-slate-900 pt-24 pb-12">
-    <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Back -->
       <div class="mb-4">
         <button
           @click="navigateTo(`/project/${projectId}/plan/${planId}`)"
-          class="inline-flex items-center gap-2 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
+          class="back-link"
         >
           <RiArrowLeftLine class="w-4 h-4" />
           Back to Computation
         </button>
       </div>
 
-      <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-2">
+      <h1 class="app-title mb-2">
         Edit Back Computation
       </h1>
-      <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+      <p class="hint mt-3 mb-7">
         Adjust the known coordinates and recompute the bearings and distances
       </p>
 
       <!-- Loading -->
       <div
         v-if="isLoading"
-        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 animate-pulse space-y-3"
+        class="panel p-6 animate-pulse space-y-3"
       >
         <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded w-1/3"></div>
         <div class="h-8 bg-gray-200 dark:bg-slate-700 rounded w-full"></div>
@@ -33,34 +34,34 @@
 
       <div
         v-else
-        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mb-6"
+        class="mb-8"
       >
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse">
+        <div class="panel overflow-x-auto">
+          <table class="data-table">
             <thead>
-              <tr class="border-b border-gray-200 dark:border-slate-700">
+              <tr>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   Point ID
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   Easting(mE)
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   Northing(mN)
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   Elevation(m)
                 </th>
                 <th
-                  class="text-center py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="text-center font-medium"
                 >
                   Actions
                 </th>
@@ -69,48 +70,46 @@
             <tbody>
               <tr
                 v-for="(row, index) in backRows"
-                :key="index"
-                class="border-b border-gray-100 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700"
-              >
-                <td class="py-3 px-4">
+                :key="index">
+                <td>
                   <input
                     v-model="row.pointId"
                     type="text"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="A"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="row.easting"
                     type="number"
                     step="0.001"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="543210.000"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="row.northing"
                     type="number"
                     step="0.001"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="712345.000"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="row.elevation"
                     type="number"
                     step="0.001"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="optional"
                   />
                 </td>
-                <td class="py-3 px-4 text-center">
+                <td class="text-center">
                   <button
                     @click="deleteBackRow(index)"
-                    class="p-1.5 text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-slate-600 rounded transition-colors"
+                    class="icon-btn is-danger"
                   >
                     <RiDeleteBinLine class="w-4 h-4" />
                   </button>
@@ -120,10 +119,10 @@
           </table>
         </div>
 
-        <div class="flex items-center justify-between mt-4">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mt-4">
           <button
             @click="addBackRow"
-            class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+            class="btn btn-sm btn-quiet"
           >
             Add Row
           </button>
@@ -134,13 +133,13 @@
             <input
               type="checkbox"
               v-model="closeRing"
-              class="rounded border-gray-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500"
+              class="check"
             />
             Close the ring
           </label>
         </div>
 
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 text-right">
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-2 text-right">
           {{
             closeRing
               ? "A closing leg back to the first point is added, and the enclosed area is reported — use this for a parcel boundary."
@@ -148,11 +147,11 @@
           }}
         </p>
 
-        <div class="flex items-center gap-4 mt-6">
+        <div class="step-actions justify-end">
           <button
             @click="computeBack"
             :disabled="!canCompute || isComputing"
-            class="px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+            class="btn btn-primary order-last"
           >
             <span
               v-if="isComputing"
@@ -164,7 +163,7 @@
           <button
             v-if="computationResults"
             @click="showResultsModal = true"
-            class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+            class="btn btn-quiet"
           >
             View Results
           </button>
@@ -172,7 +171,7 @@
           <button
             @click="saveChanges"
             :disabled="!canCompute || isSaving"
-            class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+            class="btn btn-soft"
           >
             <span
               v-if="isSaving"
@@ -184,7 +183,7 @@
 
         <div
           v-if="computationError"
-          class="mt-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg"
+          class="notice notice-bad mt-6 p-4"
         >
           <h3 class="font-semibold text-red-800 dark:text-red-300 mb-2">
             Computation Error
@@ -237,6 +236,7 @@ const backRows = ref<BackRow[]>([emptyRow()]);
 const closeRing = ref(true);
 const computationResults = ref<any>(null);
 const computationError = ref("");
+const unsaved = useUnsavedGuard(() => ({ rows: backRows.value, ring: closeRing.value }));
 const isLoading = ref(true);
 const isComputing = ref(false);
 const isSaving = ref(false);
@@ -306,6 +306,7 @@ const fetchPlanData = async () => {
     toast.add({ title: "Failed to load computation", color: "error" });
   } finally {
     isLoading.value = false;
+    unsaved.saved();
   }
 };
 
@@ -347,6 +348,7 @@ const saveChanges = async () => {
       close_ring: closeRing.value,
     });
 
+    unsaved.saved();
     toast.add({ title: "Computation updated", color: "success" });
     navigateTo(`/project/${projectId}/plan/${planId}`);
   } catch (error: any) {

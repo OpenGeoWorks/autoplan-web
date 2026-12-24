@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-6">
     <div>
-      <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
+      <h2 class="step-title mb-2">
         Layout Design
       </h2>
       <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -16,11 +16,11 @@
         v-for="m in modes"
         :key="m.value"
         @click="local.mode = m.value"
-        class="px-4 py-2 rounded-md text-sm font-medium border transition-colors"
+        class="btn btn-sm btn-quiet"
         :class="
           local.mode === m.value
-            ? 'bg-blue-600 text-white border-blue-600'
-            : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700'
+            ? '!bg-blue-600 !text-white !border-blue-600 [--to:var(--color-blue-700)]'
+            : ''
         "
       >
         {{ m.label }}
@@ -31,9 +31,9 @@
     <template v-if="local.mode === 'generate'">
       <!-- Plot module -->
       <div
-        class="bg-gray-50 dark:bg-slate-900/40 rounded-md border border-gray-200 dark:border-slate-700 p-4 space-y-4"
+        class="panel p-5 space-y-4"
       >
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+        <h3 class="group-title">
           Plot Module
         </h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -44,7 +44,7 @@
                 text="Width of each plot along the road. 15 m x 30 m is the standard 450 sqm plot; 18 m x 36 m gives 648 sqm."
               />
             </label>
-            <input v-model.number="local.params.plot.frontage" type="number" step="0.5" min="1" class="field-input" />
+            <input v-model.number="local.params.plot.frontage" type="number" step="0.5" min="1" class="field" />
           </div>
           <div>
             <label class="field-label">
@@ -53,7 +53,7 @@
                 text="How far each plot extends back from the road. Two rows of plots sit back-to-back inside each block."
               />
             </label>
-            <input v-model.number="local.params.plot.depth" type="number" step="0.5" min="1" class="field-input" />
+            <input v-model.number="local.params.plot.depth" type="number" step="0.5" min="1" class="field" />
           </div>
           <div>
             <label class="field-label">
@@ -62,7 +62,7 @@
                 text="Irregular edge plots (clipped by the boundary) smaller than this are discarded instead of sold."
               />
             </label>
-            <input v-model.number="local.params.plot.min_area" type="number" step="10" min="0" class="field-input" />
+            <input v-model.number="local.params.plot.min_area" type="number" step="10" min="0" class="field" />
           </div>
           <div>
             <label class="field-label">
@@ -71,7 +71,7 @@
                 text="What to do when a block doesn't divide evenly: make the leftover its own smaller plot, widen the last plot, or share it across all plots in the row."
               />
             </label>
-            <select v-model="local.params.plot.remainder_strategy" class="field-input">
+            <select v-model="local.params.plot.remainder_strategy" class="field">
               <option value="add_to_last">Add to last plot</option>
               <option value="separate">Separate smaller plot</option>
               <option value="distribute">Distribute across row</option>
@@ -82,9 +82,9 @@
 
       <!-- Roads -->
       <div
-        class="bg-gray-50 dark:bg-slate-900/40 rounded-md border border-gray-200 dark:border-slate-700 p-4 space-y-4"
+        class="panel p-5 space-y-4"
       >
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+        <h3 class="group-title">
           Roads
         </h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -95,7 +95,7 @@
                 text="The estate's spine road, running along the long axis of the site. 15 m right-of-way is typical."
               />
             </label>
-            <input v-model.number="local.params.roads.major_width" type="number" step="0.5" min="0" class="field-input" />
+            <input v-model.number="local.params.roads.major_width" type="number" step="0.5" min="0" class="field" />
           </div>
           <div>
             <label class="field-label">
@@ -104,7 +104,7 @@
                 text="Cross streets that break long blocks and feed traffic to the major road. Typically 12 m."
               />
             </label>
-            <input v-model.number="local.params.roads.collector_width" type="number" step="0.5" min="0" class="field-input" />
+            <input v-model.number="local.params.roads.collector_width" type="number" step="0.5" min="0" class="field" />
           </div>
           <div>
             <label class="field-label">
@@ -113,23 +113,23 @@
                 text="The smaller roads every plot fronts onto, between block strips. Typically 9 m."
               />
             </label>
-            <input v-model.number="local.params.roads.access_width" type="number" step="0.5" min="0" class="field-input" />
+            <input v-model.number="local.params.roads.access_width" type="number" step="0.5" min="0" class="field" />
           </div>
           <div>
             <label class="field-label">
               Major Road Name
               <InfoTip text="Printed along the spine road on the plan (e.g. Unity Avenue). Other roads are numbered automatically." />
             </label>
-            <input v-model="local.params.roads.major_road_name" type="text" placeholder="Unity Avenue" class="field-input" />
+            <input v-model="local.params.roads.major_road_name" type="text" placeholder="Unity Avenue" class="field" />
           </div>
         </div>
       </div>
 
       <!-- Blocks -->
       <div
-        class="bg-gray-50 dark:bg-slate-900/40 rounded-md border border-gray-200 dark:border-slate-700 p-4 space-y-4"
+        class="panel p-5 space-y-4"
       >
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+        <h3 class="group-title">
           Blocks
         </h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
@@ -140,7 +140,7 @@
                 text="A cross street is inserted whenever a block would exceed this length, so residents never walk too far around a block."
               />
             </label>
-            <input v-model.number="local.params.blocks.max_length" type="number" step="10" min="30" class="field-input" />
+            <input v-model.number="local.params.blocks.max_length" type="number" step="10" min="30" class="field" />
           </div>
           <div>
             <label class="field-label">
@@ -149,14 +149,14 @@
                 text="Auto aligns blocks with the site's long axis (recommended). NS/EW force north-south or east-west blocks."
               />
             </label>
-            <select v-model="local.params.blocks.orientation" class="field-input">
+            <select v-model="local.params.blocks.orientation" class="field">
               <option value="auto">Auto (site's long axis)</option>
               <option value="ns">North–South</option>
               <option value="ew">East–West</option>
             </select>
           </div>
           <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 pb-2">
-            <input type="checkbox" v-model="local.params.blocks.double_loaded" class="rounded border-gray-300 dark:border-slate-600 text-blue-600" />
+            <input type="checkbox" v-model="local.params.blocks.double_loaded" class="check" />
             <span class="flex items-center gap-1">
               Double-loaded blocks
               <InfoTip
@@ -169,9 +169,9 @@
 
       <!-- Reserves -->
       <div
-        class="bg-gray-50 dark:bg-slate-900/40 rounded-md border border-gray-200 dark:border-slate-700 p-4 space-y-4"
+        class="panel p-5 space-y-4"
       >
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+        <h3 class="group-title">
           Reserves
         </h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
@@ -182,7 +182,7 @@
                 text="Percentage of the site reserved as open/green space — planning authorities commonly require 5–10%."
               />
             </label>
-            <input v-model.number="local.params.reserves.open_space_percent" type="number" step="1" min="0" max="50" class="field-input" />
+            <input v-model.number="local.params.reserves.open_space_percent" type="number" step="1" min="0" max="50" class="field" />
           </div>
           <div>
             <label class="field-label">
@@ -191,10 +191,10 @@
                 text="Comma-separated community facilities to reserve land for, e.g. school, market. Each takes a full plot row near the centre."
               />
             </label>
-            <input v-model="facilitiesText" type="text" placeholder="school, market" class="field-input" />
+            <input v-model="facilitiesText" type="text" placeholder="school, market" class="field" />
           </div>
           <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 pb-2">
-            <input type="checkbox" v-model="local.params.reserves.commercial_along_major" class="rounded border-gray-300 dark:border-slate-600 text-blue-600" />
+            <input type="checkbox" v-model="local.params.reserves.commercial_along_major" class="check" />
             <span class="flex items-center gap-1">
               Commercial along major road
               <InfoTip
@@ -216,56 +216,54 @@
       </datalist>
       <!-- Corner register -->
       <div
-        class="bg-gray-50 dark:bg-slate-900/40 rounded-md border border-gray-200 dark:border-slate-700 p-4 space-y-3"
+        class="panel p-5 space-y-3"
       >
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-1">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <h3 class="group-title flex items-center gap-1">
             Plot Corner Coordinates
             <InfoTip
               text="Every plot corner and road point in the designed layout, each with a unique id (e.g. PB 101). Plots and roads below reference these ids."
             />
           </h3>
           <div class="flex gap-2">
-            <button @click="downloadCornersTemplate" class="table-btn">Template</button>
+            <button @click="downloadCornersTemplate" class="btn btn-sm btn-quiet">Template</button>
             <label class="cursor-pointer">
               <input ref="cornersFileRef" type="file" accept=".csv,.txt,.xls,.xlsx" @change="(e) => onImport(e, 'corners')" class="hidden" />
-              <span class="inline-block px-3 py-1.5 text-xs bg-blue-600 text-white rounded hover:bg-blue-700">Import CSV</span>
+              <span class="btn btn-sm btn-soft">Import CSV</span>
             </label>
-            <button @click="addCorner" class="table-btn">+ Add Point</button>
+            <button @click="addCorner" class="btn btn-sm btn-quiet">+ Add Point</button>
           </div>
         </div>
-        <div class="overflow-x-auto max-h-72 border border-gray-200 dark:border-slate-700 rounded">
-          <table class="w-full text-sm">
-            <thead class="bg-gray-50 dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700">
+        <div class="panel overflow-x-auto max-h-72">
+          <table class="data-table">
+            <thead>
               <tr>
                 <th
                   v-for="col in cornerColumns"
-                  :key="col.key"
-                  class="px-3 py-2 text-left"
-                >
+                  :key="col.key">
                   {{ col.label }}
                 </th>
-                <th class="px-3 py-2 w-10"></th>
+                <th></th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(row, idx) in local.corners" :key="row._key" class="border-b border-gray-100 dark:border-slate-700/60">
-                <td v-for="col in cornerColumns" :key="col.key" class="px-3 py-1.5">
+              <tr v-for="(row, idx) in local.corners" :key="row._key">
+                <td v-for="col in cornerColumns" :key="col.key">
                   <input
                     :value="(row as any)[col.key]"
                     :type="col.type === 'text' ? 'text' : 'number'"
                     :step="col.type === 'text' ? undefined : '0.001'"
                     :placeholder="col.placeholder"
-                    :class="[col.type === 'text' ? 'w-28' : 'w-40', 'cell-input']"
+                    :class="[col.type === 'text' ? 'min-w-28' : 'min-w-40', 'cell']"
                     @input="setCornerCell(row, col, ($event.target as HTMLInputElement).value)"
                   />
                 </td>
-                <td class="px-3 py-1.5">
-                  <button @click="local.corners.splice(idx, 1)" class="text-red-500 hover:text-red-700 text-xs">✕</button>
+                <td>
+                  <button @click="local.corners.splice(idx, 1)" class="row-action is-danger">✕</button>
                 </td>
               </tr>
               <tr v-if="!local.corners.length">
-                <td :colspan="cornerColumns.length + 1" class="px-3 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
+                <td :colspan="cornerColumns.length + 1" class="text-center text-gray-600 dark:text-gray-400 !py-8">
                   No corner points yet.
                 </td>
               </tr>
@@ -276,66 +274,66 @@
 
       <!-- Plots -->
       <div
-        class="bg-gray-50 dark:bg-slate-900/40 rounded-md border border-gray-200 dark:border-slate-700 p-4 space-y-3"
+        class="panel p-5 space-y-3"
       >
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-1">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <h3 class="group-title flex items-center gap-1">
             Plots
             <InfoTip
               text="Each plot lists its corner point ids in order around the plot (at least 3), plus its block letter, number, and land use."
             />
           </h3>
           <div class="flex gap-2">
-            <button @click="downloadPlotsTemplate" class="table-btn">Template</button>
+            <button @click="downloadPlotsTemplate" class="btn btn-sm btn-quiet">Template</button>
             <label class="cursor-pointer">
               <input ref="plotsFileRef" type="file" accept=".csv,.txt,.xls,.xlsx" @change="(e) => onImport(e, 'plots')" class="hidden" />
-              <span class="inline-block px-3 py-1.5 text-xs bg-blue-600 text-white rounded hover:bg-blue-700">Import CSV</span>
+              <span class="btn btn-sm btn-soft">Import CSV</span>
             </label>
-            <button @click="addPlot" class="table-btn">+ Add Plot</button>
+            <button @click="addPlot" class="btn btn-sm btn-quiet">+ Add Plot</button>
           </div>
         </div>
-        <div class="overflow-x-auto max-h-72 border border-gray-200 dark:border-slate-700 rounded">
-          <table class="w-full text-sm">
-            <thead class="bg-gray-50 dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700">
+        <div class="panel overflow-x-auto max-h-72">
+          <table class="data-table">
+            <thead>
               <tr>
-                <th class="px-3 py-2 text-left">Block</th>
-                <th class="px-3 py-2 text-left">No.</th>
-                <th class="px-3 py-2 text-left">
+                <th>Block</th>
+                <th>No.</th>
+                <th>
                   <span class="flex items-center gap-1">
                     Corner IDs
                     <InfoTip text="Select the corner points in order around the plot (at least 3). Points come from the corner coordinates table above." />
                   </span>
                 </th>
-                <th class="px-3 py-2 text-left">Use</th>
-                <th class="px-3 py-2 text-left">
+                <th>Use</th>
+                <th>
                   <span class="flex items-center gap-1">
                     Area (m²)
                     <InfoTip text="Calculated automatically from the corner points once at least 3 are selected. You can still overwrite it manually." />
                   </span>
                 </th>
-                <th class="px-3 py-2 w-10"></th>
+                <th></th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(plot, idx) in local.plots" :key="plot._key" class="border-b border-gray-100 dark:border-slate-700/60">
-                <td class="px-3 py-1.5"><input v-model="plot.block" type="text" placeholder="A" class="w-16 cell-input" /></td>
-                <td class="px-3 py-1.5"><input v-model.number="plot.number" type="number" min="1" class="w-16 cell-input" /></td>
-                <td class="px-3 py-1.5">
+              <tr v-for="(plot, idx) in local.plots" :key="plot._key">
+                <td><input v-model="plot.block" type="text" placeholder="A" class="cell min-w-16" /></td>
+                <td><input v-model.number="plot.number" type="number" min="1" class="cell min-w-16" /></td>
+                <td>
                   <div class="flex flex-wrap items-center gap-1 max-w-xl">
                     <span v-for="(pid, i) in plot.ids" :key="`${plot._key}-${i}`" class="flex items-center gap-0.5">
-                      <input v-model="plot.ids[i]" list="layout-corner-ids" placeholder="--" class="w-24 cell-input" />
+                      <input v-model="plot.ids[i]" list="layout-corner-ids" placeholder="--" class="cell min-w-28" />
                       <button
                         v-if="plot.ids.length > 1"
                         @click="plot.ids.splice(i, 1)"
-                        class="text-red-500 hover:text-red-700 text-xs leading-none"
+                        class="row-action is-danger"
                         title="Remove this corner"
                       >✕</button>
                     </span>
-                    <button @click="plot.ids.push('')" class="text-xs text-blue-600 hover:underline whitespace-nowrap">+ corner</button>
+                    <button @click="plot.ids.push('')" class="link text-[0.9375rem]">+ corner</button>
                   </div>
                 </td>
-                <td class="px-3 py-1.5">
-                  <select v-model="plot.use" class="w-32 cell-input">
+                <td>
+                  <select v-model="plot.use" class="cell min-w-32">
                     <option value="residential">Residential</option>
                     <option value="commercial">Commercial</option>
                     <option value="open_space">Open space</option>
@@ -343,13 +341,13 @@
                     <option value="market">Market</option>
                   </select>
                 </td>
-                <td class="px-3 py-1.5"><input v-model.number="plot.area" type="number" step="0.1" class="w-24 cell-input" /></td>
-                <td class="px-3 py-1.5">
-                  <button @click="local.plots.splice(idx, 1)" class="text-red-500 hover:text-red-700 text-xs">✕</button>
+                <td><input v-model.number="plot.area" type="number" step="0.1" class="cell min-w-28" /></td>
+                <td>
+                  <button @click="local.plots.splice(idx, 1)" class="row-action is-danger">✕</button>
                 </td>
               </tr>
               <tr v-if="!local.plots.length">
-                <td colspan="6" class="px-3 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
+                <td colspan="6" class="text-center text-gray-600 dark:text-gray-400 !py-8">
                   No plots yet.
                 </td>
               </tr>
@@ -360,63 +358,63 @@
 
       <!-- Roads -->
       <div
-        class="bg-gray-50 dark:bg-slate-900/40 rounded-md border border-gray-200 dark:border-slate-700 p-4 space-y-3"
+        class="panel p-5 space-y-3"
       >
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-1">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <h3 class="group-title flex items-center gap-1">
             Roads (optional)
             <InfoTip
               text="Roads are drawn from centerline point ids (from the corner register) offset by half the width each side. Leave empty if roads are implied by the gaps between plots."
             />
           </h3>
           <div class="flex gap-2">
-            <button @click="downloadRoadsTemplate" class="table-btn">Template</button>
+            <button @click="downloadRoadsTemplate" class="btn btn-sm btn-quiet">Template</button>
             <label class="cursor-pointer">
               <input ref="roadsFileRef" type="file" accept=".csv,.txt,.xls,.xlsx" @change="(e) => onImport(e, 'roads')" class="hidden" />
-              <span class="inline-block px-3 py-1.5 text-xs bg-blue-600 text-white rounded hover:bg-blue-700">Import CSV</span>
+              <span class="btn btn-sm btn-soft">Import CSV</span>
             </label>
-            <button @click="addRoad" class="table-btn">+ Add Road</button>
+            <button @click="addRoad" class="btn btn-sm btn-quiet">+ Add Road</button>
           </div>
         </div>
-        <div class="overflow-x-auto max-h-60 border border-gray-200 dark:border-slate-700 rounded">
-          <table class="w-full text-sm">
-            <thead class="bg-gray-50 dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700">
+        <div class="panel overflow-x-auto max-h-60">
+          <table class="data-table">
+            <thead>
               <tr>
-                <th class="px-3 py-2 text-left">Name</th>
-                <th class="px-3 py-2 text-left">Width (m)</th>
-                <th class="px-3 py-2 text-left">
+                <th>Name</th>
+                <th>Width (m)</th>
+                <th>
                   <span class="flex items-center gap-1">
                     Centerline IDs
                     <InfoTip text="Select the points along the road centerline in order (at least 2), from the corner coordinates table above." />
                   </span>
                 </th>
-                <th class="px-3 py-2 w-10"></th>
+                <th></th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(road, idx) in local.roads" :key="road._key" class="border-b border-gray-100 dark:border-slate-700/60">
-                <td class="px-3 py-1.5"><input v-model="road.name" type="text" placeholder="Road 1" class="w-36 cell-input" /></td>
-                <td class="px-3 py-1.5"><input v-model.number="road.width" type="number" step="0.5" min="0" class="w-24 cell-input" /></td>
-                <td class="px-3 py-1.5">
+              <tr v-for="(road, idx) in local.roads" :key="road._key">
+                <td><input v-model="road.name" type="text" placeholder="Road 1" class="cell" /></td>
+                <td><input v-model.number="road.width" type="number" step="0.5" min="0" class="cell min-w-28" /></td>
+                <td>
                   <div class="flex flex-wrap items-center gap-1 max-w-xl">
                     <span v-for="(rid, i) in road.ids" :key="`${road._key}-${i}`" class="flex items-center gap-0.5">
-                      <input v-model="road.ids[i]" list="layout-corner-ids" placeholder="--" class="w-24 cell-input" />
+                      <input v-model="road.ids[i]" list="layout-corner-ids" placeholder="--" class="cell min-w-28" />
                       <button
                         v-if="road.ids.length > 1"
                         @click="road.ids.splice(i, 1)"
-                        class="text-red-500 hover:text-red-700 text-xs leading-none"
+                        class="row-action is-danger"
                         title="Remove this point"
                       >✕</button>
                     </span>
-                    <button @click="road.ids.push('')" class="text-xs text-blue-600 hover:underline whitespace-nowrap">+ point</button>
+                    <button @click="road.ids.push('')" class="link text-[0.9375rem]">+ point</button>
                   </div>
                 </td>
-                <td class="px-3 py-1.5">
-                  <button @click="local.roads.splice(idx, 1)" class="text-red-500 hover:text-red-700 text-xs">✕</button>
+                <td>
+                  <button @click="local.roads.splice(idx, 1)" class="row-action is-danger">✕</button>
                 </td>
               </tr>
               <tr v-if="!local.roads.length">
-                <td colspan="4" class="px-3 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
+                <td colspan="4" class="text-center text-gray-600 dark:text-gray-400 !py-8">
                   No roads defined.
                 </td>
               </tr>
@@ -427,11 +425,11 @@
     </template>
 
     <!-- Actions -->
-    <div class="flex justify-end pt-2">
+    <div class="step-actions justify-end">
       <button
         @click="saveAndContinue"
         :disabled="loading || !isValid"
-        class="px-5 py-2 rounded-md bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-medium"
+        class="btn btn-primary"
       >
         {{ loading ? "Saving..." : "Save & Continue" }}
       </button>
@@ -520,6 +518,8 @@ const toast = useToast();
 const loading = ref(false);
 
 const local = reactive<LayoutDesignData>(JSON.parse(JSON.stringify(props.modelValue)));
+
+useUnsavedForm(() => local);
 
 const facilitiesText = computed({
   get: () => local.params.reserves.facilities.join(", "),
@@ -830,20 +830,3 @@ async function saveAndContinue() {
   }
 }
 </script>
-
-<style scoped>
-@reference "~/assets/css/main.css";
-
-.field-label {
-  @apply text-xs font-medium text-gray-700 dark:text-gray-300 mb-1 flex items-center gap-1;
-}
-.field-input {
-  @apply w-full text-sm rounded-md border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500;
-}
-.table-btn {
-  @apply px-3 py-1.5 text-xs border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-50 dark:hover:bg-slate-700;
-}
-.cell-input {
-  @apply text-sm rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 px-2 py-1;
-}
-</style>

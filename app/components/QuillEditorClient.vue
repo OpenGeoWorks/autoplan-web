@@ -1,6 +1,6 @@
 <template>
   <div
-    class="quill-wrapper border border-gray-300 dark:border-slate-600 rounded-md bg-white dark:bg-slate-700 overflow-hidden text-gr"
+    class="quill-wrapper overflow-hidden"
   >
     <component
       :is="QuillEditor"
@@ -65,38 +65,48 @@ const quillOptions = {
 </script>
 
 <style scoped>
-.quill-wrapper :deep(.ql-editor) {
-  color: rgb(17 24 39); /* text-gray-900 */
-  font-size: 0.875rem; /* text-sm */
-  padding: 0.5rem 0.75rem; /* px-3 py-2 */
+.quill-wrapper {
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-md);
+  background: var(--sheet);
 }
 
-.dark .quill-wrapper :deep(.ql-editor) {
-  color: rgb(243 244 246); /* dark:text-gray-100 */
-  background-color: rgb(51 65 85); /* dark:bg-slate-700 */
+.dark .quill-wrapper {
+  border-color: var(--color-slate-600);
+  background: var(--color-slate-900);
 }
 
 .quill-wrapper :deep(.ql-toolbar) {
-  border-bottom: 1px solid rgb(209 213 219); /* border-gray-300 */
-  padding: 0.5rem;
-}
-
-.dark .quill-wrapper :deep(.ql-toolbar) {
-  border-bottom-color: rgb(71 85 105); /* dark:border-slate-600 */
-  background-color: rgb(51 65 85); /* dark:bg-slate-700 */
+  padding: 0.375rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .quill-wrapper :deep(.ql-container) {
-  border: none;
-  font-family: inherit;
+  border: 0;
+  font: inherit;
+}
+
+.quill-wrapper :deep(.ql-editor) {
+  padding: 0.625rem 0.75rem;
+  font-size: 1rem;
+  color: var(--ink);
 }
 
 .quill-wrapper :deep(.ql-editor.ql-blank::before) {
-  color: rgb(156 163 175); /* text-gray-400 */
+  color: var(--color-gray-500);
   font-style: normal;
 }
 
-.dark .quill-wrapper :deep(.ql-editor.ql-blank::before) {
-  color: rgb(107 114 128); /* dark:text-gray-500 */
+.dark .quill-wrapper :deep(.ql-stroke) {
+  stroke: var(--ink-soft);
+}
+
+.dark .quill-wrapper :deep(.ql-fill) {
+  fill: var(--ink-soft);
+}
+
+.dark .quill-wrapper :deep(.ql-active .ql-stroke) {
+  stroke: var(--color-blue-300);
 }
 </style>

@@ -2,9 +2,9 @@
   <div class="space-y-6">
     <!-- Computation method chooser: shown before the table when there are no prefilled/transferred coordinates -->
     <div
-      class="p-6 rounded-md border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+      class="panel p-5"
     >
-      <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
+      <h2 class="step-title mb-2">
         Choose computation method
       </h2>
       <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
@@ -45,20 +45,20 @@
     </div>
 
     <div class="flex justify-between items-center">
-      <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
+      <h2 class="step-title">
         Coordinate Table
       </h2>
     </div>
 
     <div
-      class="flex items-center justify-between gap-3 p-3 rounded-md border border-blue-200 dark:border-slate-700 bg-blue-50/70 dark:bg-slate-800/50"
+      class="import-bar"
     >
       <div class="flex items-center gap-3">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="currentColor"
-          class="w-5 h-5 text-blue-600 dark:text-blue-400"
+          class="w-5 h-5 text-gray-600 dark:text-gray-400"
         >
           <path
             d="M12 3a1 1 0 0 1 1 1v8.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4A1 1 0 0 1 8.707 10.293L11 12.586V4a1 1 0 0 1 1-1z"
@@ -68,10 +68,10 @@
           />
         </svg>
         <div>
-          <div class="text-xs font-medium text-gray-800 dark:text-gray-200">
+          <div class="text-sm font-medium text-gray-800 dark:text-gray-200">
             Import coordinates (CSV, TXT, XLS/XLSX or a CAD drawing)
           </div>
-          <div class="text-[11px] text-gray-600 dark:text-gray-400">
+          <div class="text-sm text-gray-600 dark:text-gray-400">
             Any column order — you'll map columns after upload. DWG/DXF
             drawings are read directly, so an old plan needs no spreadsheet.
           </div>
@@ -80,7 +80,7 @@
       <div class="flex items-center gap-2">
         <span
           v-if="uploadingFile"
-          class="text-xs text-gray-600 dark:text-gray-400"
+          class="text-sm text-gray-600 dark:text-gray-400"
           >{{ uploadProgress }}</span
         >
         <input
@@ -93,13 +93,13 @@
         <button
           type="button"
           @click="triggerFile"
-          class="px-3 py-1.5 text-xs rounded bg-blue-600 text-white hover:bg-blue-700"
+          class="btn btn-sm btn-soft"
         >
           Upload file
         </button>
         <button
           type="button"
-          class="px-3 py-1.5 text-xs rounded border border-blue-300 text-blue-700 hover:bg-blue-50 dark:border-slate-600 dark:text-gray-200 dark:hover:bg-slate-700/60"
+          class="btn btn-sm btn-quiet"
           @click="downloadTemplate"
         >
           Download Template
@@ -111,9 +111,9 @@
          would discard everything it does not show, so the table says so. -->
     <div
       v-if="showingPreview"
-      class="rounded-md border border-blue-300 bg-blue-50 dark:border-blue-800/60 dark:bg-blue-900/20 px-3 py-2"
+      class="notice px-3 py-2"
     >
-      <p class="text-xs text-blue-900 dark:text-blue-200">
+      <p class="text-sm text-blue-900 dark:text-blue-200">
         These coordinates came from
         <strong>{{ uploadedFileName || "an uploaded file" }}</strong
         >. The survey holds
@@ -124,53 +124,42 @@
       </p>
     </div>
 
-    <div ref="tableRef" class="overflow-x-auto">
+    <div ref="tableRef" class="panel overflow-x-auto">
       <table
-        class="min-w-full text-sm border border-gray-200 dark:border-slate-600 rounded-md overflow-hidden"
+        class="data-table"
       >
-        <thead
-          class="bg-gray-100 dark:bg-slate-700 text-gray-600 dark:text-gray-300"
-        >
+        <thead>
           <tr>
             <th
               v-for="col in tableColumns"
-              :key="col.key"
-              class="px-3 py-2 text-left"
-            >
+              :key="col.key">
               {{ col.label }}
             </th>
-            <th class="px-3 py-2"></th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
           <tr
             v-for="(row, idx) in local.coordinates"
-            :key="row._key"
-            class="border-t border-gray-200 dark:border-slate-700"
-          >
+            :key="row._key">
             <td
               v-for="col in tableColumns"
-              :key="col.key"
-              class="px-3 py-1"
-            >
+              :key="col.key">
               <input
                 :value="(row as any)[col.key]"
                 :type="col.type === 'text' ? 'text' : 'number'"
                 :step="col.type === 'text' ? undefined : '0.01'"
-                :class="[
-                  col.type === 'text' ? 'w-28' : 'w-32',
-                  'px-2 py-1.5 text-sm rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900',
-                ]"
+                class="cell min-w-32"
                 :readonly="uploaded"
                 :disabled="uploaded"
                 @input="setCell(row, col, ($event.target as HTMLInputElement).value)"
               />
             </td>
-            <td class="px-3 py-1 text-right">
+            <td class="text-right">
               <button
                 v-if="!uploaded"
                 @click="removeRow(idx)"
-                class="text-red-600 hover:text-red-700 text-xs"
+                class="row-action is-danger"
               >
                 Remove
               </button>
@@ -179,7 +168,7 @@
           <tr v-if="!local.coordinates.length">
             <td
               :colspan="tableColumns.length + 1"
-              class="px-3 py-4 text-center text-xs text-gray-500 dark:text-gray-400"
+              class="text-center text-gray-600 dark:text-gray-400 !py-8"
             >
               No coordinates added yet.
             </td>
@@ -198,21 +187,21 @@
         type="button"
         :disabled="removingUpload"
         @click="onRemoveUpload"
-        class="px-3 py-1.5 text-xs rounded border border-red-300 text-red-700 hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed dark:border-red-700 dark:text-red-300 dark:hover:bg-red-900/30"
+        class="btn btn-sm btn-quiet btn-danger"
       >
         {{ removingUpload ? "Removing…" : "Remove uploaded coordinates" }}
       </button>
-      <p class="self-center text-[11px] text-gray-500 dark:text-gray-400">
+      <p class="self-center text-sm text-gray-600 dark:text-gray-400">
         Discards the survey and lets you enter coordinates by hand.
       </p>
     </div>
 
-    <div class="flex gap-3">
+    <div class="step-actions">
       <button
         v-if="!uploaded"
         @click="addRow"
         type="button"
-        class="px-3 py-1.5 text-xs rounded bg-gray-200 hover:bg-gray-300 dark:bg-slate-600 dark:hover:bg-slate-500 text-gray-700 dark:text-gray-200"
+        class="btn btn-sm btn-quiet"
       >
         Add Row
       </button>
@@ -221,7 +210,7 @@
         @click="clearAll"
         type="button"
         :disabled="!local.coordinates.length"
-        class="px-3 py-1.5 text-xs rounded border border-red-300 text-red-700 hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed dark:border-red-700 dark:text-red-300 dark:hover:bg-red-900/30"
+        class="btn btn-sm btn-quiet btn-danger"
       >
         Clear All
       </button>
@@ -231,14 +220,14 @@
           (props.planType !== 'topographic' && !local.coordinates.length) ||
           loading
         "
-        class="px-4 py-2 ml-auto rounded bg-blue-600 text-white text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-blue-700"
+        class="btn btn-primary ml-auto"
       >
         Save & Continue
       </button>
     </div>
     <p
       v-if="props.planType !== 'topographic'"
-      class="text-[11px] text-gray-500 dark:text-gray-400"
+      class="text-sm text-gray-600 dark:text-gray-400"
     >
       Add at least one coordinate to proceed.
     </p>
@@ -369,6 +358,8 @@ const uploaded = computed(
 );
 const uploadedFileName = computed(() => props.pointSource?.file_name ?? "");
 const uploadedThisSession = ref(false);
+// An uploaded survey is already on the server, so only typed rows can be lost.
+useUnsavedForm(() => (uploaded.value ? "file" : local.coordinates), uploaded);
 watch(() => props.pointCount, (value) => { storedPointCount.value = value ?? 0; });
 const showingPreview = computed(
   // Shown for any uploaded survey, not only one too large for the table: the

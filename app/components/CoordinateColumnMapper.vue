@@ -3,12 +3,12 @@
     v-if="modelValue"
     class="fixed inset-0 z-50 flex items-center justify-center"
   >
-    <div class="absolute inset-0 bg-black/50" @click="onCancel"></div>
+    <div class="modal-shade absolute inset-0" @click="onCancel"></div>
 
     <div
-      class="relative bg-white dark:bg-slate-800 rounded-lg shadow-lg max-w-2xl w-full mx-4 z-10 p-6 max-h-[90vh] overflow-y-auto"
+      class="modal relative max-w-2xl w-full mx-4 z-10 p-6 max-h-[90vh] overflow-y-auto"
     >
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+      <h3 class="group-title">
         Map your columns
       </h3>
       <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">
@@ -21,13 +21,13 @@
       <label
         class="flex items-center gap-2 mt-4 text-sm text-gray-700 dark:text-gray-200"
       >
-        <input type="checkbox" v-model="hasHeader" class="h-4 w-4" />
+        <input type="checkbox" v-model="hasHeader" class="check" />
         First row is a header (column names, not data)
       </label>
 
       <!-- Unassigned columns tray -->
       <div class="mt-4">
-        <div class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
+        <div class="text-sm font-medium text-gray-600 dark:text-gray-300 mb-1">
           Columns from your file
           <span class="font-normal text-gray-400"
             >(drag onto a field, or tap to select)</span
@@ -46,7 +46,7 @@
             @dragstart="onDragStart(col)"
             @dragend="dragCol = null"
             @click="pick(col)"
-            class="text-left px-3 py-1.5 rounded border cursor-grab active:cursor-grabbing text-xs"
+            class="text-left px-3 py-1.5 rounded border cursor-grab active:cursor-grabbing text-sm"
             :class="
               pickedCol === col
                 ? 'border-blue-500 ring-2 ring-blue-300 bg-blue-50 dark:bg-blue-900/30'
@@ -56,13 +56,13 @@
             <span class="font-medium text-gray-800 dark:text-gray-100">{{
               headers[col]
             }}</span>
-            <span class="block text-[11px] text-gray-500 dark:text-gray-400 font-mono">
+            <span class="block text-sm text-gray-600 dark:text-gray-400 font-plan tabular-nums">
               e.g. {{ sampleFor(col) }}
             </span>
           </button>
           <span
             v-if="!unassignedColumns.length"
-            class="text-xs text-gray-400 self-center px-1"
+            class="text-sm text-gray-400 self-center px-1"
           >
             All columns assigned.
           </span>
@@ -86,14 +86,14 @@
           ]"
         >
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-gray-600 dark:text-gray-300">
+            <span class="text-sm font-medium text-gray-600 dark:text-gray-300">
               {{ field.label }}
               <span v-if="field.required" class="text-red-500">*</span>
             </span>
             <button
               v-if="mapping[field.key] !== null"
               type="button"
-              class="text-[11px] text-gray-400 hover:text-red-500"
+              class="text-sm text-gray-400 hover:text-red-500"
               title="Unassign"
               @click.stop="unassign(field.key)"
             >
@@ -110,16 +110,16 @@
               @click.stop="pick(mapping[field.key] as number)"
               class="px-2.5 py-1.5 rounded bg-blue-50 dark:bg-blue-900/30 border border-blue-300 dark:border-blue-700 cursor-grab active:cursor-grabbing"
             >
-              <span class="text-xs font-medium text-gray-800 dark:text-gray-100">{{
+              <span class="text-sm font-medium text-gray-800 dark:text-gray-100">{{
                 headers[mapping[field.key] as number]
               }}</span>
-              <span class="block text-[11px] text-gray-500 dark:text-gray-400 font-mono">
+              <span class="block text-sm text-gray-600 dark:text-gray-400 font-plan tabular-nums">
                 e.g. {{ sampleFor(mapping[field.key] as number) }}
               </span>
             </div>
             <div
               v-else
-              class="px-2.5 py-2 rounded border border-dashed border-gray-300 dark:border-slate-600 text-[11px] text-gray-400"
+              class="px-2.5 py-2 rounded border border-dashed border-gray-300 dark:border-slate-600 text-sm text-gray-400"
             >
               {{ pickedCol !== null ? "Tap to place here" : "Drop a column here" }}
             </div>
@@ -127,7 +127,7 @@
         </div>
       </div>
 
-      <p v-if="missingRequired.length" class="mt-2 text-xs text-red-600">
+      <p v-if="missingRequired.length" class="mt-2 text-sm text-red-600">
         Assign a column for:
         {{
           displayFields
@@ -139,18 +139,16 @@
 
       <!-- Live preview of the mapped result -->
       <div class="mt-5">
-        <div class="text-xs font-medium text-gray-600 dark:text-gray-300 mb-2">
+        <div class="text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">
           Preview ({{ previewTotal }} row{{ previewTotal === 1 ? "" : "s" }})
         </div>
-        <div class="overflow-x-auto border border-gray-200 dark:border-slate-700 rounded">
-          <table class="min-w-full text-xs">
-            <thead class="bg-gray-50 dark:bg-slate-700/50">
-              <tr class="text-left text-gray-600 dark:text-gray-300">
+        <div class="panel overflow-x-auto">
+          <table class="data-table">
+            <thead>
+              <tr>
                 <th
                   v-for="field in displayFields"
-                  :key="field.key"
-                  class="px-3 py-2"
-                >
+                  :key="field.key">
                   {{ field.label }}
                 </th>
               </tr>
@@ -158,21 +156,17 @@
             <tbody>
               <tr
                 v-for="(row, r) in previewRows"
-                :key="r"
-                class="border-t border-gray-100 dark:border-slate-700/60"
-              >
+                :key="r">
                 <td
                   v-for="field in displayFields"
-                  :key="field.key"
-                  class="px-3 py-1.5 text-gray-800 dark:text-gray-100 font-mono"
-                >
+                  :key="field.key">
                   {{ previewCell(row, field.key) }}
                 </td>
               </tr>
               <tr v-if="!previewRows.length">
                 <td
                   :colspan="displayFields.length"
-                  class="px-3 py-3 text-center text-gray-400"
+                  class="text-center text-gray-600 dark:text-gray-400"
                 >
                   No data rows detected.
                 </td>
@@ -182,15 +176,15 @@
         </div>
       </div>
 
-      <div class="flex justify-end gap-3 mt-6">
+      <div class="sticky -bottom-6 -mx-6 -mb-6 mt-6 flex justify-end gap-3 border-t border-gray-200 bg-white px-6 py-4 dark:border-slate-700 dark:bg-slate-800">
         <button
-          class="px-4 py-2 border border-gray-300 dark:border-slate-600 rounded text-gray-800 dark:text-gray-200 bg-white dark:bg-slate-700 hover:bg-gray-50 dark:hover:bg-slate-600"
+          class="btn btn-quiet"
           @click="onCancel"
         >
           Cancel
         </button>
         <button
-          class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed"
+          class="btn btn-primary"
           :disabled="missingRequired.length > 0 || previewTotal === 0"
           @click="onConfirm"
         >

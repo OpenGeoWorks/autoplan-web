@@ -8,7 +8,7 @@
         <div class="mb-4 flex items-center gap-3">
           <button
             @click="navigateTo(`/project/${projectId}`)"
-            class="inline-flex items-center gap-2 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
+            class="back-link"
           >
             <RiArrowLeftLine class="w-4 h-4" /> Back to Project
           </button>
@@ -30,7 +30,7 @@
                     }`
                   )
                 "
-                class="inline-flex items-center px-3 py-2 text-sm rounded-md border border-blue-200 text-blue-600 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-400 dark:hover:bg-blue-900/20"
+                class="btn btn-sm btn-quiet"
               >
                 <svg
                   class="w-4 h-4 mr-1"
@@ -50,7 +50,7 @@
               <button
                 @click="showConvertModal = true"
                 :disabled="conversionState.loading"
-                class="inline-flex items-center px-3 py-2 text-sm rounded-md border border-green-200 text-green-600 hover:bg-green-50 dark:border-green-800 dark:text-green-400 dark:hover:bg-green-900/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                class="btn btn-sm btn-soft"
               >
                 <svg
                   v-if="conversionState.loading"
@@ -103,7 +103,7 @@
                 type="button"
                 :disabled="downloadingPlan"
                 @click="downloadGeneratedPlan"
-                class="inline-flex items-center px-3 py-2 mr-2 text-sm rounded-md border border-gray-200 text-gray-700 hover:bg-gray-50 disabled:opacity-50 dark:border-slate-700 dark:text-gray-300 dark:hover:bg-slate-800"
+                class="btn btn-sm btn-soft mr-2"
               >
                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -114,7 +114,7 @@
               <button
                 @click="generatePlan"
                 :disabled="generationState.loading"
-                class="inline-flex items-center px-3 py-2 text-sm rounded-md border border-green-200 text-green-600 hover:bg-green-50 dark:border-green-800 dark:text-green-400 dark:hover:bg-green-900/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                class="btn btn-sm btn-primary"
               >
                 <svg
                   v-if="generationState.loading"
@@ -169,8 +169,8 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between mb-6">
-          <h1 class="heading">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-6">
+          <h1 class="app-title">
             {{
               planData.basic.name ||
               (isComputationOnly ? "Computation details" : "Plan details")
@@ -180,7 +180,7 @@
             <button
               v-if="!isComputationOnly"
               @click="navigateTo(`/project/${projectId}/plan/${planId}/edit`)"
-              class="p-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-md transition-colors"
+              class="icon-btn"
               title="Edit Plan"
             >
               <svg
@@ -199,7 +199,7 @@
             </button>
             <button
               @click="showDeleteModal = true"
-              class="p-2 text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-md transition-colors"
+              class="icon-btn is-danger"
               :title="isComputationOnly ? 'Delete Computation' : 'Delete Plan'"
             >
               <RiDeleteBinLine class="w-5 h-5" />
@@ -210,7 +210,7 @@
         <!-- Skeleton -->
         <div v-if="initialLoading" class="space-y-6">
           <div
-            class="bg-white dark:bg-slate-800 rounded-lg shadow p-6 animate-pulse"
+            class="panel p-6 animate-pulse"
           >
             <div
               class="h-5 bg-gray-200 dark:bg-slate-700 rounded w-1/3 mb-4"
@@ -223,7 +223,7 @@
             ></div>
           </div>
           <div
-            class="bg-white dark:bg-slate-800 rounded-lg shadow p-6 animate-pulse"
+            class="panel p-6 animate-pulse"
           >
             <div
               class="h-5 bg-gray-200 dark:bg-slate-700 rounded w-1/4 mb-4"
@@ -231,7 +231,7 @@
             <div class="h-40 bg-gray-100 dark:bg-slate-700/60 rounded"></div>
           </div>
           <div
-            class="bg-white dark:bg-slate-800 rounded-lg shadow p-6 animate-pulse"
+            class="panel p-6 animate-pulse"
           >
             <div
               class="h-5 bg-gray-200 dark:bg-slate-700 rounded w-1/4 mb-4"
@@ -243,17 +243,17 @@
         <!-- Content -->
         <div v-else class="space-y-6">
           <!-- Basic Details -->
-          <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-6">
-            <div class="flex items-center justify-between mb-4">
+          <div class="panel p-6">
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-4">
               <h2
-                class="text-lg font-semibold text-gray-800 dark:text-gray-100"
+                class="step-title"
               >
                 Basic Details
               </h2>
               <button
                 v-if="!isComputationOnly"
                 @click="showEditEmbellishmentModal = true"
-                class="inline-flex items-center gap-1 text-xs px-2 py-1 border rounded text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700"
+                class="btn btn-sm btn-quiet"
                 title="Edit embellishment details"
               >
                 <svg
@@ -274,7 +274,7 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div>
-                <div class="text-gray-500 dark:text-gray-400">
+                <div class="text-gray-600 dark:text-gray-400">
                   {{ isComputationOnly ? "Computation Name" : "Plan Name" }}
                 </div>
                 <div class="text-gray-800 dark:text-gray-100">
@@ -282,13 +282,13 @@
                 </div>
               </div>
               <div v-if="!isComputationOnly">
-                <div class="text-gray-500 dark:text-gray-400">Type</div>
+                <div class="text-gray-600 dark:text-gray-400">Type</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.basic.type || "—" }}
                 </div>
               </div>
               <div v-else>
-                <div class="text-gray-500 dark:text-gray-400">
+                <div class="text-gray-600 dark:text-gray-400">
                   Computation Type
                 </div>
                 <div class="text-gray-800 dark:text-gray-100">
@@ -296,7 +296,7 @@
                 </div>
               </div>
               <div v-if="!isComputationOnly">
-                <div class="text-gray-500 dark:text-gray-400">
+                <div class="text-gray-600 dark:text-gray-400">
                   Personnel Name
                 </div>
                 <div class="text-gray-800 dark:text-gray-100">
@@ -304,7 +304,7 @@
                 </div>
               </div>
               <div v-if="!isComputationOnly">
-                <div class="text-gray-500 dark:text-gray-400">
+                <div class="text-gray-600 dark:text-gray-400">
                   Surveyor / Supervisor
                 </div>
                 <div class="text-gray-800 dark:text-gray-100">
@@ -317,10 +317,10 @@
           <!-- Saved computation data -->
           <div
             v-if="isComputationOnly"
-            class="bg-white dark:bg-slate-800 rounded-lg shadow p-6"
+            class="panel p-6"
           >
-            <div class="flex items-center mb-4">
-              <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
+            <div class="mb-4 flex flex-wrap items-center gap-y-3">
+              <h2 class="step-title">
                 Computation Data
               </h2>
               <CoordinatePrecisionSelector
@@ -335,7 +335,7 @@
               class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm mb-4"
             >
               <div v-for="s in computationView.summary" :key="s.label">
-                <div class="text-gray-500 dark:text-gray-400">{{ s.label }}</div>
+                <div class="text-gray-600 dark:text-gray-400">{{ s.label }}</div>
                 <div class="text-gray-800 dark:text-gray-100">{{ s.value }}</div>
               </div>
             </div>
@@ -347,24 +347,24 @@
               >
                 <div class="flex items-center mb-2">
                   <h3
-                    class="text-sm font-medium text-gray-700 dark:text-gray-200"
+                    class="group-title"
                   >
                     {{ section.title }}
                   </h3>
-                  <span class="ml-2 text-xs text-gray-500 dark:text-gray-400">
+                  <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">
                     ({{ section.rows.length }})
                   </span>
                 </div>
                 <div
-                  class="overflow-x-auto border border-gray-200 dark:border-slate-700 rounded"
+                  class="panel overflow-x-auto"
                 >
-                  <table class="min-w-full text-xs">
-                    <thead class="bg-gray-50 dark:bg-slate-700/50">
-                      <tr class="text-left text-gray-600 dark:text-gray-300">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
                         <th
                           v-for="column in section.columns"
                           :key="column"
-                          class="px-3 py-2 font-medium"
+                          class="font-medium"
                         >
                           {{ column }}
                         </th>
@@ -373,21 +373,17 @@
                     <tbody>
                       <tr
                         v-for="(row, rowIndex) in section.rows"
-                        :key="rowIndex"
-                        class="border-t border-gray-100 dark:border-slate-700/60"
-                      >
+                        :key="rowIndex">
                         <td
                           v-for="(cell, cellIndex) in row"
-                          :key="cellIndex"
-                          class="px-3 py-1.5 font-mono text-gray-800 dark:text-gray-100"
-                        >
+                          :key="cellIndex">
                           {{ cell }}
                         </td>
                       </tr>
                       <tr v-if="!section.rows.length">
                         <td
                           :colspan="section.columns.length"
-                          class="px-3 py-4 text-center text-gray-400"
+                          class="text-center text-gray-600 dark:text-gray-400 !py-8"
                         >
                           No saved rows.
                         </td>
@@ -398,12 +394,12 @@
               </div>
               <div
                 v-if="!computationView.sections.length"
-                class="text-sm text-gray-500 dark:text-gray-400"
+                class="text-sm text-gray-600 dark:text-gray-400"
               >
                 This computation has no data saved.
               </div>
             </div>
-            <div v-else class="text-sm text-gray-500 dark:text-gray-400">
+            <div v-else class="text-sm text-gray-600 dark:text-gray-400">
               No saved computation data is available for this record.
             </div>
           </div>
@@ -411,11 +407,11 @@
           <!-- Coordinates -->
           <div
             v-if="!isComputationOnly"
-            class="bg-white dark:bg-slate-800 rounded-lg shadow p-6"
+            class="panel p-6"
           >
-            <div class="flex items-center mb-4">
+            <div class="mb-4 flex flex-wrap items-center gap-y-3">
               <h2
-                class="text-lg font-semibold text-gray-800 dark:text-gray-100"
+                class="step-title"
               >
                 {{
                   planData.basic.type === "topographic"
@@ -423,7 +419,7 @@
                     : "Coordinate Table"
                 }}
               </h2>
-              <span class="ml-2 text-xs text-gray-500 dark:text-gray-400">
+              <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">
                 <!--
                   The survey's size, not the table's. They differ for an
                   uploaded survey, and the smaller number sitting beside an
@@ -435,12 +431,12 @@
                   >, showing {{ planData.coordinates.length }}</template
                 >)
               </span>
-              <div class="ml-auto flex items-center gap-2">
+              <div class="ml-auto flex flex-wrap items-center gap-2">
                 <CoordinatePrecisionSelector v-model="coordinatePrecision" />
                 <button
                   @click="exportCoordinates"
                   :disabled="exportingCsv"
-                  class="text-xs px-2 py-1 border rounded text-gray-600 dark:text-gray-300 hover:bg-gray-100 disabled:opacity-50 dark:hover:bg-slate-700"
+                  class="btn btn-sm btn-quiet"
                   title="Download every coordinate on this plan as CSV"
                 >
                   {{ exportingCsv ? "Preparing…" : "Export CSV" }}
@@ -448,47 +444,43 @@
                 <button
                   v-if="planData.coordinates.length > 10"
                   @click="showAllCoordinates = !showAllCoordinates"
-                  class="text-xs px-2 py-1 border rounded text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700"
+                  class="btn btn-sm btn-quiet"
                 >
                   {{ showAllCoordinates ? "Show Less" : "Show All" }}
                 </button>
               </div>
             </div>
             <div v-if="planData.coordinates.length" class="overflow-x-auto">
-              <table class="min-w-full text-sm">
+              <table class="data-table">
                 <thead>
-                  <tr
-                    class="text-left text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-slate-700"
-                  >
-                    <th class="py-2 pr-4">Point ID</th>
-                    <th class="py-2 pr-4">Northing(mN)</th>
-                    <th class="py-2 pr-4">Easting(mE)</th>
-                    <th class="py-2 pr-4">Elevation(m)</th>
+                  <tr>
+                    <th>Point ID</th>
+                    <th>Northing(mN)</th>
+                    <th>Easting(mE)</th>
+                    <th>Elevation(m)</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr
                     v-for="c in visibleCoordinates"
-                    :key="c._key"
-                    class="border-b border-gray-100 dark:border-slate-700/60"
-                  >
-                    <td class="py-2 pr-4 text-gray-800 dark:text-gray-100">
+                    :key="c._key">
+                    <td>
                       {{ c.point || "—" }}
                     </td>
-                    <td class="py-2 pr-4 text-gray-800 dark:text-gray-100">
+                    <td>
                       {{ formatNumber(c.northing) }}
                     </td>
-                    <td class="py-2 pr-4 text-gray-800 dark:text-gray-100">
+                    <td>
                       {{ formatNumber(c.easting) }}
                     </td>
-                    <td class="py-2 pr-4 text-gray-800 dark:text-gray-100">
+                    <td>
                       {{ formatNumber(c.elevation) }}
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <div v-else class="text-sm text-gray-500 dark:text-gray-400">
+            <div v-else class="text-sm text-gray-600 dark:text-gray-400">
               No coordinates added.
             </div>
           </div>
@@ -500,22 +492,22 @@
           -->
           <div
             v-if="!isComputationOnly && hasBoundary"
-            class="bg-white dark:bg-slate-800 rounded-lg shadow p-6"
+            class="panel p-6"
           >
-            <div class="flex items-center mb-4">
+            <div class="mb-4 flex flex-wrap items-center gap-y-3">
               <h2
-                class="text-lg font-semibold text-gray-800 dark:text-gray-100"
+                class="step-title"
               >
                 Boundary
               </h2>
-              <span class="ml-2 text-xs text-gray-500 dark:text-gray-400">
+              <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">
                 ({{ planData.boundary.length.toLocaleString() }})
               </span>
-              <div class="ml-auto flex items-center gap-2">
+              <div class="ml-auto flex flex-wrap items-center gap-2">
                 <button
                   @click="exportBoundary"
                   :disabled="exportingBoundaryCsv"
-                  class="text-xs px-2 py-1 border rounded text-gray-600 dark:text-gray-300 hover:bg-gray-100 disabled:opacity-50 dark:hover:bg-slate-700"
+                  class="btn btn-sm btn-quiet"
                   title="Download the boundary coordinates as CSV"
                 >
                   {{ exportingBoundaryCsv ? "Preparing…" : "Export CSV" }}
@@ -523,40 +515,36 @@
                 <button
                   v-if="planData.boundary.length > 10"
                   @click="showAllBoundary = !showAllBoundary"
-                  class="text-xs px-2 py-1 border rounded text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700"
+                  class="btn btn-sm btn-quiet"
                 >
                   {{ showAllBoundary ? "Show Less" : "Show All" }}
                 </button>
               </div>
             </div>
-            <div class="overflow-x-auto">
-              <table class="min-w-full text-sm">
+            <div class="panel overflow-x-auto">
+              <table class="data-table">
                 <thead>
-                  <tr
-                    class="text-left text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-slate-700"
-                  >
-                    <th class="py-2 pr-4">Point ID</th>
-                    <th class="py-2 pr-4">Northing(mN)</th>
-                    <th class="py-2 pr-4">Easting(mE)</th>
-                    <th class="py-2 pr-4">Elevation(m)</th>
+                  <tr>
+                    <th>Point ID</th>
+                    <th>Northing(mN)</th>
+                    <th>Easting(mE)</th>
+                    <th>Elevation(m)</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr
                     v-for="c in visibleBoundary"
-                    :key="c._key"
-                    class="border-b border-gray-100 dark:border-slate-700/60"
-                  >
-                    <td class="py-2 pr-4 text-gray-800 dark:text-gray-100">
+                    :key="c._key">
+                    <td>
                       {{ c.point || "—" }}
                     </td>
-                    <td class="py-2 pr-4 text-gray-800 dark:text-gray-100">
+                    <td>
                       {{ formatNumber(c.northing) }}
                     </td>
-                    <td class="py-2 pr-4 text-gray-800 dark:text-gray-100">
+                    <td>
                       {{ formatNumber(c.easting) }}
                     </td>
-                    <td class="py-2 pr-4 text-gray-800 dark:text-gray-100">
+                    <td>
                       {{ formatNumber(c.elevation) }}
                     </td>
                   </tr>
@@ -568,15 +556,15 @@
           <!-- Parcels -->
           <div
             v-if="!isComputationOnly && planData.parcels.length"
-            class="bg-white dark:bg-slate-800 rounded-lg shadow p-6"
+            class="panel p-6"
           >
-            <div class="flex items-center mb-4">
+            <div class="mb-4 flex flex-wrap items-center gap-y-3">
               <h2
-                class="text-lg font-semibold text-gray-800 dark:text-gray-100"
+                class="step-title"
               >
                 Parcel Table
               </h2>
-              <span class="ml-2 text-xs text-gray-500 dark:text-gray-400"
+              <span class="ml-2 text-sm text-gray-600 dark:text-gray-400"
                 >({{ planData.parcels.length }})</span
               >
             </div>
@@ -584,20 +572,20 @@
               <div
                 v-for="p in planData.parcels"
                 :key="p._key"
-                class="border border-gray-200 dark:border-slate-700 rounded-md p-3"
+                class="panel p-3"
               >
                 <div
                   class="text-sm font-medium text-gray-800 dark:text-gray-100"
                 >
                   {{ p.name || "Unnamed parcel" }}
                 </div>
-                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">
                   IDs: <span v-if="p.ids?.length">{{ p.ids.join(", ") }}</span
                   ><span v-else>—</span>
                 </div>
               </div>
             </div>
-            <div v-else class="text-sm text-gray-500 dark:text-gray-400">
+            <div v-else class="text-sm text-gray-600 dark:text-gray-400">
               No parcels added.
             </div>
           </div>
@@ -610,17 +598,17 @@
           -->
           <div
             v-if="!isComputationOnly && summarySections.length"
-            class="bg-white dark:bg-slate-800 rounded-lg shadow p-6"
+            class="panel p-6"
           >
             <h2
-              class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4"
+              class="step-title mb-4"
             >
               {{ planTypeLabel }} Summary
             </h2>
             <div class="space-y-5">
               <div v-for="section in summarySections" :key="section.title">
                 <h3
-                  class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2"
+                  class="group-title mb-2"
                 >
                   {{ section.title }}
                 </h3>
@@ -629,7 +617,7 @@
                     v-for="(item, idx) in section.items"
                     :key="section.title + idx"
                   >
-                    <div class="text-gray-500 dark:text-gray-400">
+                    <div class="text-gray-600 dark:text-gray-400">
                       {{ item.label || "&nbsp;" }}
                     </div>
                     <div class="text-gray-800 dark:text-gray-100">
@@ -637,7 +625,7 @@
                     </div>
                     <div
                       v-if="item.note"
-                      class="text-[11px] text-gray-500 dark:text-gray-400"
+                      class="text-sm text-gray-600 dark:text-gray-400"
                     >
                       {{ item.note }}
                     </div>
@@ -650,71 +638,71 @@
           <!-- Embellishment -->
           <div
             v-if="!isComputationOnly"
-            class="bg-white dark:bg-slate-800 rounded-lg shadow p-6"
+            class="panel p-6"
           >
             <h2
-              class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4"
+              class="step-title mb-4"
             >
               Plan Embellishment
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Name</div>
+                <div class="text-gray-600 dark:text-gray-400">Name</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.embellishment.name || "—" }}
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Title</div>
+                <div class="text-gray-600 dark:text-gray-400">Title</div>
                 <div
                   class="text-gray-800 dark:text-gray-100"
                   v-html="planData.embellishment.title || '—'"
                 ></div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Address</div>
+                <div class="text-gray-600 dark:text-gray-400">Address</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.embellishment.address || "—" }}
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Local Govt</div>
+                <div class="text-gray-600 dark:text-gray-400">Local Govt</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.embellishment.local_govt || "—" }}
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">State</div>
+                <div class="text-gray-600 dark:text-gray-400">State</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.embellishment.state || "—" }}
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Plan Number</div>
+                <div class="text-gray-600 dark:text-gray-400">Plan Number</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.embellishment.plan_number || "—" }}
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Origin</div>
+                <div class="text-gray-600 dark:text-gray-400">Origin</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ formatOrigin(planData.embellishment.origin) }}
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Scale</div>
+                <div class="text-gray-600 dark:text-gray-400">Scale</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.embellishment.scale ?? "—" }}
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Beacon Type</div>
+                <div class="text-gray-600 dark:text-gray-400">Beacon Type</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.embellishment.beacon_type || "—" }}
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">
+                <div class="text-gray-600 dark:text-gray-400">
                   Personnel Name
                 </div>
                 <div class="text-gray-800 dark:text-gray-100">
@@ -722,7 +710,7 @@
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">
+                <div class="text-gray-600 dark:text-gray-400">
                   Surveyor Name
                 </div>
                 <div class="text-gray-800 dark:text-gray-100">
@@ -730,7 +718,7 @@
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Font</div>
+                <div class="text-gray-600 dark:text-gray-400">Font</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{
                     `${planData.embellishment.font} (${planData.embellishment.font_size})`
@@ -738,25 +726,25 @@
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Beacon Size</div>
+                <div class="text-gray-600 dark:text-gray-400">Beacon Size</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.embellishment.beacon_size ?? "—" }}
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Label Size</div>
+                <div class="text-gray-600 dark:text-gray-400">Label Size</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.embellishment.label_size ?? "—" }}
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Page Size</div>
+                <div class="text-gray-600 dark:text-gray-400">Page Size</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.embellishment.page_size ?? pageSize ?? "—" }}
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Orientation</div>
+                <div class="text-gray-600 dark:text-gray-400">Orientation</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{
                     planData.embellishment.page_orientation ??
@@ -766,7 +754,7 @@
                 </div>
               </div>
               <div class="md:col-span-2">
-                <div class="text-gray-500 dark:text-gray-400">Footers</div>
+                <div class="text-gray-600 dark:text-gray-400">Footers</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   <div
                     v-if="planData.embellishment.footers?.length"
@@ -786,7 +774,7 @@
                 </div>
               </div>
               <div>
-                <div class="text-gray-500 dark:text-gray-400">Footer Size</div>
+                <div class="text-gray-600 dark:text-gray-400">Footer Size</div>
                 <div class="text-gray-800 dark:text-gray-100">
                   {{ planData.embellishment.footer_size ?? footerSize ?? "—" }}
                 </div>

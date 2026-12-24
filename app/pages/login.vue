@@ -51,7 +51,7 @@
         <button type="button" class="link" @click="step = 'email'">Use another email</button>
         <button
           type="button"
-          class="link disabled:no-underline disabled:opacity-60"
+          class="link disabled:opacity-60"
           :disabled="resendLoading || resendCooldown > 0"
           @click="handleResendOtp"
         >

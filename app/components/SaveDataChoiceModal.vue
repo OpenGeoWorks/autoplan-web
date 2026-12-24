@@ -3,12 +3,12 @@
     v-if="show"
     class="fixed inset-0 z-50 flex items-center justify-center p-4"
   >
-    <div class="absolute inset-0 bg-black/50" @click="$emit('close')"></div>
+    <div class="modal-shade absolute inset-0" @click="$emit('close')"></div>
 
     <div
-      class="relative bg-white dark:bg-slate-800 rounded-lg shadow-xl max-w-md w-full p-6"
+      class="modal relative max-w-md w-full p-6"
     >
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+      <h3 class="group-title">
         {{ title }}
       </h3>
       <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">
@@ -24,7 +24,7 @@
           <div class="font-medium text-gray-900 dark:text-gray-100">
             Add to existing
           </div>
-          <div class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
+          <div class="text-sm text-gray-600 dark:text-gray-400 mt-0.5">
             Merge with the current data. Matching stations are replaced with the
             new values; new stations are appended.
           </div>
@@ -38,7 +38,7 @@
           <div class="font-medium text-gray-900 dark:text-gray-100">
             Replace existing
           </div>
-          <div class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
+          <div class="text-sm text-gray-600 dark:text-gray-400 mt-0.5">
             Discard the current data and use only the computed values.
           </div>
         </button>

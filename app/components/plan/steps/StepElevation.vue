@@ -2,9 +2,9 @@
   <div>
     <!-- Leveling method chooser -->
     <div
-      class="p-6 rounded-md border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 mb-6"
+      class="panel p-6 mb-6"
     >
-      <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
+      <h2 class="step-title mb-2">
         Choose leveling method
       </h2>
       <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
@@ -13,7 +13,7 @@
       <div class="flex items-center gap-3">
         <button
           @click="goToDifferentialLeveling"
-          class="px-4 py-2 text-sm rounded bg-green-600 text-white hover:bg-green-700 transition-colors"
+          class="btn btn-quiet"
         >
           Level Reduction
         </button>
@@ -32,9 +32,9 @@
       ></span>
     </div>
 
-    <div class="flex items-center justify-between mb-4">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-4">
       <div>
-        <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
+        <h2 class="step-title">
           Elevation Data
         </h2>
         <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">
@@ -44,7 +44,7 @@
       <div class="flex gap-2">
         <button
           @click="downloadTemplate"
-          class="px-3 py-1.5 text-xs border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-50 dark:hover:bg-slate-700"
+          class="btn btn-sm btn-quiet"
         >
           Download Template
         </button>
@@ -57,7 +57,7 @@
             class="hidden"
           />
           <span
-            class="inline-block px-3 py-1.5 text-xs bg-blue-600 text-white rounded hover:bg-blue-700"
+            class="btn btn-sm btn-soft"
           >
             Import CSV/TXT
           </span>
@@ -67,55 +67,51 @@
 
     <!-- Elevation Table -->
     <div
-      class="border border-gray-200 dark:border-slate-700 rounded-lg overflow-hidden mb-4"
+      class="panel overflow-hidden mb-4"
     >
       <div class="overflow-x-auto max-h-96">
-        <table class="w-full text-sm">
-          <thead
-            class="bg-gray-50 dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700"
-          >
+        <table class="data-table">
+          <thead>
             <tr>
-              <th class="px-3 py-2 text-left">Point</th>
-              <th class="px-3 py-2 text-left">Elevation (m)</th>
-              <th class="px-3 py-2 text-left">Chainage</th>
-              <th class="px-3 py-2"></th>
+              <th>Point</th>
+              <th>Elevation (m)</th>
+              <th>Chainage</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
             <tr
               v-for="(row, idx) in local.elevations"
-              :key="row._key"
-              class="border-t border-gray-200 dark:border-slate-700"
-            >
-              <td class="px-3 py-1">
+              :key="row._key">
+              <td>
                 <input
                   type="text"
                   v-model="row.point"
-                  class="w-full px-2 py-1 text-xs rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:outline-none"
+                  class="cell"
                   placeholder="Select point"
                 />
               </td>
-              <td class="px-3 py-1">
+              <td>
                 <input
                   v-model.number="row.elevation"
                   type="number"
                   step="0.001"
-                  class="w-full px-2 py-1 text-xs rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:outline-none"
+                  class="cell"
                   placeholder="0.000"
                 />
               </td>
-              <td class="px-3 py-1">
+              <td>
                 <input
                   v-model="row.chainage"
                   type="text"
-                  class="w-full px-2 py-1 text-xs rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:outline-none"
+                  class="cell"
                   placeholder="0+000"
                 />
               </td>
-              <td class="px-3 py-1">
+              <td>
                 <button
                   @click="removeRow(idx)"
-                  class="text-red-500 hover:text-red-700 text-xs p-1"
+                  class="row-action is-danger"
                 >
                   ✕
                 </button>
@@ -130,21 +126,21 @@
     <div class="flex justify-between items-center mb-6">
       <button
         @click="addRow"
-        class="px-3 py-1.5 text-xs bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-200 rounded border border-gray-300 dark:border-slate-600 hover:bg-gray-200 dark:hover:bg-slate-600"
+        class="btn btn-sm btn-quiet"
       >
         + Add Elevation Point
       </button>
-      <div class="text-xs text-gray-500 dark:text-gray-400">
+      <div class="text-sm text-gray-600 dark:text-gray-400">
         {{ local.elevations.length }} elevation points
       </div>
     </div>
 
     <!-- Actions -->
-    <div class="flex justify-end gap-3">
+    <div class="step-actions justify-end">
       <button
         @click="saveAndContinue"
         :disabled="loading || !hasValidElevations"
-        class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        class="btn btn-primary"
       >
         {{ loading ? "Saving..." : "Save & Continue" }}
       </button>
@@ -247,6 +243,7 @@ onMounted(async () => {
           !local.elevations[0].point
         ) {
           local.elevations = apiElevations;
+          unsaved.saved();
         }
       }
     }
@@ -265,6 +262,8 @@ const availablePoints = computed(() => {
     (id) => !usedPoints.has(id) || local.elevations.some((e) => e.point === id)
   );
 });
+
+const unsaved = useUnsavedForm(() => local.elevations);
 
 // Check if we have valid elevation data
 const hasValidElevations = computed(() => {

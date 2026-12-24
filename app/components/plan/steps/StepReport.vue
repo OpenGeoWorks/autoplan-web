@@ -1,46 +1,46 @@
 <template>
   <div class="space-y-6">
-    <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
+    <h2 class="step-title">
       Report
     </h2>
     <div class="space-y-4">
       <!-- Plan Summary Section -->
       <div
-        class="border border-gray-200 dark:border-slate-700 rounded-md p-4 bg-white dark:bg-slate-800"
+        class="panel p-5"
       >
-        <h3 class="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-4">
+        <h3 class="group-title mb-4">
           Plan Summary
         </h3>
 
         <!-- Basic Details -->
         <div class="mb-4">
           <h4
-            class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2"
+            class="font-semibold text-gray-900 dark:text-white mb-2"
           >
             Basic Details
           </h4>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Name:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+          <div class="grid gap-x-12 md:grid-cols-2">
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Name:</span>
+              <span>{{
                 basic.name || "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Type:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Type:</span>
+              <span>{{
                 basic.type || "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Coordinates:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Coordinates:</span>
+              <span>{{
                 coordinatesCount
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Parcels:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Parcels:</span>
+              <span>{{
                 parcelsCount
               }}</span>
             </div>
@@ -50,119 +50,119 @@
         <!-- Embellishment Details -->
         <div class="mb-4">
           <h4
-            class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2"
+            class="font-semibold text-gray-900 dark:text-white mb-2"
           >
             Plan Embellishment
           </h4>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Plan Name:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+          <div class="grid gap-x-12 md:grid-cols-2">
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Plan Name:</span>
+              <span>{{
                 modelValue.embellishment?.name || "—"
               }}</span>
             </div>
-            <div class="flex">
-              <span class="text-gray-500 dark:text-gray-400">Title:</span>
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Title:</span>
               <span
-                class="ml-2 text-gray-800 dark:text-gray-100"
+               
                 v-html="modelValue.embellishment?.title || '—'"
               ></span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Address:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Address:</span>
+              <span>{{
                 modelValue.embellishment?.address || "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Local Govt:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Local Govt:</span>
+              <span>{{
                 modelValue.embellishment?.local_govt || "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">State:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">State:</span>
+              <span>{{
                 modelValue.embellishment?.state || "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Plan Number:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Plan Number:</span>
+              <span>{{
                 modelValue.embellishment?.plan_number || "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Origin:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Origin:</span>
+              <span>{{
                 formatOrigin(modelValue.embellishment?.origin)
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Scale:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Scale:</span>
+              <span>{{
                 formatScale(modelValue.embellishment?.scale)
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Beacon Type:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Beacon Type:</span>
+              <span>{{
                 formatBeaconType(modelValue.embellishment?.beacon_type)
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Beacon Size:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Beacon Size:</span>
+              <span>{{
                 modelValue.embellishment?.beacon_size ?? "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Label Size:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Label Size:</span>
+              <span>{{
                 modelValue.embellishment?.label_size ?? "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Page Size:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Page Size:</span>
+              <span>{{
                 modelValue.embellishment?.page_size ?? "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400"
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400"
                 >Page Orientation:</span
               >
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+              <span>{{
                 modelValue.embellishment?.page_orientation ?? "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Font:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100"
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Font:</span>
+              <span
                 >{{ modelValue.embellishment?.font || "—" }} ({{
                   modelValue.embellishment?.font_size || "—"
                 }}pt)</span
               >
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400"
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400"
                 >Personnel Name:</span
               >
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+              <span>{{
                 modelValue.embellishment?.personel_name || "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400"
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400"
                 >Surveyor Name:</span
               >
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+              <span>{{
                 modelValue.embellishment?.surveyor_name || "—"
               }}</span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Footers:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Footers:</span>
+              <span>
                 <span
                   v-if="
                     Array.isArray(modelValue.embellishment?.footers) &&
@@ -179,9 +179,9 @@
                 <span v-else>—</span>
               </span>
             </div>
-            <div>
-              <span class="text-gray-500 dark:text-gray-400">Footer Size:</span>
-              <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+            <div class="fact">
+              <span class="text-gray-600 dark:text-gray-400">Footer Size:</span>
+              <span>{{
                 modelValue.embellishment?.footer_size ?? "—"
               }}</span>
             </div>
@@ -197,32 +197,33 @@
       -->
       <div
         v-if="summarySections.length"
-        class="border border-gray-200 dark:border-slate-700 rounded-md p-4 bg-white dark:bg-slate-800"
+        class="panel p-5"
       >
-        <h3 class="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-4">
+        <h3 class="group-title mb-4">
           {{ planTypeLabel }} Summary
         </h3>
         <div class="space-y-5">
           <div v-for="section in summarySections" :key="section.title">
             <h4
-              class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2"
+              class="font-semibold text-gray-900 dark:text-white mb-2"
             >
               {{ section.title }}
             </h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+            <div class="grid gap-x-12 md:grid-cols-2">
               <div
                 v-for="(item, idx) in section.items"
                 :key="section.title + idx"
+                class="fact"
               >
-                <span class="text-gray-500 dark:text-gray-400"
+                <span class="text-gray-600 dark:text-gray-400"
                   >{{ item.label }}<template v-if="item.label">:</template></span
                 >
-                <span class="ml-2 text-gray-800 dark:text-gray-100">{{
+                <span>{{
                   item.value
                 }}</span>
                 <div
                   v-if="item.note"
-                  class="text-[11px] text-gray-500 dark:text-gray-400"
+                  class="text-sm text-gray-600 dark:text-gray-400"
                 >
                   {{ item.note }}
                 </div>
@@ -232,14 +233,15 @@
         </div>
       </div>
 
-      <!-- Plan Generation Section -->
+      <!-- Plan Generation Section: what happened. The button itself is in the bar below. -->
       <div
-        class="border border-gray-300 dark:border-slate-600 rounded-md p-4 bg-gray-50 dark:bg-slate-700/50"
+        ref="outcome"
+        class="panel p-5"
       >
-        <h3 class="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-3">
+        <h3 class="group-title mb-3">
           Generate Plan
         </h3>
-        <p class="text-xs text-gray-600 dark:text-gray-300 mb-4">
+        <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
           Generate a complete survey plan with all the data you've entered.
         </p>
 
@@ -250,16 +252,16 @@
         -->
         <div
           v-if="!generationState.url && props.generated?.key"
-          class="mb-4 rounded-md border border-gray-200 dark:border-slate-700 p-3"
+          class="panel mb-4 p-3"
         >
-          <p class="text-xs text-gray-600 dark:text-gray-400 mb-2">
+          <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">
             A plan was generated for this record{{ generatedWhen }}.
           </p>
           <button
             type="button"
             :disabled="downloadingPlan"
             @click="downloadGeneratedPlan"
-            class="inline-flex items-center gap-2 px-3 py-1.5 text-xs rounded-md bg-gray-800 text-white hover:bg-gray-900 disabled:opacity-50 dark:bg-slate-600 dark:hover:bg-slate-500"
+            class="btn btn-sm btn-soft"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -267,8 +269,12 @@
             </svg>
             {{ downloadingPlan ? "Preparing…" : "Download the last plan" }}
           </button>
-          <p class="mt-2 text-[11px] text-gray-500 dark:text-gray-400">
-            Generating again redraws it from the current data.
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            {{
+              changed
+                ? "The plan has been saved again since then. Generate it again to include any changes."
+                : "Generating again redraws it from the current data."
+            }}
           </p>
         </div>
 
@@ -288,7 +294,7 @@
           <div
             v-if="generationState.scaleAdjustment"
             role="status"
-            class="mt-3 flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200"
+            class="notice notice-warn mt-3 flex items-start gap-2 px-3 py-2"
           >
             <svg
               class="mt-0.5 h-4 w-4 shrink-0"
@@ -304,7 +310,7 @@
                 d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
               />
             </svg>
-            <p class="text-xs leading-5">
+            <p class="text-sm leading-5">
               The plan did not fit at your selected scale of
               1:{{ generationState.scaleAdjustment.selected.toLocaleString() }}.
               AutoPlan used
@@ -318,7 +324,7 @@
             type="button"
             :disabled="downloadingPlan"
             @click="downloadGeneratedPlan"
-            class="mt-2 inline-flex items-center gap-2 px-3 py-1.5 text-xs rounded-md bg-gray-800 text-white hover:bg-gray-900 disabled:opacity-50 dark:bg-slate-600 dark:hover:bg-slate-500"
+            class="btn btn-sm btn-soft mt-2"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -328,57 +334,13 @@
           </button>
         </div>
 
-        <div v-else>
-          <button
-            @click="generatePlan"
-            :disabled="generationState.loading"
-            class="inline-flex items-center gap-2 px-4 py-2 text-sm rounded-md bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            <svg
-              v-if="generationState.loading"
-              class="animate-spin w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4"
-              ></circle>
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-              ></path>
-            </svg>
-            <svg
-              v-else
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-              />
-            </svg>
-            {{ generationState.loading ? "Generating..." : "Generate Plan" }}
-          </button>
-        </div>
-
         <!-- Background jobs report real stages and row counts, so a long
              generation shows what it is doing rather than a bare spinner. -->
         <div
           v-if="generationState.loading && generationState.progress.background"
           class="mt-3"
         >
-          <div class="flex items-center justify-between text-xs text-gray-600 dark:text-gray-400 mb-1">
+          <div class="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400 mb-1">
             <span>{{ describeProgress(generationState.progress) }}</span>
             <span>{{ generationState.progress.percent }}%</span>
           </div>
@@ -398,21 +360,37 @@
         </div>
       </div>
     </div>
-    <div class="flex justify-between pt-2">
+    <div class="step-actions justify-between">
       <button
         @click="$emit('cancel')"
         type="button"
-        class="px-4 py-2 text-sm rounded-md border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-700"
+        class="btn btn-sm btn-quiet"
       >
         Cancel
       </button>
-      <button
-        @click="$emit('finish')"
-        type="button"
-        class="px-5 py-2 rounded-md bg-green-600 hover:bg-green-700 text-white text-sm font-medium"
-      >
-        Finish
-      </button>
+      <div class="flex flex-wrap items-center justify-end gap-3">
+        <button
+          type="button"
+          class="btn btn-quiet"
+          :disabled="!needsGenerating && generationState.loading"
+          @click="needsGenerating ? $emit('finish') : generatePlan()"
+        >
+          {{ needsGenerating ? "Finish later" : "Generate again" }}
+        </button>
+        <button
+          v-if="needsGenerating"
+          type="button"
+          class="btn btn-primary"
+          :disabled="generationState.loading"
+          :aria-busy="generationState.loading"
+          @click="generatePlan"
+        >
+          {{ generationState.loading ? "Generating..." : "Generate Plan" }}
+        </button>
+        <button v-else type="button" class="btn btn-primary" @click="$emit('finish')">
+          Finish
+        </button>
+      </div>
     </div>
   </div>
 </template>
@@ -454,6 +432,8 @@ const props = defineProps<{
    * worth offering rather than making someone draw it again to get the file.
    */
   generated?: { key?: string; generated_at?: string; scale?: number } | null;
+  /** The plan has been saved since it was last drawn. */
+  changed?: boolean;
   /**
    * The plan as the API returned it, for the type summary below. Optional so
    * a step rendered before the plan has been fetched simply shows no summary
@@ -461,11 +441,17 @@ const props = defineProps<{
    */
   plan?: Record<string, any> | null;
 }>();
-const emit = defineEmits(["cancel", "finish"]);
+const emit = defineEmits(["cancel", "finish", "generated"]);
 
 const route = useRoute();
 const toast = useToast();
 const planId = route.params.plan as string;
+
+/** Whether drawing the plan is still the thing left to do. */
+const needsGenerating = computed(
+  () => !generationState.url && (!props.generated?.key || props.changed)
+);
+const outcome = ref<HTMLElement | null>(null);
 
 const summarySections = computed(() => planSummary(props.plan));
 
@@ -555,6 +541,7 @@ async function generatePlan() {
     generationState.error = null;
     generationState.url = null;
     generationState.scaleAdjustment = null;
+    outcome.value?.scrollIntoView({ behavior: "smooth", block: "center" });
 
     // A large survey is generated as a background job; this follows it and
     // reports progress, and returns the engine's final result either way.
@@ -564,6 +551,7 @@ async function generatePlan() {
 
     if (result.url) {
       generationState.url = result.url;
+      emit("generated");
       if (
         result.scale_adjusted_from &&
         result.scale &&

@@ -1,9 +1,9 @@
 <template>
-  <label class="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+  <label class="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400">
     <span class="hidden sm:inline">Precision</span>
     <select
       :value="modelValue"
-      class="text-xs px-2 py-1 border rounded bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-200"
+      class="field !w-auto shrink-0"
       title="Display precision (does not affect stored values or CSV export)"
       @change="onChange"
     >

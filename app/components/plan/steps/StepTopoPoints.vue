@@ -1,14 +1,4 @@
 <template>
-  <div class="flex justify-end mb-2">
-    <button
-      @click="onComplete"
-      :disabled="!modelValue.coordinates.length || submitting"
-      class="px-4 py-2 rounded bg-blue-600 text-white text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-blue-700"
-    >
-      Save & Continue
-    </button>
-  </div>
-
   <StepTopoPointsTable
     :model-value="tableModel"
     :point-count="pointCount"
@@ -16,11 +6,11 @@
     @update:modelValue="onUpdate"
     @update:pointSource="(v: any) => emit('update:pointSource', v)"
   />
-  <div class="flex justify-end mt-6">
+  <div class="step-actions justify-end">
     <button
       @click="onComplete"
       :disabled="!modelValue.coordinates.length || submitting"
-      class="px-4 py-2 rounded bg-blue-600 text-white text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-blue-700"
+      class="btn btn-primary"
     >
       Save & Continue
     </button>

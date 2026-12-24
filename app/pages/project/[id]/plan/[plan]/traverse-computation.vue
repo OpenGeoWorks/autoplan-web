@@ -1,41 +1,42 @@
 <template>
   <UserHeader />
+  <UnsavedChangesDialog :guard="unsaved" />
 
   <div class="min-h-screen bg-gray-50 dark:bg-slate-900 pt-24 pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Back -->
       <div class="mb-4">
         <button
-          @click="navigateTo(isComputationOnly ? `/project/${projectId}/plan/${planId}` : `/project/${projectId}/plan/${planId}/edit`)"
-          class="inline-flex items-center gap-2 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
+          @click="navigateTo(isComputationOnly ? `/project/${projectId}/plan/${planId}` : `/project/${projectId}/plan/${planId}/edit?step=1`)"
+          class="back-link"
         >
           <RiArrowLeftLine class="w-4 h-4" />
           {{ isComputationOnly ? 'Back to Details' : 'Back to Plan Edit' }}
         </button>
       </div>
 
-      <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">
+      <h1 class="app-title mb-7">
         Traverse Computation
       </h1>
 
       <!-- Known Coordinates Table -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mb-6"
+        class="mb-8"
       >
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-4">
+          <h2 class="step-title">
             Known Coordinates
           </h2>
           <button
             @click="addCoordinate"
             :disabled="isLoading"
-            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+            class="btn btn-sm btn-quiet"
           >
             Add Point
           </button>
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="panel overflow-x-auto">
           <!-- Loading Skeleton -->
           <div v-if="isLoading" class="space-y-4">
             <div class="animate-pulse">
@@ -49,18 +50,18 @@
           </div>
 
           <!-- Actual Table -->
-          <table v-else class="w-full border-collapse">
+          <table v-else class="data-table">
             <thead>
-              <tr class="border-b border-gray-200 dark:border-slate-700">
+              <tr>
                 <th
                   v-for="col in tableColumns"
                   :key="col.key"
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   {{ col.label }}
                 </th>
                 <th
-                  class="text-center py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="text-center font-medium"
                 >
                   Actions
                 </th>
@@ -69,27 +70,23 @@
             <tbody>
               <tr
                 v-for="(coord, index) in coordinates"
-                :key="index"
-                class="border-b border-gray-100 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700"
-              >
+                :key="index">
                 <td
                   v-for="col in tableColumns"
-                  :key="col.key"
-                  class="py-3 px-4"
-                >
+                  :key="col.key">
                   <input
                     :value="(coord as any)[col.key]"
                     :type="col.type === 'text' ? 'text' : 'number'"
                     :step="col.type === 'text' ? undefined : '0.001'"
                     :placeholder="col.placeholder"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     @input="setCell(coord, col, ($event.target as HTMLInputElement).value)"
                   />
                 </td>
-                <td class="py-3 px-4 text-center">
+                <td class="text-center">
                   <button
                     @click="removeCoordinate(index)"
-                    class="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                    class="icon-btn is-danger"
                   >
                     <RiDeleteBinLine class="w-4 h-4" />
                   </button>
@@ -98,7 +95,7 @@
               <tr v-if="coordinates.length === 0">
                 <td
                   colspan="4"
-                  class="py-8 text-center text-gray-500 dark:text-gray-400"
+                  class="text-center text-gray-600 dark:text-gray-400 !py-8"
                 >
                   No coordinates added yet. Click "Add Point" to start.
                 </td>
@@ -110,17 +107,17 @@
 
       <!-- Observed Angle and Distance Table -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mb-6"
+        class="mb-8"
       >
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-4">
+          <h2 class="step-title">
             Observed Angle and Distance
           </h2>
           <div class="flex items-center space-x-3">
             <button
               @click="addLeg"
               :disabled="isLoading"
-              class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+              class="btn btn-sm btn-quiet"
             >
               Add Leg
             </button>
@@ -129,14 +126,14 @@
 
         <!-- File Upload Section -->
         <div
-          class="flex items-center justify-between gap-3 p-3 rounded-md border border-green-200 dark:border-slate-700 bg-green-50/70 dark:bg-slate-800/50 mb-4"
+          class="import-bar mb-4"
         >
           <div class="flex items-center gap-3">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
-              class="w-5 h-5 text-green-600 dark:text-green-400"
+              class="w-5 h-5 text-gray-600 dark:text-gray-400"
             >
               <path
                 d="M12 3a1 1 0 0 1 1 1v8.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4A1 1 0 0 1 8.707 10.293L11 12.586V4a1 1 0 0 1 1-1z"
@@ -146,13 +143,13 @@
               />
             </svg>
             <div>
-              <div class="text-xs font-medium text-gray-800 dark:text-gray-200">
+              <div class="text-sm font-medium text-gray-800 dark:text-gray-200">
                 Import observed angle & distance data (CSV or TXT or XLS/XLSX)
               </div>
-              <div class="text-[11px] text-gray-600 dark:text-gray-400">
+              <div class="text-sm text-gray-600 dark:text-gray-400">
                 Columns: From, To, Degrees, Minutes, Seconds, Distance(m)
               </div>
-              <div class="text-[10px] text-gray-500 dark:text-gray-500 mt-0.5">
+              <div class="text-sm text-gray-600 dark:text-gray-400 mt-0.5">
                 Supports comma, tab, or space separated files with optional
                 headers
               </div>
@@ -170,13 +167,13 @@
               type="button"
               @click="triggerAngleFile"
               :disabled="isLoading"
-              class="px-3 py-1.5 text-xs rounded bg-green-600 text-white hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+              class="btn btn-sm btn-soft"
             >
               Upload File
             </button>
             <button
               type="button"
-              class="px-3 py-1.5 text-xs rounded border border-green-300 text-green-700 hover:bg-green-50 dark:border-slate-600 dark:text-gray-200 dark:hover:bg-slate-700/60"
+              class="btn btn-sm btn-quiet"
               @click="downloadAngleTemplate"
             >
               Download Template
@@ -184,7 +181,7 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="panel overflow-x-auto">
           <!-- Loading Skeleton -->
           <div v-if="isLoading" class="space-y-4">
             <div class="animate-pulse">
@@ -198,41 +195,41 @@
           </div>
 
           <!-- Actual Table -->
-          <table v-else class="w-full border-collapse">
+          <table v-else class="data-table">
             <thead>
-              <tr class="border-b border-gray-200 dark:border-slate-700">
+              <tr>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   From
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   Observed Angle(°)
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   Minutes(')
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   Seconds(")
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   Distance(m)
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="font-medium"
                 >
                   To
                 </th>
                 <th
-                  class="text-center py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="text-center font-medium"
                 >
                   Actions
                 </th>
@@ -241,68 +238,66 @@
             <tbody>
               <tr
                 v-for="(leg, index) in legs"
-                :key="index"
-                class="border-b border-gray-100 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700"
-              >
-                <td class="py-3 px-4">
+                :key="index">
+                <td>
                   <input
                     v-model="leg.from.id"
                     type="text"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="KG|22"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="leg.observed_angle.degrees"
                     type="number"
                     min="0"
                     max="359"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="232"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="leg.observed_angle.minutes"
                     type="number"
                     min="0"
                     max="59"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="41"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="leg.observed_angle.seconds"
                     type="number"
                     min="0"
                     max="59"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="7"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="leg.distance"
                     type="number"
                     step="0.01"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="204.192"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model="leg.to.id"
                     type="text"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+                    class="cell"
                     placeholder="PT1"
                   />
                 </td>
-                <td class="py-3 px-4 text-center">
+                <td class="text-center">
                   <button
                     @click="removeLeg(index)"
-                    class="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                    class="icon-btn is-danger"
                   >
                     <RiDeleteBinLine class="w-4 h-4" />
                   </button>
@@ -311,7 +306,7 @@
               <tr v-if="legs.length === 0">
                 <td
                   colspan="7"
-                  class="py-8 text-center text-gray-500 dark:text-gray-400"
+                  class="text-center text-gray-600 dark:text-gray-400 !py-8"
                 >
                   No legs added yet. Click "Add Leg" to start.
                 </td>
@@ -323,15 +318,15 @@
 
       <!-- Options and Actions -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6"
+        class="mb-8"
       >
-        <div class="flex items-center justify-between mb-6">
+        <div class="step-actions justify-between mb-6">
           <div class="flex items-center space-x-4">
             <label class="flex items-center space-x-2">
               <input
                 v-model="misclosureCorrection"
                 type="checkbox"
-                class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                class="check"
               />
               <span class="text-gray-700 dark:text-gray-300"
                 >Apply Misclosure Correction</span
@@ -339,11 +334,11 @@
             </label>
           </div>
 
-          <div class="flex space-x-3">
+          <div class="flex flex-wrap gap-3">
             <button
               @click="performComputation"
               :disabled="!canCompute || isComputing"
-              class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+              class="btn btn-primary"
             >
               <span v-if="isComputing" class="flex items-center space-x-2">
                 <svg
@@ -372,7 +367,7 @@
             <button
               v-if="computationResults"
               @click="showResultsModal = true"
-              class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              class="btn btn-quiet"
             >
               View Results
             </button>
@@ -382,7 +377,7 @@
         <!-- Error Section -->
         <div
           v-if="computationError"
-          class="mt-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg"
+          class="notice notice-bad mt-6 p-4"
         >
           <h3 class="font-semibold text-red-800 dark:text-red-300 mb-2">
             Error
@@ -480,6 +475,7 @@ const legs = ref([
 const misclosureCorrection = ref(true);
 const computationResults = ref<any>(null);
 const computationError = ref("");
+const unsaved = useUnsavedGuard(() => ({ known: coordinates.value, legs: legs.value, correct: misclosureCorrection.value }));
 const showResultsModal = ref(false);
 const showChoiceModal = ref(false);
 const choiceSubmitting = ref(false);
@@ -549,6 +545,7 @@ const fetchPlanData = async () => {
     console.error("Failed to fetch plan data:", error);
   } finally {
     isLoading.value = false;
+    unsaved.saved();
   }
 };
 
@@ -896,6 +893,7 @@ const performComputation = async () => {
     // Save the traverse computation data to the plan
     try {
       await $axios.put(`/plan/traverse-data/edit/${planId}`, payload);
+      unsaved.saved();
     } catch (saveError: any) {
       console.error("Failed to save traverse computation data:", saveError);
       // Note: We don't show this error to the user as the computation was successful

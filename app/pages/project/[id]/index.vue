@@ -66,7 +66,7 @@
             class="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4"
           >
             <div class="flex-1">
-              <h1 class="heading mb-3">
+              <h1 class="app-title mb-3">
                 {{ project.name }}
               </h1>
               <div
@@ -88,14 +88,14 @@
               <div class="flex items-center gap-2">
                 <button
                   @click="editProject"
-                  class="p-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-colors"
+                  class="icon-btn"
                   title="Edit Project"
                 >
                   <RiEditLine class="w-4 h-4" />
                 </button>
                 <button
                   @click="deleteProject"
-                  class="p-2 text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-colors"
+                  class="icon-btn is-danger"
                   title="Delete Project"
                 >
                   <RiDeleteBinLine class="w-4 h-4" />
@@ -244,14 +244,14 @@
 
         <!-- Plans Tab Content -->
         <div v-if="activeTab === 'plans'">
-          <div class="flex items-center justify-between mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-4">
             <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100">
               Plans
             </h3>
             <button
               v-if="project.id"
               @click="createPlan"
-              class="inline-flex items-center gap-2 px-3 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+              class="btn btn-primary"
             >
               Create plan
             </button>
@@ -283,7 +283,7 @@
               </button>
               <button
                 type="button"
-                class="rounded-md p-2 text-gray-600 hover:bg-gray-100 hover:text-red-700 dark:text-gray-400 dark:hover:bg-slate-700 dark:hover:text-red-400"
+                class="icon-btn is-danger"
                 aria-label="Delete plan"
                 @click="openPlanDelete(plan)"
               >
@@ -336,7 +336,7 @@
               </div>
               <button
                 type="button"
-                class="rounded-md p-2 text-gray-600 hover:bg-gray-100 hover:text-red-700 dark:text-gray-400 dark:hover:bg-slate-700 dark:hover:text-red-400"
+                class="icon-btn is-danger"
                 aria-label="Delete computation"
                 @click="openComputationDelete(computation)"
               >

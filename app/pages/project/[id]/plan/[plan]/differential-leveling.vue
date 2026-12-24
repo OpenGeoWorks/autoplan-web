@@ -1,37 +1,38 @@
 <template>
   <UserHeader />
+  <UnsavedChangesDialog :guard="unsaved" />
 
   <div class="min-h-screen bg-gray-50 dark:bg-slate-900 pt-24 pb-12">
-    <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Back -->
       <div class="mb-4">
         <button
-          @click="navigateTo(isComputationOnly ? `/project/${projectId}/plan/${planId}` : `/project/${projectId}/plan/${planId}/edit`)"
-          class="inline-flex items-center gap-2 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
+          @click="navigateTo(isComputationOnly ? `/project/${projectId}/plan/${planId}` : `/project/${projectId}/plan/${planId}/edit?step=1`)"
+          class="back-link"
         >
           <RiArrowLeftLine class="w-4 h-4" />
           {{ isComputationOnly ? 'Back to Details' : 'Back to Plan Edit' }}
         </button>
       </div>
 
-      <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">
+      <h1 class="app-title mb-7">
         Level Reduction
       </h1>
 
       <!-- Differential Leveling Table -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mb-6"
+        class="mb-8"
       >
         <!-- Method Selection -->
         <div class="mb-4">
           <label
-            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+            class="field-label"
           >
             Leveling Method
           </label>
           <select
             v-model="levelingMethod"
-            class="px-4 py-2 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
+            class="field"
           >
             <option value="height-of-instrument">Height of Instrument</option>
             <option value="rise-and-fall">Rise and Fall</option>
@@ -40,14 +41,14 @@
 
         <!-- File Upload Section -->
         <div
-          class="flex items-center justify-between gap-3 p-3 rounded-md border border-green-200 dark:border-slate-700 bg-green-50/70 dark:bg-slate-800/50 mb-4"
+          class="import-bar mb-4"
         >
           <div class="flex items-center gap-3">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
-              class="w-5 h-5 text-green-600 dark:text-green-400"
+              class="w-5 h-5 text-gray-600 dark:text-gray-400"
             >
               <path
                 d="M12 3a1 1 0 0 1 1 1v8.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4A1 1 0 0 1 8.707 10.293L11 12.586V4a1 1 0 0 1 1-1z"
@@ -57,10 +58,10 @@
               />
             </svg>
             <div>
-              <div class="text-xs font-medium text-gray-800 dark:text-gray-200">
+              <div class="text-sm font-medium text-gray-800 dark:text-gray-200">
                 Import leveling data (CSV or TXT or XLS/XLSX)
               </div>
-              <div class="text-[11px] text-gray-600 dark:text-gray-400">
+              <div class="text-sm text-gray-600 dark:text-gray-400">
                 Format: Station, BS, IS, FS, HI, Rise, Fall, RL
               </div>
             </div>
@@ -77,13 +78,13 @@
               type="button"
               @click="triggerLevelingFile"
               :disabled="isLoading"
-              class="px-3 py-1.5 text-xs rounded bg-green-600 text-white hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+              class="btn btn-sm btn-soft"
             >
               Upload File
             </button>
             <button
               type="button"
-              class="px-3 py-1.5 text-xs rounded border border-green-300 text-green-700 hover:bg-green-50 dark:border-slate-600 dark:text-gray-200 dark:hover:bg-slate-700/60"
+              class="btn btn-sm btn-quiet"
               @click="downloadLevelingTemplate"
             >
               Download Template
@@ -91,7 +92,7 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="panel overflow-x-auto">
           <!-- Loading Skeleton -->
           <div v-if="isLoading" class="space-y-4">
             <div class="animate-pulse">
@@ -105,59 +106,59 @@
           </div>
 
           <!-- Actual Table -->
-          <table v-else class="w-full border-collapse">
+          <table v-else class="data-table">
             <thead>
-              <tr class="border-b border-gray-200 dark:border-slate-700">
+              <tr>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[120px]"
+                  class="font-medium min-w-[120px]"
                 >
                   Station
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[120px]"
+                  class="font-medium min-w-[120px]"
                 >
                   Back Sight(m)
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[150px]"
+                  class="font-medium min-w-[150px]"
                 >
                   Intermediate Sight(m)
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[120px]"
+                  class="font-medium min-w-[120px]"
                 >
                   Fore Sight(m)
                 </th>
                 <th
                   v-if="levelingMethod === 'height-of-instrument'"
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[150px]"
+                  class="font-medium min-w-[150px]"
                 >
                   Height of Instrument(m)
                 </th>
                 <th
                   v-if="levelingMethod === 'rise-and-fall'"
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[120px]"
+                  class="font-medium min-w-[120px]"
                 >
                   Rise(m)
                 </th>
                 <th
                   v-if="levelingMethod === 'rise-and-fall'"
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[120px]"
+                  class="font-medium min-w-[120px]"
                 >
                   Fall(m)
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[150px]"
+                  class="font-medium min-w-[150px]"
                 >
                   Reduced Level(m)
                 </th>
                 <th
-                  class="text-left py-3 px-4 font-medium text-gray-700 dark:text-gray-300 min-w-[120px]"
+                  class="font-medium min-w-[120px]"
                 >
                   Correction
                 </th>
                 <th
-                  class="text-center py-3 px-4 font-medium text-gray-700 dark:text-gray-300"
+                  class="text-center font-medium"
                 >
                   Actions
                 </th>
@@ -166,52 +167,48 @@
             <tbody>
               <tr
                 v-for="(row, index) in levelingRows"
-                :key="index"
-                class="border-b border-gray-100 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700"
-              >
-                <td class="py-3 px-4">
+                :key="index">
+                <td>
                   <input
                     v-model="row.stn"
                     type="text"
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-green-500"
+                    class="cell"
                     placeholder="BM"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="row.back_sight"
                     type="number"
                     step="0.001"
-                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-blue-500 dark:bg-slate-700 dark:text-gray-100"
+                    class="cell"
                     placeholder="0.000"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="row.intermediate_sight"
                     type="number"
                     step="0.001"
-                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-blue-500 dark:bg-slate-700 dark:text-gray-100"
+                    class="cell"
                     placeholder="0.000"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="row.fore_sight"
                     type="number"
                     step="0.001"
-                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-blue-500 dark:bg-slate-700 dark:text-gray-100"
+                    class="cell"
                     placeholder="0.000"
                   />
                 </td>
                 <td
-                  v-if="levelingMethod === 'height-of-instrument'"
-                  class="py-3 px-4"
-                >
+                  v-if="levelingMethod === 'height-of-instrument'">
                   <input
                     type="text"
                     readonly
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-gray-50 dark:bg-slate-600 text-gray-900 dark:text-gray-100"
+                    class="cell"
                     :value="
                       row.height_of_instrument !== null &&
                       row.height_of_instrument !== undefined
@@ -221,11 +218,11 @@
                     placeholder="--"
                   />
                 </td>
-                <td v-if="levelingMethod === 'rise-and-fall'" class="py-3 px-4">
+                <td v-if="levelingMethod === 'rise-and-fall'">
                   <input
                     type="text"
                     readonly
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-gray-50 dark:bg-slate-600 text-gray-900 dark:text-gray-100"
+                    class="cell"
                     :value="
                       row.rise !== null && row.rise !== undefined
                         ? row.rise.toFixed(3)
@@ -234,11 +231,11 @@
                     placeholder="--"
                   />
                 </td>
-                <td v-if="levelingMethod === 'rise-and-fall'" class="py-3 px-4">
+                <td v-if="levelingMethod === 'rise-and-fall'">
                   <input
                     type="text"
                     readonly
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-gray-50 dark:bg-slate-600 text-gray-900 dark:text-gray-100"
+                    class="cell"
                     :value="
                       row.fall !== null && row.fall !== undefined
                         ? row.fall.toFixed(3)
@@ -247,20 +244,20 @@
                     placeholder="--"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     v-model.number="row.reduced_level"
                     type="number"
                     step="0.001"
-                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-blue-500 dark:bg-slate-700 dark:text-gray-100"
+                    class="cell"
                     placeholder="0.000"
                   />
                 </td>
-                <td class="py-3 px-4">
+                <td>
                   <input
                     type="text"
                     readonly
-                    class="w-full px-2 py-1 border border-gray-300 dark:border-slate-600 rounded bg-gray-50 dark:bg-slate-600 text-gray-900 dark:text-gray-100"
+                    class="cell"
                     :value="
                       row.correction !== null && row.correction !== undefined
                         ? row.correction.toFixed(4)
@@ -269,10 +266,10 @@
                     placeholder="--"
                   />
                 </td>
-                <td class="py-3 px-4 text-center">
+                <td class="text-center">
                   <button
                     @click="removeTableRow(index)"
-                    class="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                    class="icon-btn is-danger"
                     :disabled="levelingRows.length <= 1"
                   >
                     <RiDeleteBinLine class="w-4 h-4" />
@@ -282,7 +279,7 @@
               <tr v-if="levelingRows.length === 0">
                 <td
                   :colspan="levelingMethod === 'height-of-instrument' ? 9 : 10"
-                  class="py-8 text-center text-gray-500 dark:text-gray-400"
+                  class="text-center text-gray-600 dark:text-gray-400 !py-8"
                 >
                   No leveling data added yet. Upload a file or add data
                   manually.
@@ -293,10 +290,10 @@
         </div>
 
         <!-- Add Row Button -->
-        <div class="mt-4 flex justify-center">
+        <div class="mt-4 flex">
           <button
             @click="addTableRow"
-            class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+            class="btn btn-sm btn-quiet"
           >
             Add Row
           </button>
@@ -305,15 +302,15 @@
 
       <!-- Options and Actions -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6"
+        class="mb-8"
       >
-        <div class="flex items-center justify-between mb-6">
+        <div class="step-actions justify-between mb-6">
           <div class="flex items-center space-x-4">
             <label class="flex items-center space-x-2">
               <input
                 v-model="misclosureCorrection"
                 type="checkbox"
-                class="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500"
+                class="check"
               />
               <span class="text-gray-700 dark:text-gray-300"
                 >Apply Misclosure Correction</span
@@ -321,11 +318,11 @@
             </label>
           </div>
 
-          <div class="flex space-x-3">
+          <div class="flex flex-wrap gap-3">
             <button
               @click="performComputation"
               :disabled="!canCompute || isComputing"
-              class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+              class="btn btn-primary"
             >
               <span v-if="isComputing" class="flex items-center space-x-2">
                 <svg
@@ -356,7 +353,7 @@
             <button
               v-if="computationResults"
               @click="showResultsModal = true"
-              class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              class="btn btn-quiet"
             >
               View Results
             </button>
@@ -366,7 +363,7 @@
         <!-- Error Section -->
         <div
           v-if="computationError"
-          class="mt-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg"
+          class="notice notice-bad mt-6 p-4"
         >
           <h3 class="font-semibold text-red-800 dark:text-red-300 mb-2">
             Error
@@ -379,7 +376,7 @@
         <!-- Success Section -->
         <div
           v-if="computationResults && !computationError"
-          class="mt-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg"
+          class="notice notice-good mt-6 p-4"
         >
           <h3 class="font-semibold text-green-800 dark:text-green-300 mb-2">
             Computation Completed
@@ -399,16 +396,16 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="bg-white dark:bg-slate-700 p-3 rounded border">
               <h4
-                class="font-medium text-green-800 dark:text-green-300 text-sm mb-2"
+                class="font-semibold text-gray-900 dark:text-white mb-2"
               >
                 Misclosure Analysis
               </h4>
-              <div class="space-y-1 text-xs">
+              <div class="space-y-1 text-sm">
                 <div class="flex justify-between">
                   <span class="text-gray-600 dark:text-gray-400"
                     >Misclosure:</span
                   >
-                  <span class="font-mono text-gray-900 dark:text-gray-100">
+                  <span class="font-plan tabular-nums text-gray-900 dark:text-gray-100">
                     {{
                       computationResults.data?.misclosure?.toFixed(4) ||
                       "0.0000"
@@ -420,7 +417,7 @@
                   <span class="text-gray-600 dark:text-gray-400"
                     >Number of Networks:</span
                   >
-                  <span class="font-mono text-gray-900 dark:text-gray-100">
+                  <span class="font-plan tabular-nums text-gray-900 dark:text-gray-100">
                     {{ computationResults.data?.number_of_networks || "0" }}
                   </span>
                 </div>
@@ -429,16 +426,16 @@
 
             <div class="bg-white dark:bg-slate-700 p-3 rounded border">
               <h4
-                class="font-medium text-green-800 dark:text-green-300 text-sm mb-2"
+                class="font-semibold text-gray-900 dark:text-white mb-2"
               >
                 Leveling Summary
               </h4>
-              <div class="space-y-1 text-xs">
+              <div class="space-y-1 text-sm">
                 <div class="flex justify-between">
                   <span class="text-gray-600 dark:text-gray-400"
                     >Total Stations:</span
                   >
-                  <span class="font-mono text-gray-900 dark:text-gray-100">
+                  <span class="font-plan tabular-nums text-gray-900 dark:text-gray-100">
                     {{ levelingRows.length }}
                   </span>
                 </div>
@@ -446,7 +443,7 @@
                   <span class="text-gray-600 dark:text-gray-400"
                     >Correction Applied:</span
                   >
-                  <span class="font-mono text-gray-900 dark:text-gray-100">
+                  <span class="font-plan tabular-nums text-gray-900 dark:text-gray-100">
                     {{ misclosureCorrection ? "Yes" : "No" }}
                   </span>
                 </div>
@@ -456,7 +453,7 @@
 
           <!-- Misclosure Status -->
           <div
-            class="mt-3 p-2 rounded text-xs"
+            class="mt-3 p-2 rounded text-sm"
             :class="
               misclosureCorrection
                 ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300'
@@ -571,6 +568,7 @@ const computedMethod = ref<"height-of-instrument" | "rise-and-fall">(
 const computedMisclosureCorrection = ref(true);
 const computationResults = ref<any>(null);
 const computationError = ref("");
+const unsaved = useUnsavedGuard(() => ({ rows: levelingRows.value, method: levelingMethod.value, correct: misclosureCorrection.value }));
 const isLoading = ref(true);
 const isComputing = ref(false);
 const levelingFileInputRef = ref<HTMLInputElement | null>(null);
@@ -646,6 +644,7 @@ const fetchPlanData = async () => {
     console.error("Failed to fetch plan data:", error);
   } finally {
     isLoading.value = false;
+    unsaved.saved();
   }
 };
 
@@ -780,6 +779,7 @@ const performComputation = async () => {
         `/plan/differential-leveling-data/edit/${planId}`,
         savePayload
       );
+      unsaved.saved();
     } catch (saveError: any) {
       console.error("Failed to save differential leveling data:", saveError);
     }

@@ -3,15 +3,15 @@
     v-if="modelValue()"
     class="fixed inset-0 z-50 flex items-center justify-center"
   >
-    <div class="absolute inset-0 bg-black/50" @click="onClose"></div>
+    <div class="modal-shade absolute inset-0" @click="onClose"></div>
 
     <div
-      class="relative bg-white dark:bg-slate-800 rounded-lg shadow-lg max-w-2xl w-full mx-4 z-10 overflow-auto max-h-[90vh]"
+      class="modal relative max-w-2xl w-full mx-4 z-10 overflow-auto max-h-[90vh]"
     >
       <div
         class="p-4 border-b border-gray-200 dark:border-slate-700 flex items-center justify-between"
       >
-        <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+        <h2 class="step-title">
           Create Project
         </h2>
         <button
@@ -31,7 +31,7 @@
             <input
               v-model="localForm.name"
               required
-              class="mt-1 w-full border border-gray-300 dark:border-slate-600 rounded px-3 py-2 bg-white dark:bg-slate-700 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+              class="field mt-1"
             />
           </div>
           <div>
@@ -40,7 +40,7 @@
             >
             <input
               v-model="localForm.number"
-              class="mt-1 w-full border border-gray-300 dark:border-slate-600 rounded px-3 py-2 bg-white dark:bg-slate-700 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+              class="field mt-1"
             />
           </div>
           <div class="md:col-span-2">
@@ -50,7 +50,7 @@
             <textarea
               v-model="localForm.description"
               rows="3"
-              class="mt-1 w-full border border-gray-300 dark:border-slate-600 rounded px-3 py-2 bg-white dark:bg-slate-700 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+              class="field mt-1"
             ></textarea>
           </div>
         </div>
@@ -162,7 +162,7 @@
         <div class="flex items-center justify-end gap-2">
           <button
             type="button"
-            class="px-4 py-2 border border-gray-300 dark:border-slate-600 rounded text-gray-800 dark:text-gray-200 bg-white dark:bg-slate-700 hover:bg-gray-50 dark:hover:bg-slate-600"
+            class="btn btn-quiet"
             :disabled="submitting"
             :class="{ 'opacity-50 cursor-not-allowed': submitting }"
             @click="onClose"
@@ -171,7 +171,7 @@
           </button>
           <button
             type="submit"
-            class="px-4 py-2 bg-blue-600 text-white rounded"
+            class="btn btn-primary"
             :disabled="submitting"
             :class="{ 'opacity-50 cursor-not-allowed': submitting }"
           >

@@ -9,7 +9,7 @@
       <nav class="sticky top-8" aria-label="On this page">
         <ul class="space-y-2.5">
           <li v-for="s in sections" :key="s.id">
-            <a :href="`#${s.id}`" class="text-gray-600 hover:text-gray-900 hover:underline dark:text-gray-400 dark:hover:text-white" @click.prevent="go(s.id)">
+            <a :href="`#${s.id}`" class="link-quiet text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white" @click.prevent="go(s.id)">
               {{ s.title }}
             </a>
           </li>

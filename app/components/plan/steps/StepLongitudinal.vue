@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="mb-6">
-      <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
+      <h2 class="step-title mb-2">
         Longitudinal Profile Parameters
       </h2>
       <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -9,12 +9,12 @@
       </p>
     </div>
 
-    <div class="space-y-6">
+    <div class="panel p-5 space-y-6">
       <!-- Scales -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label
-            class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 flex items-center gap-1"
+            class="field-label"
           >
             Horizontal Scale
             <InfoTip text="Drawing units per metre of chainage — stretches or compresses the profile horizontally. 1.0 draws 1 m of road as 1 unit." />
@@ -24,17 +24,17 @@
             type="number"
             step="0.1"
             min="0.1"
-            class="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            class="field"
             placeholder="1.0"
           />
-          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
             Horizontal scale factor (e.g., 1:1000)
           </p>
         </div>
 
         <div>
           <label
-            class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 flex items-center gap-1"
+            class="field-label"
           >
             Vertical Scale
             <InfoTip text="Drawing units per metre of elevation. Profiles exaggerate height so gentle slopes are visible — 5–10x the horizontal scale is typical." />
@@ -44,10 +44,10 @@
             type="number"
             step="1"
             min="1"
-            class="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            class="field"
             placeholder="10"
           />
-          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
             Vertical exaggeration factor (e.g., 1:100)
           </p>
         </div>
@@ -57,7 +57,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label
-            class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 flex items-center gap-1"
+            class="field-label"
           >
             Station Interval (m)
             <InfoTip text="Ground distance between your chainage stations (how often levels were taken along the route), e.g. 20 m." />
@@ -67,17 +67,17 @@
             type="number"
             step="1"
             min="1"
-            class="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            class="field"
             placeholder="10"
           />
-          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
             Distance between station marks
           </p>
         </div>
 
         <div>
           <label
-            class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 flex items-center gap-1"
+            class="field-label"
           >
             Elevation Interval (m)
             <InfoTip text="Vertical spacing of the horizontal grid lines and elevation labels on the profile." />
@@ -87,10 +87,10 @@
             type="number"
             step="0.1"
             min="0.1"
-            class="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            class="field"
             placeholder="1"
           />
-          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
             Vertical grid line spacing
           </p>
         </div>
@@ -99,11 +99,11 @@
     </div>
 
     <!-- Actions -->
-    <div class="flex justify-end gap-3 mt-8">
+    <div class="step-actions justify-end">
       <button
         @click="saveAndContinue"
         :disabled="loading || !isValid"
-        class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        class="btn btn-primary"
       >
         {{ loading ? "Saving..." : "Save & Continue" }}
       </button>
@@ -144,6 +144,8 @@ const local = reactive<LongitudinalData>({
   params: { ...props.modelValue.params },
 });
 
+const unsaved = useUnsavedForm(() => local.params);
+
 // Validate that all required fields have valid values
 const isValid = computed(() => {
   const p = local.params;
@@ -180,6 +182,7 @@ onMounted(async () => {
           station_interval: params.station_interval ?? 10,
           elevation_interval: params.elevation_interval ?? 1,
         };
+        unsaved.saved();
       }
     }
   } catch (error) {

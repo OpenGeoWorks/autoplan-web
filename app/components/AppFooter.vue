@@ -8,7 +8,7 @@
           AutoPlan
         </p>
         <p class="mt-1 max-w-sm text-gray-600 dark:text-gray-400">
-          Survey computations and plan drawing in the browser. An
+          Survey computations and plan drawing, online. An
           <a href="https://opengeoworks.org" class="link">OpenGeoWorks</a>
           project from the University of Lagos.
         </p>
@@ -23,7 +23,7 @@
           v-for="item in links"
           :key="item.label"
           v-bind="item.href ? { href: item.href } : { to: item.to }"
-          class="text-gray-600 hover:text-gray-900 hover:underline dark:text-gray-400 dark:hover:text-white"
+          class="link-quiet justify-self-start text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
         >
           {{ item.label }}
         </component>

@@ -1,13 +1,13 @@
 <template>
   <div class="space-y-6">
-    <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
+    <h2 class="step-title">
       {{ heading }}
     </h2>
 
     <!-- Optional contextual notice (e.g. layout generate mode) -->
     <div
       v-if="props.notice"
-      class="flex items-start gap-2 rounded-md border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 px-4 py-3 text-sm text-amber-800 dark:text-amber-200"
+      class="notice notice-warn flex items-start gap-2 px-4 py-3 text-sm"
     >
       <RiInformationLine class="w-4 h-4 mt-0.5 shrink-0" />
       <span>{{ props.notice }}</span>
@@ -20,7 +20,7 @@
     -->
     <div
       v-if="previewNotice"
-      class="flex items-start gap-2 rounded-md border border-blue-300 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 px-4 py-3 text-sm text-blue-800 dark:text-blue-200"
+      class="notice flex items-start gap-2 px-4 py-3 text-sm"
     >
       <RiInformationLine class="w-4 h-4 mt-0.5 shrink-0" />
       <span>{{ previewNotice }}</span>
@@ -28,7 +28,7 @@
 
     <!-- Leaflet map with base-layer switch (auto: WebMercator tiles if geographic, else CRS.Simple) -->
     <div
-      class="rounded-md overflow-hidden border border-gray-200 dark:border-slate-600"
+      class="panel overflow-hidden"
     >
       <ClientOnly>
         <div
@@ -44,7 +44,7 @@
           <div class="absolute top-2 right-2 z-[1000] flex items-center gap-2">
             <div
               v-if="latLngs.length"
-              class="inline-flex items-center rounded-md overflow-hidden border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+              class="panel inline-flex items-center overflow-hidden"
               role="group"
               aria-label="Rotate map"
             >
@@ -59,10 +59,10 @@
               </button>
               <button
                 type="button"
-                class="px-2 py-1.5 text-xs font-medium leading-none border-l border-r border-gray-200 dark:border-slate-700 focus:outline-none transition-colors"
+                class="btn btn-sm btn-quiet"
                 :class="[
                   bearing === 0
-                    ? 'text-gray-500 dark:text-gray-400 cursor-default'
+                    ? 'text-gray-600 dark:text-gray-400 cursor-default'
                     : 'text-blue-600 dark:text-blue-400 hover:bg-gray-100/60 dark:hover:bg-slate-700/60',
                 ]"
                 :title="bearing === 0 ? 'Aligned to true north' : 'Snap back to true north'"
@@ -84,13 +84,13 @@
             </div>
             <div
               v-if="crsMode === 'geo' && latLngs.length"
-              class="inline-flex rounded-md overflow-hidden border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800"
+              class="panel inline-flex overflow-hidden"
               role="group"
               aria-label="Base layer toggle"
             >
               <button
                 type="button"
-                class="px-3 py-1.5 text-xs font-medium focus:outline-none transition-colors"
+                class="px-3 py-1.5 text-sm font-medium focus:outline-none transition-colors"
                 :class="[
                   activeBaseKey === 'OpenStreetMap'
                     ? 'bg-blue-600 text-white'
@@ -103,7 +103,7 @@
               </button>
               <button
                 type="button"
-                class="px-3 py-1.5 text-xs font-medium focus:outline-none transition-colors border-l border-gray-200 dark:border-slate-700"
+                class="btn btn-sm btn-quiet"
                 :class="[
                   activeBaseKey === 'Satellite'
                     ? 'bg-blue-600 text-white'
@@ -117,7 +117,7 @@
             </div>
             <button
               type="button"
-              class="p-1.5 rounded-md border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-200 hover:bg-gray-100/60 dark:hover:bg-slate-700/60 focus:outline-none transition-colors"
+              class="icon-btn"
               :title="isFullscreen ? 'Exit full screen (Esc)' : 'Full screen'"
               :aria-label="isFullscreen ? 'Exit full screen' : 'Full screen'"
               @click="toggleFullscreen"
@@ -138,7 +138,7 @@
 
     <!-- Boundary back computation (topographic perimeter / layout site boundary) -->
     <div v-if="showBoundaryComputation" class="space-y-3">
-      <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">
+      <h3 class="group-title">
         Boundary Back Computation
       </h3>
       <div v-if="boundaryComputationLoading" class="animate-pulse space-y-3">
@@ -157,46 +157,42 @@
           <CoordinatePrecisionSelector v-model="coordinatePrecision" />
         </div>
         <div
-          class="overflow-x-auto border border-gray-200 dark:border-slate-700 rounded"
+          class="panel overflow-x-auto"
         >
-          <table class="w-full text-sm table-auto border-collapse">
+          <table class="data-table table-auto">
             <thead>
-              <tr
-                class="text-left bg-gray-50 dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700"
-              >
-                <th class="px-2 py-1">Distance (m)</th>
-                <th class="px-2 py-1">Bearing</th>
-                <th class="px-2 py-1">Departure</th>
-                <th class="px-2 py-1">Latitude</th>
-                <th class="px-2 py-1">Easting (mE)</th>
-                <th class="px-2 py-1">Northing (mN)</th>
-                <th class="px-2 py-1">ID</th>
+              <tr>
+                <th>Distance (m)</th>
+                <th>Bearing</th>
+                <th>Departure</th>
+                <th>Latitude</th>
+                <th>Easting (mE)</th>
+                <th>Northing (mN)</th>
+                <th>ID</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="px-2 py-1"></td>
-                <td class="px-2 py-1"></td>
-                <td class="px-2 py-1"></td>
-                <td class="px-2 py-1"></td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(boundaryLegs[0].from.easting) }}</td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(boundaryLegs[0].from.northing) }}</td>
-                <td class="px-2 py-1">{{ boundaryLegs[0].from.id }}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>{{ formatCoordinateValue(boundaryLegs[0].from.easting) }}</td>
+                <td>{{ formatCoordinateValue(boundaryLegs[0].from.northing) }}</td>
+                <td>{{ boundaryLegs[0].from.id }}</td>
               </tr>
               <tr
                 v-for="(leg, i) in boundaryLegs"
-                :key="i"
-                class="border-t border-gray-100 dark:border-slate-700/60"
-              >
-                <td class="px-2 py-1">{{ formatCoordinateValue(leg.distance) }}</td>
-                <td class="px-2 py-1">
+                :key="i">
+                <td>{{ formatCoordinateValue(leg.distance) }}</td>
+                <td>
                   {{ formatBearing(leg.bearing?.decimal) }}
                 </td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(leg.delta_easting) }}</td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(leg.delta_northing) }}</td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(leg.to.easting) }}</td>
-                <td class="px-2 py-1">{{ formatCoordinateValue(leg.to.northing) }}</td>
-                <td class="px-2 py-1">{{ leg.to.id }}</td>
+                <td>{{ formatCoordinateValue(leg.delta_easting) }}</td>
+                <td>{{ formatCoordinateValue(leg.delta_northing) }}</td>
+                <td>{{ formatCoordinateValue(leg.to.easting) }}</td>
+                <td>{{ formatCoordinateValue(leg.to.northing) }}</td>
+                <td>{{ leg.to.id }}</td>
               </tr>
             </tbody>
           </table>
@@ -213,10 +209,10 @@
       </template>
     </div>
 
-    <div class="flex justify-end gap-3">
+    <div class="step-actions justify-end">
       <button
         @click="onComplete"
-        class="px-4 py-2 rounded bg-blue-600 text-white text-sm hover:bg-blue-700"
+        class="btn btn-primary"
       >
         Continue
       </button>

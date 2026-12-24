@@ -98,13 +98,18 @@ function onKey(e: KeyboardEvent) {
   letter-spacing: -0.01em;
   padding: 0 0.25rem 0.04em;
   color: var(--color-gray-300);
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, translate 0.3s var(--ease-out);
 }
 .dark .tab {
   color: var(--color-slate-600);
 }
 .tab:hover {
   color: var(--color-gray-500);
+}
+@media (min-width: 64rem) and (hover: hover) {
+  .tab:hover:not([aria-selected="true"]) {
+    translate: 0.5rem 0;
+  }
 }
 .tab[aria-selected="true"] {
   color: var(--ink);

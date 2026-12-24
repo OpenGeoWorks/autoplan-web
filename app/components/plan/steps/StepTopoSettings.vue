@@ -1,26 +1,26 @@
 <template>
   <div class="space-y-6">
-    <h2 class="text-lg font-semibold">Topographic Settings</h2>
+    <h2 class="step-title">Topographic Settings</h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="panel p-5 grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- Left column -->
       <div class="space-y-4">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <label class="flex items-center gap-3">
             <input
               type="checkbox"
               v-model="local.show_spot_heights"
-              class="form-checkbox h-4 w-4"
+              class="check"
             />
             <span class="text-sm font-medium">Show spot heights</span>
           </label>
-          <span class="text-xs text-gray-500"
+          <span class="text-sm text-gray-600 dark:text-gray-400"
             >Toggle display of point elevations</span
           >
         </div>
 
         <div>
-          <label class="text-xs text-gray-600 mb-1 flex items-center gap-1"
+          <label class="field-label"
             >Spot height label size
             <InfoTip text="Text height (in metres on the ground) of the elevation value written beside each surveyed point." /></label
           >
@@ -28,27 +28,27 @@
             v-model.number="local.point_label_scale"
             type="number"
             step="0.01"
-            class="w-full px-3 py-2 rounded border bg-white dark:bg-slate-800"
+            class="field"
           />
         </div>
 
-        <div class="flex items-center justify-between mt-2">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mt-2">
           <label class="flex items-center gap-3">
             <input
               type="checkbox"
               v-model="local.show_contours"
-              class="form-checkbox h-4 w-4"
+              class="check"
             />
             <span class="text-sm font-medium">Show contours</span>
           </label>
-          <span class="text-xs text-gray-500"
+          <span class="text-sm text-gray-600 dark:text-gray-400"
             >Generate contour lines from TIN</span
           >
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-xs text-gray-600 mb-1 flex items-center gap-1"
+            <label class="field-label"
               >Contour interval
               <InfoTip text="Vertical spacing between contour lines, in metres. Smaller intervals show more detail; 0.5 m or 1 m are common." /></label
             >
@@ -57,15 +57,15 @@
               type="number"
               step="0.01"
               min="0"
-              class="w-full px-3 py-2 rounded border bg-white dark:bg-slate-800"
+              class="field"
               :class="errors.contour_interval ? 'border-red-500' : ''"
             />
-            <p v-if="errors.contour_interval" class="mt-1 text-xs text-red-600">
+            <p v-if="errors.contour_interval" class="mt-1 text-sm text-red-600">
               {{ errors.contour_interval }}
             </p>
           </div>
           <div>
-            <label class="text-xs text-gray-600 mb-1 flex items-center gap-1"
+            <label class="field-label"
               >Major contour
               <InfoTip text="Every contour at a multiple of this elevation is drawn thicker and labelled — usually 5x the contour interval." /></label
             >
@@ -74,10 +74,10 @@
               type="number"
               step="1"
               min="0"
-              class="w-full px-3 py-2 rounded border bg-white dark:bg-slate-800"
+              class="field"
               :class="errors.major_contour ? 'border-red-500' : ''"
             />
-            <p v-if="errors.major_contour" class="mt-1 text-xs text-red-600">
+            <p v-if="errors.major_contour" class="mt-1 text-sm text-red-600">
               {{ errors.major_contour }}
             </p>
           </div>
@@ -102,13 +102,13 @@
           <input
             type="checkbox"
             v-model="local.show_contours_labels"
-            class="form-checkbox h-4 w-4"
+            class="check"
           />
           <label class="text-sm font-medium">Show contour labels</label>
         </div>
 
         <div>
-          <label class="text-xs text-gray-600 mb-1 flex items-center gap-1"
+          <label class="field-label"
             >Contour label size
             <InfoTip text="Text height of the elevation labels written along major contours." /></label
           >
@@ -116,12 +116,12 @@
             v-model.number="local.contour_label_scale"
             type="number"
             step="0.01"
-            class="w-full px-3 py-2 rounded border bg-white dark:bg-slate-800"
+            class="field"
           />
         </div>
 
         <div class="mt-2">
-          <label class="text-xs text-gray-600 mb-1 flex items-center gap-1">Surface
+          <label class="field-label">Surface
             <InfoTip text="How elevations between your points are estimated: TIN joins points into triangles (best for irregular data); Grid interpolates a smooth regular mesh (best for even coverage)." /></label>
           <div class="flex items-center gap-4">
             <label class="flex items-center gap-2">
@@ -130,7 +130,7 @@
                 name="surface"
                 value="tin"
                 v-model="local.selected_surface"
-                class="form-radio h-4 w-4"
+                class="check"
               />
               <span class="text-sm font-medium">TIN</span>
             </label>
@@ -141,7 +141,7 @@
                 name="surface"
                 value="grid"
                 v-model="local.selected_surface"
-                class="form-radio h-4 w-4"
+                class="check"
               />
               <span class="text-sm font-medium">Grid</span>
             </label>
@@ -149,14 +149,14 @@
         </div>
 
         <div class="mt-2">
-          <label class="text-xs text-gray-600 mb-1 flex items-center gap-1">Overlays
+          <label class="field-label">Overlays
             <InfoTip text="Draw these reference layers on the plan. They can also be toggled per layer in CAD." /></label>
           <div class="flex flex-col gap-2">
             <label class="flex items-center gap-2">
               <input
                 type="checkbox"
                 v-model="local.show_tin_mesh"
-                class="form-checkbox h-4 w-4"
+                class="check"
               />
               <span class="text-sm font-medium flex items-center gap-1">Show TIN mesh
                 <InfoTip text="Draws the triangulated irregular network joining your survey points." /></span>
@@ -165,7 +165,7 @@
               <input
                 type="checkbox"
                 v-model="local.show_grid"
-                class="form-checkbox h-4 w-4"
+                class="check"
               />
               <span class="text-sm font-medium flex items-center gap-1">Show coordinate grid
                 <InfoTip text="Draws a rectangular easting/northing reference grid over the survey extent." /></span>
@@ -176,8 +176,8 @@
     </div>
 
     <!-- Perimeter Survey Settings -->
-    <div class="border-t pt-6 mt-6">
-      <h3 class="text-base font-semibold mb-2">Perimeter Survey Settings</h3>
+    <div class="panel p-5">
+      <h3 class="group-title mb-2">Perimeter Survey Settings</h3>
       <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
         Configure display settings for the perimeter survey boundary
       </p>
@@ -188,7 +188,7 @@
             <input
               type="checkbox"
               v-model="local.show_boundary"
-              class="form-checkbox h-4 w-4"
+              class="check"
             />
             <label class="text-sm font-medium">Show perimeter</label>
           </div>
@@ -210,11 +210,11 @@
       </div>
     </div>
 
-    <div class="flex justify-end gap-3">
+    <div class="step-actions justify-end">
       <button
         @click="onSave"
         :disabled="submitting"
-        class="px-4 py-2 bg-blue-600 text-white rounded disabled:opacity-60"
+        class="btn btn-primary"
       >
         {{ submitting ? "Saving..." : "Save & Continue" }}
       </button>
@@ -249,6 +249,8 @@ const local = reactive<any>({
   show_tin_mesh: false,
   show_grid: false,
 });
+
+useUnsavedForm(() => local);
 
 const submitting = ref(false);
 const errors = reactive<{ contour_interval?: string; major_contour?: string }>(

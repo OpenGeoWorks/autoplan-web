@@ -12,7 +12,7 @@
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
   >
     <div
-      class="w-[min(26rem,90vw)] rounded-lg bg-white dark:bg-slate-800 p-6 shadow-xl"
+      class="modal w-[min(26rem,90vw)] p-6"
     >
       <div class="flex items-center gap-3">
         <svg class="h-5 w-5 animate-spin text-blue-600" viewBox="0 0 24 24" fill="none">
@@ -35,7 +35,7 @@
         </p>
       </div>
 
-      <p class="mt-3 text-xs text-gray-600 dark:text-gray-400">
+      <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
         {{ label || "Working…" }}
       </p>
 
@@ -54,7 +54,7 @@
         />
       </div>
 
-      <p class="mt-3 text-[11px] text-gray-500 dark:text-gray-400">
+      <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
         {{ note }}
       </p>
     </div>

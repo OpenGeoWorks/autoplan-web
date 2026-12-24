@@ -4,7 +4,7 @@
   <div class="min-h-screen pt-28 pb-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between gap-4">
-        <h1 class="heading">Projects</h1>
+        <h1 class="app-title">Projects</h1>
         <button type="button" class="btn btn-primary" @click="showCreateModal = true">Create project</button>
       </div>
 
