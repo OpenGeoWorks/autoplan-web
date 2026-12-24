@@ -2,7 +2,7 @@
   <UserHeader />
 
   <div class="min-h-screen bg-gray-50 dark:bg-slate-900 pt-24 pb-12">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Back -->
       <div class="mb-4">
         <button
@@ -20,7 +20,7 @@
 
       <!-- Known Coordinates Table -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6 mb-6"
+        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mb-6"
       >
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
@@ -110,7 +110,7 @@
 
       <!-- Observed Angle and Distance Table -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6 mb-6"
+        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mb-6"
       >
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
@@ -323,7 +323,7 @@
 
       <!-- Options and Actions -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6"
+        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6"
       >
         <div class="flex items-center justify-between mb-6">
           <div class="flex items-center space-x-4">

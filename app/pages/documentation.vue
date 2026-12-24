@@ -1,864 +1,232 @@
 <template>
-  <div
-    class="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 transition-all duration-300"
-  >
-    <!-- Navigation Header -->
-    <div
-      class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-b border-gray-200 dark:border-slate-700 sticky top-0 z-50"
-    >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
-          <div class="flex items-center">
-            <NuxtLink
-              to="/"
-              class="text-xl font-bold text-gray-900 dark:text-white"
-            >
-              AutoPlan
-            </NuxtLink>
-            <span class="ml-4 text-gray-500 dark:text-gray-400">|</span>
-            <span class="ml-4 text-gray-700 dark:text-gray-300">
-              Documentation
-            </span>
-          </div>
-          <div class="flex items-center space-x-4">
-            <NuxtLink
-              to="/dashboard"
-              class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-            >
-              Dashboard
-            </NuxtLink>
-          </div>
+  <div class="wrap grid gap-x-16 py-12 md:py-20 lg:grid-cols-[14rem_minmax(0,1fr)]">
+    <aside class="hidden lg:block">
+      <nav class="sticky top-8" aria-label="On this page">
+        <ul class="space-y-2.5">
+          <li v-for="s in sections" :key="s.id">
+            <a :href="`#${s.id}`" class="text-gray-600 hover:text-gray-900 hover:underline dark:text-gray-400 dark:hover:text-white" @click.prevent="go(s.id)">
+              {{ s.title }}
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <article class="docs">
+      <h1 class="display">Documentation</h1>
+      <p class="lede mt-5">
+        How to get from field data to a finished plan, and what each step expects
+        from you.
+      </p>
+
+      <section id="start">
+        <h2>Getting started</h2>
+        <p>
+          Sign in with Google, or with your email and the one-time code we send
+          you. The first time, you will be asked for your name. After that you
+          land on your projects.
+        </p>
+        <p>
+          A <strong>project</strong> holds everything for one job. Inside it you
+          can create any number of <strong>plans</strong>, and run
+          <strong>computations</strong> that you want to keep without drawing
+          anything.
+        </p>
+        <h3>Project status</h3>
+        <p>Status is for your own tracking. You can filter the project list by it.</p>
+        <table>
+          <tbody>
+            <tr v-for="s in statuses" :key="s[0]"><th scope="row">{{ s[0] }}</th><td>{{ s[1] }}</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="files">
+        <h2>Preparing your data</h2>
+        <p>
+          Import CSV, TXT or Excel files, or type the values in. Coordinates need
+          a point name, an easting and a northing in metres. If your columns are
+          in a different order, you can match them up after choosing the file.
+        </p>
+        <table>
+          <thead><tr><th>GCP_Name</th><th>Easting</th><th>Northing</th></tr></thead>
+          <tbody>
+            <tr><td>SBD 1201</td><td>538420.000</td><td>729310.000</td></tr>
+            <tr><td>SBD 1202</td><td>538462.315</td><td>729316.842</td></tr>
+            <tr><td>SBD 1203</td><td>538508.774</td><td>729321.235</td></tr>
+          </tbody>
+        </table>
+        <p>
+          For cadastral plans you can also import a DXF or DWG and choose which
+          outlines to bring in.
+        </p>
+        <p>
+          The origin you pick, such as a UTM zone, is printed on the plan. It does
+          not convert your coordinates, so import them in the system you want the
+          plan to use.
+        </p>
+      </section>
+
+      <section id="plans">
+        <h2>Creating a plan</h2>
+        <p>
+          Choose the plan type first, because it decides the steps. Your progress
+          is saved as you complete each one.
+        </p>
+        <div v-for="p in planSteps" :key="p.type">
+          <h3>{{ p.type }}</h3>
+          <ol><li v-for="s in p.steps" :key="s">{{ s }}</li></ol>
         </div>
-      </div>
-    </div>
+        <h3>Scale and paper</h3>
+        <p>
+          Cadastral, topographic and layout plans are plotted at the scale you
+          choose, with text sized to read properly at that scale. If the survey
+          does not fit the sheet, AutoPlan moves to the next standard scale and
+          states the one it used in the title block. A route profile is fitted to
+          its sheet, because it has separate horizontal and vertical scales.
+        </p>
+        <h3>Tables on the plan</h3>
+        <p>
+          You can print a bearing and distance table, a coordinate table, or both,
+          on any plan except a route.
+        </p>
+      </section>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="grid lg:grid-cols-12 gap-8">
-        <!-- Sidebar Navigation -->
-        <div class="lg:col-span-3">
-          <div class="sticky top-24">
-            <div
-              class="bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 p-6"
-            >
-              <h3
-                class="font-semibold text-gray-900 dark:text-white mb-4 text-sm uppercase tracking-wide"
-              >
-                Table of Contents
-              </h3>
-              <nav class="space-y-2">
-                <a
-                  v-for="section in sections"
-                  :key="section.id"
-                  :href="`#${section.id}`"
-                  class="block text-sm text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors py-1"
-                  @click.prevent="scrollToSection(section.id)"
-                >
-                  {{ section.title }}
-                </a>
-              </nav>
-            </div>
-          </div>
-        </div>
+      <section id="computations">
+        <h2>Computations</h2>
+        <p>Open a project and go to its Computations tab. Results can be saved to the project, or turned into a plan.</p>
+        <dl>
+          <template v-for="c in computations" :key="c[0]"><dt>{{ c[0] }}</dt><dd>{{ c[1] }}</dd></template>
+        </dl>
+      </section>
 
-        <!-- Main Content -->
-        <div class="lg:col-span-9">
-          <div class="space-y-12">
-            <!-- Introduction -->
-            <section id="introduction" class="scroll-mt-24">
-              <div
-                class="bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 p-8"
-              >
-                <h1
-                  class="text-3xl font-bold text-gray-900 dark:text-white mb-6"
-                >
-                  AutoPlan Documentation
-                </h1>
-                <p
-                  class="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed"
-                >
-                  AutoPlan is a comprehensive web-based geospatial platform
-                  designed to streamline cadastral and engineering surveys. This
-                  application automates complex geomatics calculations, provides
-                  coordinate system transformations, and generates
-                  submission-ready plans and reports.
-                </p>
-                <div
-                  class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6"
-                >
-                  <h3
-                    class="font-semibold text-blue-900 dark:text-blue-200 mb-2"
-                  >
-                    Key Features
-                  </h3>
-                  <ul
-                    class="list-disc list-inside space-y-1 text-blue-800 dark:text-blue-300"
-                  >
-                    <li>Project and plan management</li>
-                    <li>Coordinate import and processing</li>
-                    <li>Automated area and bearing calculations</li>
-                    <li>Traverse computations</li>
-                    <li>Interactive map visualization</li>
-                    <li>Plan generation and reporting</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <!-- Getting Started -->
-            <section id="getting-started" class="scroll-mt-24">
-              <div
-                class="bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 p-8"
-              >
-                <h2
-                  class="text-2xl font-bold text-gray-900 dark:text-white mb-6"
-                >
-                  Getting Started
-                </h2>
-
-                <div class="space-y-6">
-                  <div>
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      1. User Registration & Authentication
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      Begin by creating an account and logging into the system:
-                    </p>
-                    <ul
-                      class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-300 ml-4"
-                    >
-                      <li>Navigate to the login page</li>
-                      <li>Create a new account or sign in with existing credentials</li>
-                      <li>Complete your profile setup if required</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      2. Dashboard Overview
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      The dashboard is your central hub for managing all geomatics projects:
-                    </p>
-                    <ul
-                      class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-300 ml-4"
-                    >
-                      <li>View all your projects in one place</li>
-                      <li>Filter projects by status (Draft, In Progress, Completed, etc.)</li>
-                      <li>Search projects by name</li>
-                      <li>Quick access to create new projects</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Project Management -->
-            <section id="project-management" class="scroll-mt-24">
-              <div
-                class="bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 p-8"
-              >
-                <h2
-                  class="text-2xl font-bold text-gray-900 dark:text-white mb-6"
-                >
-                  Project Management
-                </h2>
-
-                <div class="space-y-6">
-                  <div>
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Creating Projects
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      Projects serve as containers for all related geomatics work:
-                    </p>
-                    <ol
-                      class="list-decimal list-inside space-y-2 text-gray-600 dark:text-gray-300 ml-4"
-                    >
-                      <li>Click "Create Project" from the dashboard</li>
-                      <li>Enter project details (name, description, location)</li>
-                      <li>Set project status and priority</li>
-                      <li>Save to create your new project workspace</li>
-                    </ol>
-                  </div>
-
-                  <div>
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Project Status Workflow
-                    </h3>
-                    <div class="grid md:grid-cols-2 gap-4">
-                      <div
-                        class="bg-gray-50 dark:bg-slate-700 rounded-lg p-4"
-                      >
-                        <h4
-                          class="font-medium text-gray-800 dark:text-gray-200 mb-2"
-                        >
-                          Status Types:
-                        </h4>
-                        <ul
-                          class="space-y-1 text-sm text-gray-600 dark:text-gray-300"
-                        >
-                          <li><strong>Draft:</strong> Initial planning phase</li>
-                          <li><strong>In Progress:</strong> Active work</li>
-                          <li><strong>Field Work Complete:</strong> Data collection finished</li>
-                          <li><strong>Computed:</strong> Calculations completed</li>
-                          <li><strong>Plan Prepared:</strong> Documentation ready</li>
-                          <li><strong>Completed:</strong> Project finalized</li>
-                        </ul>
-                      </div>
-                      <div
-                        class="bg-gray-50 dark:bg-slate-700 rounded-lg p-4"
-                      >
-                        <h4
-                          class="font-medium text-gray-800 dark:text-gray-200 mb-2"
-                        >
-                          Project Actions:
-                        </h4>
-                        <ul
-                          class="space-y-1 text-sm text-gray-600 dark:text-gray-300"
-                        >
-                          <li>Edit project details</li>
-                          <li>Create new plans</li>
-                          <li>View project plans</li>
-                          <li>Download reports</li>
-                          <li>Archive completed projects</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Plan Creation -->
-            <section id="plan-creation" class="scroll-mt-24">
-              <div
-                class="bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 p-8"
-              >
-                <h2
-                  class="text-2xl font-bold text-gray-900 dark:text-white mb-6"
-                >
-                  Plan Creation Workflow
-                </h2>
-
-                <div class="space-y-6">
-                  <div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">
-                      Plans are created through a step-by-step wizard that guides you through the entire geomatics process:
-                    </p>
-                  </div>
-
-                  <!-- Step 1 -->
-                  <div class="border-l-4 border-blue-500 pl-6">
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Step 1: Basic Details
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      Define the fundamental characteristics of your plan:
-                    </p>
-                    <ul
-                      class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-300 ml-4"
-                    >
-                      <li><strong>Plan Name:</strong> Descriptive identifier</li>
-                      <li><strong>Plan Type:</strong> Choose from Cadastral, Topographic, Layout, or Route</li>
-                      <li><strong>Project Association:</strong> Link to parent project</li>
-                    </ul>
-                  </div>
-
-                  <!-- Step 2 -->
-                  <div class="border-l-4 border-green-500 pl-6">
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Step 2: Coordinate Input
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      Import or manually enter coordinate data:
-                    </p>
-                    <div class="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <h4 class="font-medium text-gray-700 dark:text-gray-300 mb-2">
-                          Import Options:
-                        </h4>
-                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-600 dark:text-gray-300">
-                          <li>CSV file upload</li>
-                            <li>TXT file upload</li>
-                            <li>XLSX spreadsheet upload (column-aware)</li>
-                          <li>Download coordinate template</li>
-                          <li>Manual data entry</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 class="font-medium text-gray-700 dark:text-gray-300 mb-2">
-                          Required Format:
-                        </h4>
-                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-600 dark:text-gray-300">
-                          <li>GCP_Name (Point identifier)</li>
-                          <li>Easting (mE)</li>
-                          <li>Northing (mN)</li>
-                          <li>Optional elevation data</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Step 3 -->
-                  <div class="border-l-4 border-purple-500 pl-6">
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Step 3: Parcel Definition
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      Define boundaries and parcels using imported coordinates:
-                    </p>
-                    <ul
-                      class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-300 ml-4"
-                    >
-                      <li>Create multiple parcels per plan</li>
-                      <li>Assign coordinates to parcel boundaries</li>
-                      <li>Name and categorize parcels</li>
-                      <li>Validate coordinate sequences</li>
-                    </ul>
-                  </div>
-
-                  <!-- Step 4 -->
-                  <div class="border-l-4 border-yellow-500 pl-6">
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Step 4: Automated Computations
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      The system automatically calculates essential geomatics data:
-                    </p>
-                    <div class="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <h4 class="font-medium text-gray-700 dark:text-gray-300 mb-2">
-                          Traverse Calculations:
-                        </h4>
-                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-600 dark:text-gray-300">
-                          <li>Distance calculations</li>
-                          <li>Bearing computations</li>
-                          <li>Latitude and departure</li>
-                          <li>Total traverse distance</li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 class="font-medium text-gray-700 dark:text-gray-300 mb-2">
-                          Area & Boundaries:
-                        </h4>
-                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-600 dark:text-gray-300">
-                          <li>Parcel area calculation</li>
-                          <li>Bounding box coordinates</li>
-                          <li>Perimeter measurements</li>
-                          <li>Closure verification</li>
-                          <li>Export to DXF for CAD workflows</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Step 5 -->
-                  <div class="border-l-4 border-red-500 pl-6">
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Step 5: Map Visualization
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      Interactive map display using Leaflet integration:
-                    </p>
-                    <ul
-                      class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-300 ml-4"
-                    >
-                      <li>Plot coordinates on interactive map</li>
-                      <li>Visualize parcel boundaries</li>
-                      <li>Layer management and styling</li>
-                      <li>Export map images</li>
-                    </ul>
-                  </div>
-
-                  <!-- Step 6 -->
-                  <div class="border-l-4 border-indigo-500 pl-6">
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Step 6: Plan Enhancement
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      Add professional finishing touches:
-                    </p>
-                    <ul
-                      class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-300 ml-4"
-                    >
-                      <li>Title blocks and legends</li>
-                      <li>Scale and north arrow</li>
-                      <li>Professional annotations</li>
-                      <li>Surveyor signature blocks</li>
-                    </ul>
-                  </div>
-
-                  <!-- Step 7 -->
-                  <div class="border-l-4 border-gray-500 pl-6">
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Step 7: Report Generation
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      Generate comprehensive documentation:
-                    </p>
-                    <ul
-                      class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-300 ml-4"
-                    >
-                      <li>Automated calculation reports</li>
-                      <li>Coordinate tables</li>
-                      <li>Area summaries</li>
-                          <li>Export to PDF format</li>
-                          <li>Export plan drawings to DXF for CAD (where applicable)</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Advanced Features -->
-            <section id="advanced-features" class="scroll-mt-24">
-              <div
-                class="bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 p-8"
-              >
-                <h2
-                  class="text-2xl font-bold text-gray-900 dark:text-white mb-6"
-                >
-                  Advanced Features
-                </h2>
-
-                <div class="space-y-6">
-                  <div>
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Traverse Computations
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      Advanced computational capabilities for professional geomatics:
-                    </p>
-                    <div class="bg-gray-50 dark:bg-slate-700 rounded-lg p-6">
-                      <div class="grid md:grid-cols-2 gap-6">
-                        <div>
-                          <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-3">
-                            Forward Computation:
-                          </h4>
-                          <ul class="space-y-1 text-sm text-gray-600 dark:text-gray-300">
-                            <li>Calculate coordinates from bearings and distances</li>
-                            <li>Automatic coordinate generation</li>
-                            <li>Precision error checking</li>
-                            <li>Multiple coordinate system support</li>
-                          </ul>
-                        </div>
-                        <div>
-                          <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-3">
-                            Back Computation:
-                          </h4>
-                          <ul class="space-y-1 text-sm text-gray-600 dark:text-gray-300">
-                            <li>Derive bearings and distances from coordinates</li>
-                            <li>Verification of field measurements</li>
-                            <li>Closure analysis and adjustment</li>
-                            <li>Error distribution calculations</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Coordinate System Management
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      Built-in coordinate transfer and transformation utilities:
-                    </p>
-                    <ul
-                      class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-300 ml-4"
-                    >
-                      <li>Transfer coordinates between plan components</li>
-                      <li>Maintain coordinate integrity across workflows</li>
-                      <li>Support for elevation data handling</li>
-                        <li>Automatic validation and error detection</li>
-                        <li>Supports importing from CSV and XLSX; exports include PDF, DXF and coordinate tables</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Interactive Visualization
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      Powered by Leaflet mapping technology:
-                    </p>
-                    <ul
-                      class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-300 ml-4"
-                    >
-                      <li>Real-time coordinate plotting</li>
-                      <li>Multi-layer map visualization</li>
-                      <li>Custom symbology and styling</li>
-                      <li>Interactive measurement tools</li>
-                      <li>High-resolution map exports</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Technical Specifications -->
-            <section id="technical-specs" class="scroll-mt-24">
-              <div
-                class="bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 p-8"
-              >
-                <h2
-                  class="text-2xl font-bold text-gray-900 dark:text-white mb-6"
-                >
-                  Technical Specifications
-                </h2>
-
-                <div class="space-y-6">
-                  <div>
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Technology Stack
-                    </h3>
-                    <div class="grid md:grid-cols-2 gap-6">
-                      <div class="bg-gray-50 dark:bg-slate-700 rounded-lg p-4">
-                        <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-3">
-                          Frontend Technologies:
-                        </h4>
-                        <ul class="space-y-1 text-sm text-gray-600 dark:text-gray-300">
-                          <li><strong>Framework:</strong> Nuxt.js 4.0 (Vue.js 3)</li>
-                          <li><strong>UI Components:</strong> Nuxt UI 3.0</li>
-                          <li><strong>Styling:</strong> Tailwind CSS</li>
-                          <li><strong>Icons:</strong> Remix Icons</li>
-                          <li><strong>Maps:</strong> Leaflet.js integration</li>
-                          <li><strong>Editor:</strong> Quill rich text editor</li>
-                        </ul>
-                      </div>
-                      <div class="bg-gray-50 dark:bg-slate-700 rounded-lg p-4">
-                        <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-3">
-                          Development Features:
-                        </h4>
-                        <ul class="space-y-1 text-sm text-gray-600 dark:text-gray-300">
-                          <li><strong>Language:</strong> TypeScript</li>
-                          <li><strong>HTTP Client:</strong> Axios</li>
-                          <li><strong>Utilities:</strong> VueUse composables</li>
-                          <li><strong>Image Processing:</strong> Nuxt Image</li>
-                          <li><strong>State Management:</strong> Built-in reactivity</li>
-                          <li><strong>Routing:</strong> Vue Router 4</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      File Format Support
-                    </h3>
-                    <div class="grid md:grid-cols-3 gap-4">
-                      <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
-                        <h4 class="font-medium text-blue-800 dark:text-blue-200 mb-2">
-                          Import Formats:
-                        </h4>
-                        <ul class="text-sm text-blue-700 dark:text-blue-300">
-                          <li>CSV files</li>
-                          <li>TXT files</li>
-                          <li>XLSX spreadsheets (.xlsx)</li>
-                          <li>Coordinate data</li>
-                        </ul>
-                      </div>
-                      <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
-                        <h4 class="font-medium text-green-800 dark:text-green-200 mb-2">
-                          Export Formats:
-                        </h4>
-                        <ul class="text-sm text-green-700 dark:text-green-300">
-                          <li>PDF reports</li>
-                          <li>DXF drawings (for CAD)</li>
-                          <li>Map images</li>
-                          <li>Coordinate tables (CSV/XLSX)</li>
-                        </ul>
-                      </div>
-                      <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4">
-                        <h4 class="font-medium text-purple-800 dark:text-purple-200 mb-2">
-                          Templates:
-                        </h4>
-                        <ul class="text-sm text-purple-700 dark:text-purple-300">
-                          <li>CSV templates</li>
-                          <li>Report templates</li>
-                          <li>Plan layouts</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3
-                      class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Browser Compatibility
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-3">
-                      AutoPlan is designed as a modern web application with the following requirements:
-                    </p>
-                    <ul
-                      class="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-300 ml-4"
-                    >
-                      <li>Modern browsers with ES6+ support</li>
-                      <li>JavaScript enabled</li>
-                      <li>Minimum screen resolution: 1024x768</li>
-                      <li>Recommended: Chrome, Firefox, Safari, Edge (latest versions)</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- FAQ -->
-            <section id="faq" class="scroll-mt-24">
-              <div
-                class="bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 p-8"
-              >
-                <h2
-                  class="text-2xl font-bold text-gray-900 dark:text-white mb-6"
-                >
-                  Frequently Asked Questions
-                </h2>
-
-                <div class="space-y-6">
-                  <div class="border-b border-gray-200 dark:border-slate-600 pb-6">
-                    <h3
-                      class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2"
-                    >
-                      What coordinate systems does AutoPlan support?
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300">
-                      AutoPlan supports standard geomatics coordinate formats including
-                      Easting/Northing pairs with optional elevation data. The system
-                      is designed to work with local coordinate systems commonly used
-                      in cadastral and engineering surveys.
-                    </p>
-                  </div>
-
-                  <div class="border-b border-gray-200 dark:border-slate-600 pb-6">
-                    <h3
-                      class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2"
-                    >
-                      How accurate are the calculations?
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300">
-                      AutoPlan performs calculations using double-precision floating
-                      point arithmetic, suitable for professional geomatics
-                      applications. The system maintains precision to at least 0.01
-                      meter accuracy for distance and area calculations.
-                    </p>
-                  </div>
-
-                  <div class="border-b border-gray-200 dark:border-slate-600 pb-6">
-                    <h3
-                      class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2"
-                    >
-                      Can I import data from other geomatics software?
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300">
-                      Yes, AutoPlan accepts coordinate data in CSV and TXT formats.
-                      Most geomatics software can export coordinate data in these
-                      standard formats. We provide templates to ensure proper data
-                      formatting.
-                    </p>
-                  </div>
-
-                  <div class="border-b border-gray-200 dark:border-slate-600 pb-6">
-                    <h3
-                      class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2"
-                    >
-                      What plan types are supported?
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300">
-                      AutoPlan supports four main plan types: Cadastral (boundary
-                      surveys), Topographic (elevation mapping), Layout (construction
-                      layout), and Route (linear infrastructure). Each type is
-                      optimized for specific geomatics workflows.
-                    </p>
-                  </div>
-
-                  <div class="border-b border-gray-200 dark:border-slate-600 pb-6">
-                    <h3
-                      class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2"
-                    >
-                      Is my data secure?
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300">
-                      AutoPlan implements user authentication and project-based access
-                      control. Your survey data is private to your account and not
-                      accessible to other users. We recommend regular backups of
-                      critical project data.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3
-                      class="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2"
-                    >
-                      Can I collaborate with team members?
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300">
-                      Currently, AutoPlan is designed for individual use with
-                      project-based organization. Each user maintains their own
-                      projects and plans. Team collaboration features may be added
-                      in future versions.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Support -->
-            <section id="support" class="scroll-mt-24">
-              <div
-                class="bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 p-8"
-              >
-                <h2
-                  class="text-2xl font-bold text-gray-900 dark:text-white mb-6"
-                >
-                  Support & Contact
-                </h2>
-
-                <div class="space-y-6">
-                  <p class="text-gray-600 dark:text-gray-300">
-                    Need help with AutoPlan? We're here to assist you with any
-                    questions or issues you may encounter.
-                  </p>
-
-                  <div class="grid md:grid-cols-2 gap-6">
-                    <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6">
-                      <h3
-                        class="font-semibold text-blue-800 dark:text-blue-200 mb-3"
-                      >
-                        Getting Help
-                      </h3>
-                      <ul
-                        class="space-y-2 text-blue-700 dark:text-blue-300"
-                      >
-                        <li>
-                          <NuxtLink
-                            to="/contact"
-                            class="hover:underline"
-                          >
-                            Contact Support
-                          </NuxtLink>
-                        </li>
-                        <li>Review this documentation</li>
-                        <li>Check system status</li>
-                        <li>Submit feature requests</li>
-                      </ul>
-                    </div>
-
-                    <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-6">
-                      <h3
-                        class="font-semibold text-green-800 dark:text-green-200 mb-3"
-                      >
-                        Quick Resources
-                      </h3>
-                      <ul
-                        class="space-y-2 text-green-700 dark:text-green-300"
-                      >
-                        <li>Download coordinate templates</li>
-                        <li>View sample projects</li>
-                        <li>Access user guides</li>
-                        <li>Join user community</li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div
-                    class="bg-gray-50 dark:bg-slate-700 rounded-lg p-6 text-center"
-                  >
-                    <h3
-                      class="font-semibold text-gray-800 dark:text-gray-200 mb-3"
-                    >
-                      Ready to Start?
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">
-                      Begin your geomatics project with AutoPlan today.
-                    </p>
-                    <NuxtLink
-                      to="/dashboard"
-                      class="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                    >
-                      Go to Dashboard
-                      <Icon
-                        name="heroicons:arrow-right-20-solid"
-                        class="ml-2 w-4 h-4"
-                      />
-                    </NuxtLink>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-        </div>
-      </div>
-    </div>
+      <section id="questions">
+        <h2>Questions</h2>
+        <template v-for="q in questions" :key="q[0]"><h3>{{ q[0] }}</h3><p>{{ q[1] }}</p></template>
+        <p>
+          Anything else? <NuxtLink to="/contact" class="link">Get in touch</NuxtLink>, or
+          <NuxtLink to="/demo" class="link">watch the demos</NuxtLink>.
+        </p>
+      </section>
+    </article>
   </div>
 </template>
 
-<script setup>
-definePageMeta({
-  layout: false,
-});
+<script lang="ts" setup>
+definePageMeta({ layout: "website" });
 
 const sections = [
-  { id: 'introduction', title: 'Introduction' },
-  { id: 'getting-started', title: 'Getting Started' },
-  { id: 'project-management', title: 'Project Management' },
-  { id: 'plan-creation', title: 'Plan Creation Workflow' },
-  { id: 'advanced-features', title: 'Advanced Features' },
-  { id: 'technical-specs', title: 'Technical Specifications' },
-  { id: 'faq', title: 'FAQ' },
-  { id: 'support', title: 'Support & Contact' },
+  { id: "start", title: "Getting started" },
+  { id: "files", title: "Preparing your data" },
+  { id: "plans", title: "Creating a plan" },
+  { id: "computations", title: "Computations" },
+  { id: "questions", title: "Questions" },
 ];
 
-const scrollToSection = (sectionId) => {
-  const element = document.getElementById(sectionId);
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-};
+const statuses = [
+  ["Draft", "Set up, no work yet"],
+  ["In Progress", "Work has started"],
+  ["Field Work Completed", "All the data has been collected"],
+  ["Computed", "Calculations are done"],
+  ["Plan Prepared", "The drawing is ready"],
+  ["Completed", "Nothing left to do"],
+];
+
+const planSteps = [
+  { type: "Cadastral", steps: ["Coordinate table", "Parcel table: list the beacons of each parcel in order", "Computations", "Drawing: check the parcels on the map", "Plan embellishment: title, scale, beacon type and page size", "Report"] },
+  { type: "Topographic", steps: ["Perimeter survey", "Spot heights", "Topo settings: contour interval and what to show", "Drawing", "Plan embellishment", "Report"] },
+  { type: "Layout", steps: ["Site boundary", "Layout design: generate the subdivision or enter your own", "Drawing", "Plan embellishment", "Report"] },
+  { type: "Route", steps: ["Elevation data", "Route alignment", "Drawing", "Longitudinal profile", "Plan embellishment", "Report"] },
+];
+
+const computations = [
+  ["Forward computation", "Coordinates from bearings and distances, with optional misclosure correction."],
+  ["Back computation", "Bearings and distances from known coordinates."],
+  ["Traverse computation", "Closes a traverse from observed angles and distances and distributes the angular misclosure."],
+  ["Differential levelling", "Reduces levels by height of instrument or rise and fall, with the arithmetic check and misclosure adjustment."],
+];
+
+const questions = [
+  ["Who can see my projects?", "Only you. Projects and plans belong to your account."],
+  ["Can I share a project with a colleague?", "Not yet. Each account keeps its own projects, but you can send the exported PDF, DXF or DWG to anyone."],
+];
+
+function go(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
 
 useHead({
-  title: 'AutoPlan Documentation - Complete User Guide',
-  meta: [
-    {
-      name: 'description',
-      content: 'Comprehensive documentation for AutoPlan - the web-based geospatial platform for cadastral and engineering surveys. Learn how to create projects, import coordinates, perform computations, and generate professional plans.',
-    },
-    {
-      name: 'keywords',
-      content: 'AutoPlan, surveying software, cadastral surveys, engineering surveys, coordinate calculations, traverse computation, plan generation, mapping, GIS',
-    },
-  ],
+  title: "Documentation | AutoPlan",
+  meta: [{ name: "description", content: "How to prepare survey data, create cadastral, topographic, layout and route plans, and run computations in AutoPlan." }],
 });
 </script>
+
+<style scoped>
+.docs {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.docs section {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--hairline);
+}
+.docs section > :not(table),
+.docs section > div > * {
+  max-width: 42rem;
+}
+.docs h2 {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.docs h3 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.docs section p {
+  margin-top: 1rem;
+}
+.docs h3 + p {
+  margin-top: 0.375rem;
+}
+.docs strong,
+.docs dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+.docs ol {
+  margin-top: 0.5rem;
+  padding-left: 1.4rem;
+  list-style: decimal;
+}
+.docs ol li {
+  padding-block: 0.2rem;
+}
+.docs dt {
+  margin-top: 1.25rem;
+}
+.docs table {
+  margin-top: 1.25rem;
+  width: 100%;
+  max-width: 42rem;
+  font-size: 1rem;
+}
+.docs tr {
+  border-bottom: 1px solid var(--hairline);
+}
+.docs th {
+  padding: 0.6rem 1rem 0.6rem 0;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+}
+.docs td {
+  padding: 0.6rem 1rem 0.6rem 0;
+}
+</style>

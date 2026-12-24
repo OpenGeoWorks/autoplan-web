@@ -20,7 +20,7 @@
 
       <!-- Forward Computation Table -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6 mb-6"
+        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mb-6"
       >
         <!-- File Upload Section -->
         <div
@@ -310,7 +310,7 @@
 
       <!-- Options and Actions -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6"
+        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6"
       >
         <div class="flex items-center justify-between mb-6">
           <div class="flex items-center space-x-4">

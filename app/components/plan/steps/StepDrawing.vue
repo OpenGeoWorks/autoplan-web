@@ -44,7 +44,7 @@
           <div class="absolute top-2 right-2 z-[1000] flex items-center gap-2">
             <div
               v-if="latLngs.length"
-              class="inline-flex items-center rounded-md overflow-hidden shadow border border-gray-200 dark:border-slate-700 backdrop-blur bg-white/90 dark:bg-slate-800/90"
+              class="inline-flex items-center rounded-md overflow-hidden border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800"
               role="group"
               aria-label="Rotate map"
             >
@@ -84,7 +84,7 @@
             </div>
             <div
               v-if="crsMode === 'geo' && latLngs.length"
-              class="inline-flex rounded-md overflow-hidden shadow border border-gray-200 dark:border-slate-700 backdrop-blur bg-white/90 dark:bg-slate-800/90"
+              class="inline-flex rounded-md overflow-hidden border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800"
               role="group"
               aria-label="Base layer toggle"
             >
@@ -117,7 +117,7 @@
             </div>
             <button
               type="button"
-              class="p-1.5 rounded-md shadow border border-gray-200 dark:border-slate-700 backdrop-blur bg-white/90 dark:bg-slate-800/90 text-gray-700 dark:text-gray-200 hover:bg-gray-100/60 dark:hover:bg-slate-700/60 focus:outline-none transition-colors"
+              class="p-1.5 rounded-md border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-200 hover:bg-gray-100/60 dark:hover:bg-slate-700/60 focus:outline-none transition-colors"
               :title="isFullscreen ? 'Exit full screen (Esc)' : 'Full screen'"
               :aria-label="isFullscreen ? 'Exit full screen' : 'Full screen'"
               @click="toggleFullscreen"

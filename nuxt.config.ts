@@ -9,7 +9,17 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
     "@nuxtjs/leaflet",
   ],
-  css: ["~/assets/css/main.css"],
+  css: [
+    "@fontsource/barlow/400.css",
+    "@fontsource/barlow/500.css",
+    "@fontsource/barlow/600.css",
+    "@fontsource/barlow/700.css",
+    "@fontsource/barlow-semi-condensed/400.css",
+    "@fontsource/barlow-semi-condensed/500.css",
+    "~/assets/css/main.css",
+  ],
+  // Fonts are bundled from @fontsource, so nothing is fetched from Google.
+  ui: { fonts: false },
   colorMode: {
     classSuffix: "", // so we use just 'dark' on <html>
     preference: "system",

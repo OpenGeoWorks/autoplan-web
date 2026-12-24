@@ -9,7 +9,7 @@
 <template>
   <div
     v-if="show"
-    class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
   >
     <div
       class="w-[min(26rem,90vw)] rounded-lg bg-white dark:bg-slate-800 p-6 shadow-xl"

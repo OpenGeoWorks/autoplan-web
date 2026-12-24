@@ -2,7 +2,7 @@
   <UserHeader />
 
   <div class="min-h-screen bg-gray-50 dark:bg-slate-900 pt-24 pb-12">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Back -->
       <div class="mb-4">
         <button
@@ -10,51 +10,43 @@
           class="inline-flex items-center gap-2 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100"
         >
           <RiArrowLeftLine class="w-4 h-4" />
-          Back to Plan Details
+          Back to plan
         </button>
       </div>
 
       <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">
-        Edit Plan<span
-          v-if="planData.basic.name"
-          class="ml-2 text-2xl font-semibold text-gray-600 dark:text-gray-300"
-        >
-          — {{ planData.basic.name }}</span
-        >
+        {{ planData.basic.name || "Edit plan" }}
       </h1>
 
-      <!-- Step Tabs -->
-      <div class="mb-6 overflow-x-auto">
-        <ol class="flex gap-2 min-w-max">
-          <li v-for="(s, idx) in steps" :key="s.key" class="relative">
+      <!-- Step tabs -->
+      <div class="mb-6 overflow-x-auto border-b border-gray-300 dark:border-slate-600">
+        <ol class="flex min-w-max gap-7">
+          <li v-for="(s, idx) in steps" :key="s.key">
             <button
-              @click="goToStep(idx + 1)"
+              type="button"
               :disabled="!isStepUnlocked(idx + 1)"
-              class="group px-4 py-2 rounded-md text-sm font-medium flex items-center gap-2 border transition-colors"
+              :aria-current="currentStep === idx + 1 ? 'step' : undefined"
+              class="-mb-px flex items-center gap-1.5 border-b-2 py-3 font-medium whitespace-nowrap"
               :class="[
                 currentStep === idx + 1
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : isCompleted(idx + 1)
-                  ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 border-green-300 dark:border-green-700'
-                  : isStepUnlocked(idx + 1)
-                  ? 'bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-slate-600 hover:bg-gray-50 dark:hover:bg-slate-700'
-                  : 'bg-gray-100 dark:bg-slate-800/50 text-gray-400 border-gray-200 dark:border-slate-700 cursor-not-allowed',
+                  ? 'border-blue-600 text-gray-900 dark:border-blue-400 dark:text-white'
+                  : 'border-transparent',
+                currentStep !== idx + 1 && isStepUnlocked(idx + 1)
+                  ? 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
+                  : '',
+                !isStepUnlocked(idx + 1)
+                  ? 'cursor-not-allowed text-gray-400 dark:text-gray-500'
+                  : '',
               ]"
+              @click="goToStep(idx + 1)"
             >
-              <span
-                class="text-xs inline-flex items-center justify-center w-5 h-5 rounded-full border"
-                :class="
-                  currentStep === idx + 1
-                    ? 'border-white bg-white/20'
-                    : isCompleted(idx + 1)
-                    ? 'border-green-500 bg-green-500 text-white'
-                    : 'border-gray-400'
-                "
-              >
-                <template v-if="isCompleted(idx + 1)">✓</template>
-                <template v-else>{{ idx + 1 }}</template>
-              </span>
-              <span class="whitespace-nowrap">{{ s.title }}</span>
+              <RiCheckLine
+                v-if="isCompleted(idx + 1)"
+                class="h-4 w-4 text-green-600 dark:text-green-400"
+                aria-label="Done"
+              />
+              <span v-else class="tabular-nums">{{ idx + 1 }}.</span>
+              {{ s.title }}
             </button>
           </li>
         </ol>
@@ -345,7 +337,7 @@
 </template>
 
 <script lang="ts" setup>
-import { RiArrowLeftLine } from "@remixicon/vue";
+import { RiArrowLeftLine, RiCheckLine } from "@remixicon/vue";
 import StepCoordinates from "~/components/plan/steps/StepCoordinates.vue";
 import StepTopoPoints from "~/components/plan/steps/StepTopoPoints.vue";
 import StepTopoSettings from "~/components/plan/steps/StepTopoSettings.vue";

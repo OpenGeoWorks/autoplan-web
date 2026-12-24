@@ -23,7 +23,7 @@
       </p>
 
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6 mb-6"
+        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mb-6"
       >
         <!-- File Upload Section -->
         <div
@@ -187,7 +187,7 @@
           <button
             v-if="computationResults"
             @click="showSaveModal = true"
-            class="px-6 py-2 bg-purple-600 text-white rounded hover:bg-purple-700 transition-colors"
+            class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
           >
             Save Computation
           </button>

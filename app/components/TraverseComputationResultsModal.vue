@@ -81,12 +81,12 @@
               </div>
             </div>
           </div>
-          <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg">
-            <div class="text-sm font-medium text-purple-600 dark:text-purple-400">
+          <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+            <div class="text-sm font-medium text-blue-600 dark:text-blue-400">
               Area
             </div>
             <div
-              class="text-lg font-semibold text-purple-900 dark:text-purple-100"
+              class="text-lg font-semibold text-blue-900 dark:text-blue-100"
             >
               {{ traverseInfo.area }}
             </div>

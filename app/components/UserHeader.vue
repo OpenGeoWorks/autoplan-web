@@ -1,92 +1,66 @@
 <template>
-  <!-- Logo fixed top-left -->
-  <div class="fixed top-4 left-4 z-50">
-    <button
-      @click="goHome"
-      aria-label="Home"
-      class="w-12 h-12 flex items-center justify-center rounded-xl bg-white/95 dark:bg-slate-800/95 border border-gray-200 dark:border-slate-700 shadow-lg hover:shadow-xl transition"
-    >
-      <img src="/logo.svg" alt="Logo" class="w-7 h-7 object-contain" />
-    </button>
-  </div>
-
-  <!-- User header fixed top-right; shown only when we have a name -->
-  <div v-if="name" class="fixed top-4 right-4 z-50" ref="root">
-    <div class="flex items-center gap-2">
-      <!-- Theme toggle button -->
-      <button
-        @click="toggleTheme"
-        :aria-pressed="isDark"
-        :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-        class="w-10 h-10 rounded-xl flex items-center justify-center bg-white/95 dark:bg-slate-800/95 border border-gray-200 dark:border-slate-700 shadow-lg hover:shadow-xl transition cursor-pointer"
+  <header
+    class="fixed inset-x-0 top-0 z-40 border-b border-gray-200 bg-white dark:border-slate-700 dark:bg-slate-800"
+  >
+    <div class="mx-auto flex h-16 max-w-7xl items-center gap-8 px-4 sm:px-6 lg:px-8">
+      <NuxtLink
+        to="/dashboard"
+        class="flex items-center gap-2.5 text-xl font-semibold tracking-tight text-gray-900 dark:text-white"
       >
-        <ClientOnly>
-          <template #fallback>
-            <div class="h-5 w-5" />
-          </template>
-          <RiSunFill v-if="!isDark" class="h-5 w-5 text-yellow-500" />
-          <RiMoonFill v-else class="h-5 w-5 text-gray-200" />
-        </ClientOnly>
-      </button>
-
-      <div class="relative">
-        <button
-          class="flex items-center gap-3 bg-white/95 dark:bg-slate-800/95 border border-gray-200 dark:border-slate-700 rounded-xl p-2 shadow-lg hover:shadow-xl transition-shadow cursor-pointer"
-          @click="toggleMenu"
-          aria-label="User menu"
+        <img src="/logo.svg" alt="" class="h-8 w-8" />
+        <span class="hidden sm:inline">AutoPlan</span>
+      </NuxtLink>
+      <nav class="flex items-center gap-6" aria-label="Main">
+        <NuxtLink
+          to="/dashboard"
+          class="font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+          active-class="!text-gray-900 dark:!text-white"
         >
-          <div
-            class="w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm"
-            :class="avatarBg"
-          >
-            {{ initials }}
-          </div>
-          <div class="hidden sm:flex flex-col items-start leading-tight">
-            <span
-              class="text-sm font-semibold text-gray-800 dark:text-gray-100"
-              >{{ displayName }}</span
-            >
-            <span class="text-xs text-gray-500 dark:text-gray-300"
-              >Account</span
-            >
-          </div>
-        </button>
+          Projects
+        </NuxtLink>
+      </nav>
 
-        <transition name="fade">
+      <div class="ml-auto flex items-center gap-1">
+        <ThemeToggle />
+        <div v-if="displayName" ref="root" class="relative">
+          <button
+            type="button"
+            class="flex h-10 items-center gap-2 rounded-md px-2 font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-slate-700"
+            :aria-expanded="menuOpen"
+            aria-haspopup="menu"
+            aria-label="Account menu"
+            @click="toggleMenu"
+          >
+            <span class="hidden sm:inline">{{ displayName }}</span>
+            <span class="sm:hidden">{{ initials }}</span>
+            <RiArrowDownSLine class="h-5 w-5 text-gray-500 dark:text-gray-400" />
+          </button>
           <div
             v-if="menuOpen"
-            class="absolute right-0 mt-2 w-44 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-md shadow-lg py-1 z-50"
+            role="menu"
+            class="absolute right-0 mt-1 w-48 rounded-md bg-white py-1 shadow-lg dark:bg-slate-800"
           >
-            <button
-              class="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-slate-700"
-              @click="onProfile"
-            >
+            <button role="menuitem" class="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-700" @click="onProfile">
               Profile
             </button>
-            <button
-              class="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-slate-700"
-              @click="onDocumentation"
-            >
+            <button role="menuitem" class="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-700" @click="onDocumentation">
               Documentation
             </button>
-            <button
-              class="w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-slate-700"
-              @click="onLogout"
-            >
-              Logout
+            <button role="menuitem" class="w-full border-t border-gray-200 px-4 py-2 text-left hover:bg-gray-100 dark:border-slate-700 dark:hover:bg-slate-700" @click="onLogout">
+              Sign out
             </button>
           </div>
-        </transition>
+        </div>
       </div>
     </div>
-  </div>
+  </header>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, onMounted, onBeforeUnmount } from "vue";
-import { useCookie, navigateTo, useRuntimeConfig, useColorMode } from "#imports";
+import { useCookie, navigateTo, useRuntimeConfig } from "#imports";
 import axios from "axios";
-import { RiSunFill, RiMoonFill } from "@remixicon/vue";
+import { RiArrowDownSLine } from "@remixicon/vue";
 
 // Read the `user` cookie which this project stores as a JSON string.
 const userCookie = useCookie("user");
@@ -118,15 +92,6 @@ const initials = computed(() => {
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 });
-
-// Choose a mild blue avatar background to match existing pages
-const avatarBg = computed(() => "bg-blue-600");
-
-const name = displayName;
-
-function goHome() {
-  navigateTo("/");
-}
 
 // Dropdown state and handlers
 const menuOpen = ref(false);
@@ -166,13 +131,6 @@ async function onLogout() {
 // close the menu on escape or outside click
 const root = ref<HTMLElement | null>(null);
 
-// Theme state via @nuxtjs/color-mode
-const colorMode = useColorMode();
-const isDark = computed(() => colorMode.value === 'dark');
-function toggleTheme() {
-  colorMode.preference = isDark.value ? 'light' : 'dark';
-}
-
 function onDocClick(e: MouseEvent) {
   if (!menuOpen.value) return;
   if (!root.value) return;
@@ -187,14 +145,3 @@ onMounted(() => {
 onBeforeUnmount(() => document.removeEventListener("click", onDocClick));
 </script>
 
-<style scoped>
-/* Small responsive tweaks */
-@media (min-width: 640px) {
-  .fixed.top-4.right-4 {
-    right: 1rem;
-  }
-  .fixed.top-4.left-4 {
-    left: 1rem;
-  }
-}
-</style>

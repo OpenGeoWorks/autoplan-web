@@ -1,106 +1,41 @@
 <template>
   <UserHeader />
 
-  <!-- Add top padding so content isn't hidden under the fixed header -->
-  <div class="min-h-screen pt-24 pb-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div
-        class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4"
-      >
-        <h1
-          class="text-xl sm:text-2xl font-bold text-gray-800 dark:text-gray-100"
-        >
-          Projects
-        </h1>
-        <button
-          @click="showCreateModal = true"
-          class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm sm:text-base"
-        >
-          Create Project
-        </button>
+  <div class="min-h-screen pt-28 pb-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-4">
+        <h1 class="text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">Projects</h1>
+        <button type="button" class="btn btn-primary" @click="showCreateModal = true">Create project</button>
       </div>
 
-      <!-- Filters Section -->
-      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4 mb-4">
-        <div class="flex flex-col sm:flex-row gap-4">
-          <!-- Search Input -->
-          <div class="flex-1">
-            <label
-              class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
-            >
-              Search Projects
-            </label>
-            <div class="relative">
-              <input
-                v-model="searchQuery"
-                type="text"
-                placeholder="Search by name..."
-                class="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
-              />
-              <!-- Loading indicator for search -->
-              <div
-                v-if="loading && searchQuery"
-                class="absolute right-3 top-1/2 transform -translate-y-1/2"
-              >
-                <div
-                  class="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600"
-                ></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Status Filter -->
-          <div class="sm:w-48">
-            <label
-              class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
-            >
-              Filter by Status
-            </label>
-            <select
-              v-model="statusFilter"
-              :disabled="loading"
-              class="w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <option value="">All Statuses</option>
-              <option value="draft">Draft</option>
-              <option value="in_progress">In Progress</option>
-              <option value="field_work_complete">Field Work Completed</option>
-              <option value="computed">Computed</option>
-              <option value="plan_prepared">Plan Prepared</option>
-              <option value="completed">Completed</option>
-            </select>
-          </div>
-
-          <!-- Clear Filters Button -->
-          <div class="flex items-end">
-            <button
-              @click="clearFilters"
-              :disabled="(!searchQuery && !statusFilter) || loading"
-              class="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Clear Filters
-            </button>
-          </div>
-        </div>
-
-        <!-- Results Summary -->
-        <div
-          v-if="searchQuery || statusFilter"
-          class="mt-3 text-sm text-gray-600 dark:text-gray-400"
-        >
-          Showing {{ projects.length }} result{{
-            projects.length !== 1 ? "s" : ""
-          }}
-          <span v-if="searchQuery"> matching "{{ searchQuery }}"</span>
-          <span v-if="statusFilter">
-            with status "{{ getStatusDisplayName(statusFilter) }}"</span
-          >
-        </div>
+      <div class="mt-8 mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <input
+          v-model="searchQuery"
+          type="search"
+          placeholder="Search by name"
+          aria-label="Search projects by name"
+          class="field sm:max-w-xs"
+        />
+        <select v-model="statusFilter" aria-label="Filter by status" class="field sm:w-52">
+          <option value="">All statuses</option>
+          <option value="draft">Draft</option>
+          <option value="in_progress">In Progress</option>
+          <option value="field_work_complete">Field Work Completed</option>
+          <option value="computed">Computed</option>
+          <option value="plan_prepared">Plan Prepared</option>
+          <option value="completed">Completed</option>
+        </select>
+        <template v-if="searchQuery || statusFilter">
+          <button type="button" class="link self-start sm:self-auto" @click="clearFilters">Clear filters</button>
+          <p class="text-gray-600 sm:ml-auto dark:text-gray-400" aria-live="polite">
+            {{ projects.length }} {{ projects.length === 1 ? "project" : "projects" }}
+          </p>
+        </template>
       </div>
 
-      <div class="bg-white dark:bg-slate-800 rounded-lg shadow p-4 sm:p-6">
+      <div class="rounded-lg md:bg-white md:shadow dark:md:bg-slate-800">
         <!-- Loading skeleton -->
-        <div v-if="loading" class="space-y-4">
+        <div v-if="loading" class="space-y-4 md:p-6">
           <!-- Desktop skeleton -->
           <div class="hidden md:block overflow-hidden">
             <div class="grid grid-cols-6 gap-4 mb-2">
@@ -112,7 +47,7 @@
             </div>
             <div class="space-y-2">
               <div
-                v-for="r in 10"
+                v-for="r in 5"
                 :key="r"
                 class="h-8 bg-gray-200 dark:bg-slate-600 rounded animate-pulse"
               ></div>
@@ -142,66 +77,66 @@
         <div v-else>
           <!-- Desktop Table View -->
           <div class="hidden md:block overflow-x-auto">
-            <table class="min-w-full text-sm text-left">
+            <table class="min-w-full text-left">
               <thead>
-                <tr class="text-xs text-gray-500 dark:text-gray-400 uppercase">
-                  <th class="py-2 px-3">Project No.</th>
-                  <th class="py-2 px-3">Name</th>
-                  <th class="py-2 px-3">Status</th>
-                  <th class="py-2 px-3 hidden lg:table-cell">Created</th>
-                  <th class="py-2 px-3">Actions</th>
+                <tr class="text-sm text-gray-500 dark:text-gray-400">
+                  <th class="px-5 py-3 font-medium">Number</th>
+                  <th class="px-5 py-3 font-medium">Name</th>
+                  <th class="px-5 py-3 font-medium">Status</th>
+                  <th class="px-5 py-3 font-medium hidden lg:table-cell">Created</th>
+                  <th class="px-5 py-3 font-medium"><span class="sr-only">Actions</span></th>
                 </tr>
               </thead>
               <tbody>
                 <tr
                   v-for="project in filteredProjects"
                   :key="project.id"
-                  class="border-t border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-700/50"
+                  class="cursor-pointer border-t border-gray-200 hover:bg-gray-50 dark:border-slate-700 dark:hover:bg-slate-700/50"
+                  @click="openProject(project)"
                 >
                   <td
-                    class="py-3 px-3 font-medium text-gray-800 dark:text-gray-200"
+                    class="px-5 py-4 tabular-nums text-gray-600 dark:text-gray-400"
                   >
                     {{ project.number || "N/A" }}
                   </td>
                   <td
-                    class="py-3 px-3 font-medium text-gray-800 dark:text-gray-200 capitalize"
+                    class="px-5 py-4 font-medium text-gray-900 dark:text-gray-100"
                   >
-                    <div class="max-w-xs truncate">{{ project.name }}</div>
+                    <NuxtLink :to="`/project/${project.id}`" class="block max-w-md truncate hover:underline" @click.stop>
+                      {{ project.name }}
+                    </NuxtLink>
                   </td>
-                  <td class="py-3 px-3">
-                    <span
-                      :class="statusClass(project.status)"
-                      class="text-xs px-2 py-1 rounded-full bg-gray-100 dark:bg-slate-700"
-                      >{{ getStatusDisplayName(project.status) || "N/A" }}</span
-                    >
+                  <td class="px-5 py-4">
+                    <StatusLabel :status="project.status" :label="getStatusDisplayName(project.status) || 'Not set'" />
                   </td>
                   <td
-                    class="py-3 px-3 text-gray-600 dark:text-gray-300 hidden lg:table-cell text-xs"
+                    class="hidden px-5 py-4 text-gray-600 lg:table-cell dark:text-gray-400"
                   >
                     {{ formatDate(project.created_at) }}
                   </td>
-                  <td class="py-3 px-3 relative">
+                  <td class="relative px-5 py-4 text-right">
                     <!-- action button -->
                     <button
                       @click.stop="toggleDropdown(project.id, $event)"
                       class="hover:text-blue-600 text-gray-600 dark:text-gray-300 dark:hover:text-blue-400 cursor-pointer p-1 rounded"
+                      aria-label="Project actions"
                       aria-haspopup="true"
                       :aria-expanded="activeDropdown === project.id"
                     >
-                      <RiMore2Fill />
+                      <RiMore2Fill class="h-5 w-5" />
                     </button>
                   </td>
                 </tr>
 
                 <tr v-if="filteredProjects.length === 0 && !loading">
                   <td
-                    colspan="6"
-                    class="py-6 text-center text-gray-500 dark:text-gray-400"
+                    colspan="5"
+                    class="px-5 py-12 text-center text-gray-500 dark:text-gray-400"
                   >
                     <span v-if="searchQuery || statusFilter">
-                      No projects match your current filters.
+                      No projects match those filters.
                     </span>
-                    <span v-else> No projects found. </span>
+                    <span v-else>No projects yet. Create one to start your first plan.</span>
                   </td>
                 </tr>
               </tbody>
@@ -213,13 +148,13 @@
             <div
               v-for="project in filteredProjects"
               :key="project.id"
-              class="p-4 border border-gray-200 dark:border-slate-600 rounded-lg hover:shadow-md transition-shadow"
+              class="rounded-lg bg-white p-4 shadow dark:bg-slate-800"
             >
               <!-- Header row -->
               <div class="flex items-start justify-between">
                 <div class="flex-1 min-w-0 pr-2">
                   <h3
-                    class="text-sm font-semibold text-gray-800 dark:text-gray-200 capitalize truncate"
+                    class="truncate font-semibold text-gray-900 dark:text-gray-100"
                   >
                     {{ project.name }}
                   </h3>
@@ -230,22 +165,19 @@
                 <button
                   @click.stop="toggleDropdown(project.id, $event)"
                   class="flex-shrink-0 hover:text-blue-600 text-gray-600 dark:text-gray-300 dark:hover:text-blue-400 cursor-pointer p-1 rounded"
-                  aria-haspopup="true"
+                  aria-label="Project actions"
+                      aria-haspopup="true"
                   :aria-expanded="activeDropdown === project.id"
                 >
-                  <RiMore2Fill />
+                  <RiMore2Fill class="h-5 w-5" />
                 </button>
               </div>
 
               <!-- Meta data rows -->
-              <div class="mt-3 space-y-2 text-xs">
+              <div class="mt-3 space-y-2 text-sm">
                 <div class="flex justify-between items-center">
                   <span class="text-gray-500 dark:text-gray-400">Status</span>
-                  <span
-                    :class="statusClass(project.status)"
-                    class="px-2 py-0.5 rounded-full bg-gray-100 dark:bg-slate-700 text-[10px] font-medium max-w-[55%] text-right truncate"
-                    >{{ getStatusDisplayName(project.status) || "N/A" }}</span
-                  >
+                  <StatusLabel :status="project.status" :label="getStatusDisplayName(project.status) || 'Not set'" />
                 </div>
                 <div class="flex justify-between">
                   <span class="text-gray-500 dark:text-gray-400">Created</span>
@@ -262,9 +194,9 @@
               class="py-8 text-center text-gray-500 dark:text-gray-400"
             >
               <span v-if="searchQuery || statusFilter">
-                No projects match your current filters.
+                No projects match those filters.
               </span>
-              <span v-else> No projects found. </span>
+              <span v-else>No projects yet. Create one to start your first plan.</span>
             </div>
           </div>
         </div>
@@ -294,7 +226,7 @@
       <div
         v-if="activeDropdown"
         ref="dropdownEl"
-        class="fixed z-50 w-44 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-600 rounded shadow focus:outline-none"
+        class="fixed z-50 w-44 bg-white dark:bg-slate-800 rounded-md shadow-lg"
         :style="dropdownStyle"
         @click.stop
       >
@@ -400,8 +332,6 @@ const fetchProjects = async () => {
 
 // Use projects directly since filtering is done on backend
 const filteredProjects = computed(() => projects.value);
-
-// Watch for filter changes and refetch data
 
 // Debounce function to avoid too many API calls
 let debounceTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -546,9 +476,6 @@ function formatDate(v: string | null | undefined) {
       year: "numeric",
       month: "short",
       day: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
     });
     const parts = fmt.formatToParts(dt);
     return parts
@@ -557,21 +484,6 @@ function formatDate(v: string | null | undefined) {
   } catch (e) {
     return String(v);
   }
-}
-
-function statusClass(status: string | null | undefined) {
-  const raw = (status || "").toLowerCase();
-
-  const map: Record<string, string> = {
-    draft: "text-gray-600 dark:text-gray-400",
-    in_progress: "text-yellow-600 dark:text-yellow-400 font-semibold",
-    field_work_complete: "text-blue-600 dark:text-blue-400 font-semibold",
-    computed: "text-indigo-600 dark:text-indigo-400 font-semibold",
-    plan_prepared: "text-green-600 dark:text-green-400 font-semibold",
-    completed: "text-emerald-600 dark:text-emerald-400 font-semibold",
-  };
-
-  return map[raw] ?? "text-gray-600 dark:text-gray-400";
 }
 
 function openProject(p: any) {
@@ -637,5 +549,3 @@ function onProjectCreated(p: any) {
   projects.value.unshift(p);
 }
 </script>
-
-<style scoped></style>

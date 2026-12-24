@@ -2,7 +2,7 @@
   <div>
     <!-- Leveling method chooser -->
     <div
-      class="p-6 rounded-md border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm mb-6"
+      class="p-6 rounded-md border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 mb-6"
     >
       <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
         Choose leveling method

@@ -2,7 +2,7 @@
   <div class="space-y-6">
     <!-- Computation method chooser: shown before the table when there are no prefilled/transferred coordinates -->
     <div
-      class="p-6 rounded-md border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm"
+      class="p-6 rounded-md border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800"
     >
       <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
         Choose computation method
@@ -13,13 +13,13 @@
       <div class="flex items-center gap-3">
         <button
           @click="goToForwardComputation"
-          class="px-4 py-2 text-sm rounded bg-green-600 text-white hover:bg-green-700 transition-colors"
+          class="btn btn-quiet"
         >
           Forward Computation
         </button>
         <button
           @click="goToTraverseComputation"
-          class="px-4 py-2 text-sm rounded bg-amber-600 text-white hover:bg-amber-700 transition-colors"
+          class="btn btn-quiet"
         >
           Traverse Computation
         </button>
@@ -158,8 +158,8 @@
                 :type="col.type === 'text' ? 'text' : 'number'"
                 :step="col.type === 'text' ? undefined : '0.01'"
                 :class="[
-                  col.type === 'text' ? 'w-16' : 'w-28',
-                  'px-2 py-1 text-xs rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:outline-none',
+                  col.type === 'text' ? 'w-28' : 'w-32',
+                  'px-2 py-1.5 text-sm rounded border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900',
                 ]"
                 :readonly="uploaded"
                 :disabled="uploaded"

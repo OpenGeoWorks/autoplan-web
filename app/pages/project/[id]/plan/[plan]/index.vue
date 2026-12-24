@@ -3,7 +3,7 @@
     <UserHeader />
 
     <div class="min-h-screen bg-gray-50 dark:bg-slate-900 pt-24 pb-12">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Back / Edit Actions -->
         <div class="mb-4 flex items-center gap-3">
           <button
@@ -171,13 +171,10 @@
 
         <div class="flex items-center justify-between mb-6">
           <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
-            {{ isComputationOnly ? "Computation Details" : "Plan Details" }}
-            <span
-              v-if="planData.basic.name"
-              class="ml-2 text-2xl font-semibold text-gray-600 dark:text-gray-300"
-            >
-              — {{ planData.basic.name }}
-            </span>
+            {{
+              planData.basic.name ||
+              (isComputationOnly ? "Computation details" : "Plan details")
+            }}
           </h1>
           <div class="flex items-center gap-2" v-if="!initialLoading">
             <button
@@ -623,7 +620,7 @@
             <div class="space-y-5">
               <div v-for="section in summarySections" :key="section.title">
                 <h3
-                  class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2"
+                  class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2"
                 >
                   {{ section.title }}
                 </h3>

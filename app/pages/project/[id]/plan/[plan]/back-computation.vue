@@ -24,7 +24,7 @@
       <!-- Loading -->
       <div
         v-if="isLoading"
-        class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6 animate-pulse space-y-3"
+        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 animate-pulse space-y-3"
       >
         <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded w-1/3"></div>
         <div class="h-8 bg-gray-200 dark:bg-slate-700 rounded w-full"></div>
@@ -33,7 +33,7 @@
 
       <div
         v-else
-        class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6 mb-6"
+        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mb-6"
       >
         <div class="overflow-x-auto">
           <table class="w-full border-collapse">
@@ -172,7 +172,7 @@
           <button
             @click="saveChanges"
             :disabled="!canCompute || isSaving"
-            class="px-6 py-2 bg-purple-600 text-white rounded hover:bg-purple-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+            class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
           >
             <span
               v-if="isSaving"

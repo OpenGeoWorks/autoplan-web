@@ -15,7 +15,7 @@
         <!-- Basic Details -->
         <div class="mb-4">
           <h4
-            class="text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide mb-2"
+            class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2"
           >
             Basic Details
           </h4>
@@ -50,7 +50,7 @@
         <!-- Embellishment Details -->
         <div class="mb-4">
           <h4
-            class="text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide mb-2"
+            class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2"
           >
             Plan Embellishment
           </h4>
@@ -205,7 +205,7 @@
         <div class="space-y-5">
           <div v-for="section in summarySections" :key="section.title">
             <h4
-              class="text-xs font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide mb-2"
+              class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2"
             >
               {{ section.title }}
             </h4>

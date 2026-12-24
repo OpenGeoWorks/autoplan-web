@@ -20,7 +20,7 @@
 
       <!-- Differential Leveling Table -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6 mb-6"
+        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mb-6"
       >
         <!-- Method Selection -->
         <div class="mb-4">
@@ -31,7 +31,7 @@
           </label>
           <select
             v-model="levelingMethod"
-            class="px-4 py-2 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-purple-500"
+            class="px-4 py-2 border border-gray-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-gray-900 dark:text-gray-100 focus:ring-1 focus:ring-blue-500"
           >
             <option value="height-of-instrument">Height of Instrument</option>
             <option value="rise-and-fall">Rise and Fall</option>
@@ -182,7 +182,7 @@
                     v-model.number="row.back_sight"
                     type="number"
                     step="0.001"
-                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-purple-500 dark:bg-slate-700 dark:text-gray-100"
+                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-blue-500 dark:bg-slate-700 dark:text-gray-100"
                     placeholder="0.000"
                   />
                 </td>
@@ -191,7 +191,7 @@
                     v-model.number="row.intermediate_sight"
                     type="number"
                     step="0.001"
-                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-purple-500 dark:bg-slate-700 dark:text-gray-100"
+                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-blue-500 dark:bg-slate-700 dark:text-gray-100"
                     placeholder="0.000"
                   />
                 </td>
@@ -200,7 +200,7 @@
                     v-model.number="row.fore_sight"
                     type="number"
                     step="0.001"
-                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-purple-500 dark:bg-slate-700 dark:text-gray-100"
+                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-blue-500 dark:bg-slate-700 dark:text-gray-100"
                     placeholder="0.000"
                   />
                 </td>
@@ -252,7 +252,7 @@
                     v-model.number="row.reduced_level"
                     type="number"
                     step="0.001"
-                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-purple-500 dark:bg-slate-700 dark:text-gray-100"
+                    class="w-full px-3 py-1.5 border border-gray-300 dark:border-slate-600 rounded focus:ring-1 focus:ring-blue-500 dark:bg-slate-700 dark:text-gray-100"
                     placeholder="0.000"
                   />
                 </td>
@@ -305,7 +305,7 @@
 
       <!-- Options and Actions -->
       <div
-        class="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-6"
+        class="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6"
       >
         <div class="flex items-center justify-between mb-6">
           <div class="flex items-center space-x-4">
