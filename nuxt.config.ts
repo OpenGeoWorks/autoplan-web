@@ -20,6 +20,9 @@ export default defineNuxtConfig({
   ],
   // Fonts are bundled from @fontsource, so nothing is fetched from Google.
   ui: { fonts: false },
+  // Icon styles are injected above the stylesheet at runtime. In the default
+  // "components" layer that puts components below the reset and strips buttons.
+  icon: { cssLayer: "base" },
   colorMode: {
     classSuffix: "", // so we use just 'dark' on <html>
     preference: "system",
