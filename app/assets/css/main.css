@@ -11,6 +11,7 @@
  */
 @theme static {
   --font-sans: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow Semi Condensed", Arial, sans-serif;
   --font-plan: "Barlow Semi Condensed", "Barlow", Arial, sans-serif;
 
   --color-gray-50: #f5f7f8;
@@ -66,6 +67,10 @@
   --color-green-950: #0d2116;
 
   --color-verge: #c5352c;
+  --color-plan: #0f3f78;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   --radius-sm: 2px;
   --radius-md: 4px;
@@ -135,24 +140,36 @@
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 76rem;
+    max-width: 86rem;
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 4vw, 2.5rem);
   }
 
-  .display {
+  /* Condensed capitals and figures, like the lettering on a drawing. */
+  .mega {
+    font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.02;
-    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    letter-spacing: -0.012em;
+    line-height: 0.92;
+    font-size: clamp(3.75rem, 8.2vw, 8.25rem);
+    text-wrap: balance;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+    font-size: clamp(3.25rem, 6.6vw, 6rem);
     color: var(--ink);
   }
 
   .heading {
+    font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.018em;
-    line-height: 1.1;
-    font-size: clamp(1.75rem, 3.4vw, 2.625rem);
+    letter-spacing: -0.008em;
+    line-height: 0.94;
+    font-size: clamp(2.75rem, 5.4vw, 5rem);
     color: var(--ink);
   }
 
@@ -172,7 +189,18 @@
     padding: 0.5rem 1.25rem;
     font-weight: 600;
     border-radius: var(--radius-md);
-    transition: background-color 0.15s, border-color 0.15s;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+      transform 0.16s var(--ease-out);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .btn-lg {
+    min-height: 3.25rem;
+    padding-inline: 1.625rem;
+    font-size: 1.125rem;
   }
 
   .btn:disabled {

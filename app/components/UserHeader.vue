@@ -1,31 +1,31 @@
 <template>
   <header
-    class="fixed inset-x-0 top-0 z-40 border-b border-gray-200 bg-white dark:border-slate-700 dark:bg-slate-800"
+    class="fixed inset-x-0 top-0 z-40 bg-plan text-white"
   >
     <div class="mx-auto flex h-16 max-w-7xl items-center gap-8 px-4 sm:px-6 lg:px-8">
       <NuxtLink
         to="/dashboard"
-        class="flex items-center gap-2.5 text-xl font-semibold tracking-tight text-gray-900 dark:text-white"
+        class="flex items-center gap-2.5 text-xl font-semibold tracking-tight text-white"
       >
-        <img src="/logo.svg" alt="" class="h-8 w-8" />
+        <img src="/logo.svg" alt="" width="32" height="32" class="h-8 w-8 rounded-[4px] ring-1 ring-white/50" />
         <span class="hidden sm:inline">AutoPlan</span>
       </NuxtLink>
       <nav class="flex items-center gap-6" aria-label="Main">
         <NuxtLink
           to="/dashboard"
-          class="font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-          active-class="!text-gray-900 dark:!text-white"
+          class="font-medium text-white/80 hover:text-white"
+          active-class="!text-white"
         >
           Projects
         </NuxtLink>
       </nav>
 
       <div class="ml-auto flex items-center gap-1">
-        <ThemeToggle />
+        <ThemeToggle class="!text-white hover:!bg-white/10" />
         <div v-if="displayName" ref="root" class="relative">
           <button
             type="button"
-            class="flex h-10 items-center gap-2 rounded-md px-2 font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-slate-700"
+            class="flex h-10 items-center gap-2 rounded-md px-2 font-medium text-white hover:bg-white/10"
             :aria-expanded="menuOpen"
             aria-haspopup="menu"
             aria-label="Account menu"
@@ -33,12 +33,12 @@
           >
             <span class="hidden sm:inline">{{ displayName }}</span>
             <span class="sm:hidden">{{ initials }}</span>
-            <RiArrowDownSLine class="h-5 w-5 text-gray-500 dark:text-gray-400" />
+            <RiArrowDownSLine class="h-5 w-5 text-white/70" />
           </button>
           <div
             v-if="menuOpen"
             role="menu"
-            class="absolute right-0 mt-1 w-48 rounded-md bg-white py-1 shadow-lg dark:bg-slate-800"
+            class="absolute right-0 mt-1 w-48 origin-top-right rounded-md bg-white py-1 text-gray-900 shadow-lg dark:text-gray-100 dark:bg-slate-800"
           >
             <button role="menuitem" class="w-full px-4 py-2 text-left hover:bg-gray-100 dark:hover:bg-slate-700" @click="onProfile">
               Profile

@@ -14,7 +14,7 @@
         </button>
       </div>
 
-      <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">
+      <h1 class="heading mb-6">
         {{ planData.basic.name || "Edit plan" }}
       </h1>
 

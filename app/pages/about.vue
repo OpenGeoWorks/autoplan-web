@@ -1,10 +1,8 @@
 <template>
   <div>
-    <section class="wrap py-12 md:py-20">
-      <h1 class="display max-w-4xl">
-        A final year project that surveyors can actually use
-      </h1>
-      <div class="mt-10 grid gap-x-16 gap-y-6 text-lg leading-relaxed text-gray-700 md:grid-cols-2 dark:text-gray-300">
+    <PageHead title="A final year project that surveyors can actually use" />
+    <section class="wrap py-14 md:py-20">
+      <div class="grid gap-x-16 gap-y-6 text-xl leading-relaxed text-gray-700 md:grid-cols-2 dark:text-gray-300">
         <p>
           AutoPlan began as B.Sc. research in Surveying &amp; Geoinformatics at the
           University of Lagos. The question was a practical one: why does a

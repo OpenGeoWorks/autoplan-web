@@ -1,4 +1,9 @@
 <template>
+  <div>
+  <PageHead title="Documentation">
+    How to get from field data to a finished plan, and what each step expects
+    from you.
+  </PageHead>
   <div class="wrap grid gap-x-16 py-12 md:py-20 lg:grid-cols-[14rem_minmax(0,1fr)]">
     <aside class="hidden lg:block">
       <nav class="sticky top-8" aria-label="On this page">
@@ -13,11 +18,6 @@
     </aside>
 
     <article class="docs">
-      <h1 class="display">Documentation</h1>
-      <p class="lede mt-5">
-        How to get from field data to a finished plan, and what each step expects
-        from you.
-      </p>
 
       <section id="start">
         <h2>Getting started</h2>
@@ -110,6 +110,7 @@
       </section>
     </article>
   </div>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -172,15 +173,20 @@ useHead({
   padding-top: 2.5rem;
   border-top: 1px solid var(--hairline);
 }
+.docs section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 .docs section > :not(table),
 .docs section > div > * {
   max-width: 42rem;
 }
 .docs h2 {
-  font-size: 1.875rem;
+  font-family: var(--font-display);
+  font-size: 2.75rem;
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  line-height: 1;
   color: var(--ink);
 }
 .docs h3 {

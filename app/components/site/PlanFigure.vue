@@ -16,7 +16,7 @@
     <template v-else-if="type === 'topographic'">
       <path class="contour" :d="d.topo.minor" />
       <path class="contour major" :d="d.topo.major" />
-      <path class="line" :d="d.topo.boundary" />
+      <path class="verge" :d="d.topo.boundary" />
       <circle
         v-for="(b, i) in d.topo.beacons"
         :key="i"

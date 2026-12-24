@@ -16,6 +16,7 @@ export default defineNuxtConfig({
     "@fontsource/barlow/700.css",
     "@fontsource/barlow-semi-condensed/400.css",
     "@fontsource/barlow-semi-condensed/500.css",
+    "@fontsource/barlow-condensed/600.css",
     "~/assets/css/main.css",
   ],
   // Fonts are bundled from @fontsource, so nothing is fetched from Google.

@@ -1,13 +1,14 @@
 <template>
   <header
-    class="border-b border-gray-200 bg-gray-50 dark:border-slate-700 dark:bg-slate-900"
+    class="absolute inset-x-0 top-0 z-30 text-white"
+    :class="open ? 'bg-plan' : ''"
   >
-    <div class="wrap flex h-16 items-center gap-8">
+    <div class="wrap flex h-20 items-center gap-8">
       <NuxtLink
         to="/"
-        class="flex items-center gap-2.5 text-xl font-semibold tracking-tight text-gray-900 dark:text-white"
+        class="flex items-center gap-2.5 text-xl font-semibold tracking-tight text-white"
       >
-        <img src="/logo.svg" alt="" class="h-8 w-8" />
+        <img src="/logo.svg" alt="" width="32" height="32" class="h-8 w-8 rounded-[4px] ring-1 ring-white/50" />
         AutoPlan
       </NuxtLink>
 
@@ -16,21 +17,21 @@
           v-for="item in links"
           :key="item.to"
           :to="item.to"
-          class="font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-          active-class="!text-gray-900 dark:!text-white"
+          class="font-medium text-white/80 underline-offset-8 hover:text-white"
+          active-class="!text-white underline decoration-2"
         >
           {{ item.label }}
         </NuxtLink>
       </nav>
 
       <div class="ml-auto flex items-center gap-2">
-        <ThemeToggle />
-        <NuxtLink to="/login" class="btn btn-quiet hidden !min-h-10 md:inline-flex">
+        <ThemeToggle class="!text-white hover:!bg-white/10" />
+        <NuxtLink to="/login" class="btn hidden !min-h-10 bg-white/12 text-white hover:bg-white/20 md:inline-flex">
           Sign in
         </NuxtLink>
         <button
           type="button"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-gray-100 md:hidden dark:hover:bg-slate-800"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-white/10 md:hidden"
           :aria-expanded="open"
           aria-controls="mobile-nav"
           :aria-label="open ? 'Close menu' : 'Open menu'"
@@ -45,7 +46,7 @@
     <nav
       v-if="open"
       id="mobile-nav"
-      class="wrap border-t border-gray-200 py-3 md:hidden dark:border-slate-700"
+      class="wrap border-t border-white/20 py-3 md:hidden"
       aria-label="Main"
     >
       <NuxtLink

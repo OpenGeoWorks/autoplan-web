@@ -1,11 +1,11 @@
 <template>
-  <div class="wrap py-12 md:py-20">
-    <h1 class="display max-w-3xl">See each workflow, start to finish</h1>
-    <p class="lede mt-5">
+  <div>
+    <PageHead title="See each workflow, start to finish">
       Short screen recordings of the computations and the four plan types.
-    </p>
+    </PageHead>
+    <div class="wrap pb-16 md:pb-24">
 
-    <section class="mt-12 md:mt-16">
+    <section class="mt-12 md:mt-20">
       <div class="aspect-video overflow-hidden rounded-lg bg-slate-900">
         <iframe
           class="h-full w-full"
@@ -49,6 +49,7 @@
     <p class="mt-16 text-lg md:mt-24">
       <NuxtLink to="/dashboard" class="btn btn-primary">Start a project</NuxtLink>
     </p>
+    </div>
   </div>
 </template>
 

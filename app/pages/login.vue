@@ -1,6 +1,6 @@
 <template>
   <AuthShell>
-    <h1 class="text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">
+    <h1 class="heading">
       {{ step === "email" ? "Sign in" : "Check your email" }}
     </h1>
     <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">

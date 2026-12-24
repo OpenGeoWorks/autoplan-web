@@ -13,10 +13,12 @@
       </main>
     </div>
     <div
-      class="hidden items-center border-l border-gray-200 bg-white p-12 lg:flex dark:border-slate-700 dark:bg-slate-800"
+      class="hidden items-center bg-plan p-12 lg:flex"
       aria-hidden="true"
     >
-      <SitePlanFigure type="topographic" label="" class="mx-auto max-w-2xl" />
+      <div class="mx-auto w-full max-w-2xl bg-[#fbfcfc] p-3 shadow-2xl" style="--ink: #141c22; --ink-soft: #48545d; --sheet: #fbfcfc; --verge: #c5352c">
+        <div class="border border-gray-900 p-4"><SitePlanFigure type="topographic" label="" /></div>
+      </div>
     </div>
   </div>
 </template>

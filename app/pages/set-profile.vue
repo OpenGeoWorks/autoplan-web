@@ -1,6 +1,6 @@
 <template>
   <AuthShell>
-    <h1 class="text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">Your name</h1>
+    <h1 class="heading">Your name</h1>
     <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">Shown on your account.</p>
     <form class="mt-8 space-y-5" :aria-busy="isFetching" @submit.prevent="handleProfileSubmit">
       <div>

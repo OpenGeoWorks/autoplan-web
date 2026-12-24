@@ -1,13 +1,12 @@
 <template>
+  <div>
+  <PageHead title="Get in touch">
+    Questions, bug reports and plans that came out wrong are all useful. If it is
+    about a plan, include its type and the scale you chose.
+  </PageHead>
   <div class="wrap grid gap-x-20 gap-y-14 py-12 md:py-20 lg:grid-cols-[1.15fr_1fr]">
     <div>
-      <h1 class="display">Get in touch</h1>
-      <p class="lede mt-5">
-        Questions, bug reports and plans that came out wrong are all useful. If
-        it is about a plan, include its type and the scale you chose.
-      </p>
-
-      <form class="mt-10 max-w-xl space-y-5" @submit.prevent="compose">
+      <form class="max-w-xl space-y-5" @submit.prevent="compose">
         <div>
           <label for="name" class="field-label">Your name</label>
           <input id="name" v-model="form.name" class="field" autocomplete="name" required />
@@ -51,6 +50,7 @@
         </details>
       </div>
     </div>
+  </div>
   </div>
 </template>
 
