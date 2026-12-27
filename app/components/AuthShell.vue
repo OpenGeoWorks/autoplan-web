@@ -5,7 +5,7 @@
         to="/"
         class="flex items-center gap-2.5 self-start text-xl font-semibold tracking-tight text-gray-900 dark:text-white"
       >
-        <img src="/logo.svg" alt="" class="h-8 w-8" />
+        <img src="/logo.svg?v=2" alt="" class="h-8 w-8" />
         AutoPlan
       </NuxtLink>
       <main class="m-auto w-full max-w-sm py-12">

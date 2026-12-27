@@ -12,7 +12,12 @@ useHead({
     { name: "viewport", content: "width=device-width, initial-scale=1" },
     { key: "theme-color", name: "theme-color", content: color },
   ],
-  link: [{ rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
+  // Browsers hold on to icons for a long time. Raise the number when one changes.
+  link: [
+    { rel: "icon", href: "/favicon.ico?v=2", sizes: "32x32" },
+    { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=2" },
+    { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2" },
+  ],
   htmlAttrs: {
     lang: "en",
   },

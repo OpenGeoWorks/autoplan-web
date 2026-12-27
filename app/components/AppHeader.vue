@@ -8,7 +8,7 @@
         to="/"
         class="flex items-center gap-2.5 text-xl font-semibold tracking-tight text-white"
       >
-        <img src="/logo.svg" alt="" width="32" height="32" class="h-8 w-8 rounded-[4px] ring-1 ring-white/50" />
+        <img src="/logo.svg?v=2" alt="" width="32" height="32" class="h-8 w-8 rounded-[4px] ring-1 ring-white/50" />
         AutoPlan
       </NuxtLink>
 
