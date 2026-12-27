@@ -1,8 +1,14 @@
 <template>
-  <div class="grid gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] lg:gap-x-14">
+  <div ref="root" class="grid gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] lg:gap-x-14">
     <div class="flex flex-col">
       <h2 class="sr-only">Four kinds of plan</h2>
-      <div role="tablist" aria-label="Plan types" aria-orientation="vertical" class="-ml-1 flex flex-col items-start" @keydown="onKey">
+      <div role="tablist" aria-label="Plan types" aria-orientation="vertical" class="-ml-1 flex flex-col items-start"
+        @keydown="onKey"
+        @pointerenter="held = $event.pointerType === 'mouse'"
+        @pointerleave="held = false"
+        @focusin="held = true"
+        @focusout="held = false"
+      >
         <button
           v-for="(p, i) in plans"
           :id="`plan-tab-${i}`"
@@ -13,20 +19,29 @@
           :aria-selected="i === active"
           aria-controls="plan-sheet"
           :tabindex="i === active ? 0 : -1"
-          @click="active = i"
+          @click="pick(i)"
         >
           {{ p.title }}
         </button>
       </div>
-      <p class="mt-8 max-w-sm text-xl leading-snug text-gray-600 lg:mt-auto lg:pt-10 dark:text-gray-400">
-        {{ current.text }}
-      </p>
+      <div class="notes mt-8 max-w-sm text-xl leading-snug text-gray-600 lg:mt-auto lg:pt-10 dark:text-gray-400">
+        <p v-for="(p, i) in plans" :key="p.type" :class="{ 'is-shown': i === active }">{{ p.text }}</p>
+      </div>
     </div>
 
     <div id="plan-sheet" role="tabpanel" :aria-labelledby="`plan-tab-${active}`" class="sheet">
       <div class="frame">
         <div class="drawing">
           <SitePlanFigure :key="current.type" :type="current.type" :label="current.alt" class="drawn" />
+        </div>
+        <!-- Fills while this plan is up. When it is full, the next plan is drawn. -->
+        <div v-if="playing" class="relative" aria-hidden="true">
+          <span
+            :key="active"
+            class="clock"
+            :class="{ 'is-paused': held || !seen }"
+            @animationend="active = (active + 1) % plans.length"
+          />
         </div>
         <dl class="title-block">
           <div class="title">
@@ -77,14 +92,28 @@ const plans = [
   },
 ] as const;
 
-const active = ref(2);
+const active = ref(0);
 const current = computed(() => plans[active.value]!);
+
+/** The plans take turns until someone picks one. */
+const playing = ref(true);
+/** Waits while the pointer or keyboard is on the names. */
+const held = ref(false);
+/** Waits until the section is on screen. */
+const seen = ref(false);
+const root = ref<HTMLElement | null>(null);
+useIntersectionObserver(root, ([entry]) => (seen.value = !!entry?.isIntersecting), { threshold: 0.35 });
+
+function pick(i: number) {
+  playing.value = false;
+  active.value = i;
+}
 
 function onKey(e: KeyboardEvent) {
   const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
   if (!step) return;
   e.preventDefault();
-  active.value = (active.value + step + plans.length) % plans.length;
+  pick((active.value + step + plans.length) % plans.length);
   nextTick(() => document.getElementById(`plan-tab-${active.value}`)?.focus());
 }
 </script>
@@ -114,6 +143,48 @@ function onKey(e: KeyboardEvent) {
 .tab[aria-selected="true"] {
   color: var(--ink);
 }
+.clock {
+  position: absolute;
+  inset: -1.5px 0 auto;
+  z-index: 1;
+  height: 3px;
+  background: var(--verge);
+  transform-origin: left;
+  /* How long each plan stays up. */
+  animation: fill 5s linear both;
+}
+.clock.is-paused {
+  animation-play-state: paused;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* The descriptions share one space, so nothing below moves when they change. */
+.notes {
+  display: grid;
+}
+.notes p {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+@media (min-width: 64rem) {
+  .notes p {
+    align-self: end;
+  }
+}
+.notes .is-shown {
+  visibility: visible;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .clock {
+    display: none;
+  }
+}
 /* The sheet is paper in both themes. */
 .sheet {
   --ink: #141c22;
@@ -127,6 +198,8 @@ function onKey(e: KeyboardEvent) {
 }
 .frame {
   display: grid;
+  grid-template-rows: 1fr;
+  grid-auto-rows: auto;
   height: 100%;
   border: 1.5px solid var(--ink);
   font-family: var(--font-plan);
@@ -162,7 +235,7 @@ function onKey(e: KeyboardEvent) {
 }
 /* The plotter: linework runs across the sheet when a plan is picked. */
 .drawn {
-  animation: plot 0.75s var(--ease-in-out);
+  animation: plot 1.1s var(--ease-in-out);
 }
 @keyframes plot {
   from {
