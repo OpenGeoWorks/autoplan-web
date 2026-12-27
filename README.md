@@ -2,7 +2,7 @@
 
 A modern web application built with Nuxt 3 for creating and managing cadastral and route surveys. AutoPlan provides a comprehensive platform for surveyors to handle coordinate systems, elevation data, and generate professional survey plans through an intuitive multi-step workflow.
 
-![AutoPlan Logo](/public/logo.svg)
+<img src="public/logo.svg" alt="AutoPlan logo" width="72" height="72">
 
 ## 🚀 Features
 
